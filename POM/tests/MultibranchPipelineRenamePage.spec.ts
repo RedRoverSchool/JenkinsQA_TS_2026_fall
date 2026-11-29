@@ -1,5 +1,5 @@
 import { test, expect, App, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
-import { newItemPageData } from "../testData/newItemPageData";
+import { ItemType, newItemPageData } from "../testData/newItemPageData";
 
 test.describe("US_06.002 | Multibranch Pipeline Configuration > Rename", () => {
     test("TC_POM_06.002.02 | Verify error when renaming with empty name", 
@@ -7,7 +7,7 @@ test.describe("US_06.002 | Multibranch Pipeline Configuration > Rename", () => {
         
         await app.homePage.clickNewItemLink();
         await app.newItemPage.fillItemNameField(newItemPageData.itemName);
-        await app.newItemPage.clickMultibranchPipelineType();
+        await app.newItemPage.clickItemType(ItemType.MultibranchPipeline);
         await app.newItemPage.clickOkButton();
         await app.configureMultibranchPipelinePage.clickSaveButton();
         await app.multibranchPipelinePage.clickRenameButton();

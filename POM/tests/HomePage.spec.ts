@@ -81,7 +81,7 @@ test.describe("US_01.002 | Folder", () => {
 });
 
 test.describe("US_06.002 | Multibranch-pipeline Configuration | Rename ", () => {
-	test("TC_POM_06.002.01 | Verify successful rename of  Multibranch Pipeline", async ({ app, createNewItem }
+	test("TC_POM_06.002.01 | Verify successful rename of Multibranch Pipeline", async ({ app, createNewItem }
 		: { app: App } & ItemCreationFixtures) => {
 
 		const uniqueItemName = newItemPageData.timestampItemName();
