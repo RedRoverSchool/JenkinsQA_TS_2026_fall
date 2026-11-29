@@ -8,7 +8,7 @@ test.describe("US_15.001 | Footer > Jenkins Version", () => {
 		async ({ app, page }: { app: App, page : Page }) => {
 
 			await app.homePage.footer.clickJenkinsVersionButton();
-			await app.homePage.footer.clickAboutLink();
+			await app.homePage.footer.clickAboutJenkinsLink();
 			await expect(page).toHaveURL(new RegExp(footerPageData.aboutUrlPart));
 	});
 });
