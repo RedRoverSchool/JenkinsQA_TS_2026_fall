@@ -3,7 +3,6 @@ import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
 import { test, expect, App, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
 import { multibranchPipelinePageData } from "../testData/multibranchPipelineRenamePageData";
 
-
 newItemPageData.itemTypes.forEach((itemType: ItemType) => {
 	test.describe(`US_01.001 | Create new ${itemType} item `, () => {
 		test(`TC_01.001.01 | Verify  ${itemType} item creation`,
@@ -101,4 +100,26 @@ test.describe("US_10.001 | Visibility and clickability", () => {
 		await expect(app.homePage.header.manageJenkinsActionLink()).toBeVisible();
 		await expect(app.homePage.header.manageJenkinsIcon()).toBeVisible();
 	});
+});
+
+test.describe("US_01.003 | Duplicate an existing item", () => {
+	test("TC_01.003.05 | Verify that item is not created from non-existing source", async ({ app, createNewItem, navigateToHomePageFrom }
+		: { app: App } & ItemCreationFixtures & NavigationFixtures) => {
+
+		const existingItemName = newItemPageData.itemName;
+		const newItemName = newItemPageData.timestampItemName();
+
+		await createNewItem(ItemType.Pipeline, existingItemName);
+		await navigateToHomePageFrom(app.configurePipelinePage);
+
+		await app.homePage.clickNewItemLink();
+		await app.newItemPage.fillItemNameField(newItemName);
+		await app.newItemPage.clickDuplicateItemOption();
+		await app.newItemPage.fillDuplicateItemField(newItemPageData.nonExistingItemName);
+		await app.newItemPage.clickOkButton();
+		await navigateToHomePageFrom(app.errorPage);
+
+		expect(await app.homePage.getItemNames()).not.toContain(newItemName);
+	});
+
 });

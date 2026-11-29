@@ -14,4 +14,8 @@ export class HomePage extends BasePage {
 	async clickOnItemTypeWithName(itemName: string): Promise<void> {
 		await this.itemLinkWithName(itemName).click();
 	}
+
+	async getItemNames(): Promise<string[]> {
+		return await this.projectStatusItemName().allInnerTexts();
+	}
 }
