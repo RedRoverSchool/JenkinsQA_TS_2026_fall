@@ -1,6 +1,8 @@
 import { test, expect, App, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
 import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
 import { ItemType, newItemPageData } from "../testData/newItemPageData";
+import { ConfigurePipelinePage } from "../pageObjects/pages/ConfigurePage/ConfigurePipelinePage";
+
 
 test.describe("US_03.003 | Build Triggers", () => {
     test("TC_03.003.01 | Choose Build after other project", async ({ app, createNewItem, navigateToHomePageFrom }: 
@@ -11,16 +13,16 @@ test.describe("US_03.003 | Build Triggers", () => {
         await app.configureFreestylePage.clickSaveButton();
         await navigateToHomePageFrom(configurePageProject);
 
-        await createNewItem(ItemType.Pipeline, newItemPageData.timestampItemName());
+        const configurePipelinePage = await createNewItem(ItemType.Pipeline) as ConfigurePipelinePage;
 
-        await app.configurePipelinePage.clickTriggersButton();
-        await app.configurePipelinePage.clickBuildAfterProjectsCheckbox();
-        await app.configurePipelinePage.fillBuildAfterProjectsField(projectName);
-        await app.configurePipelinePage.clickSaveButton();
+        await configurePipelinePage.clickTriggersButton();
+        await configurePipelinePage.clickBuildAfterProjectsCheckbox();
+        await configurePipelinePage.fillBuildAfterProjectsField(projectName);
+        await configurePipelinePage.clickSaveButton();
 
         await app.pipelinePage.clickConfigureButton();
-        await app.configurePipelinePage.clickTriggersButton();
+        await configurePipelinePage.clickTriggersButton();
 
-        await expect (app.configurePipelinePage.buildAfterProjectsField()).toHaveValue(projectName);
+        await expect (configurePipelinePage.buildAfterProjectsField()).toHaveValue(projectName);
     });
 });
