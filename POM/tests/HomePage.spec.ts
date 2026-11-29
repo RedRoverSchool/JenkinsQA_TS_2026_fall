@@ -121,5 +121,4 @@ test.describe("US_01.003 | Duplicate an existing item", () => {
 
 		expect(await app.homePage.getItemNames()).not.toContain(newItemName);
 	});
-
 });
