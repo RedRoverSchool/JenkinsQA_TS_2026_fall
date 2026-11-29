@@ -21,6 +21,6 @@ test.describe("US_03.003 | Build Triggers", () => {
         await app.pipelinePage.clickConfigureButton();
         await app.configurePipelinePage.clickTriggersButton();
 
-        await expect (app.configurePipelinePage.buildAfterProjectsField()).toHaveValue(projectName)
+        await expect (app.configurePipelinePage.buildAfterProjectsField()).toHaveValue(projectName);
     });
 });

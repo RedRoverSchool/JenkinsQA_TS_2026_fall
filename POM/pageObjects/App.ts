@@ -75,6 +75,6 @@ export class App {
 	}
 
 	get pipelinePage() {
-	return (this._pipelinePage ??= new PipelinePage(this.page));
+		return (this._pipelinePage ??= new PipelinePage(this.page));
 	}
 }
