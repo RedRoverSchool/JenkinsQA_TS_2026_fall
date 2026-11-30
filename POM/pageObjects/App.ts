@@ -11,7 +11,7 @@ import { FolderPage } from "./pages/FolderPage";
 import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
 import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
 import { PipelinePage } from "./pages/PipelinePage";
-
+import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
 
 export class App {
 	private _homePage: HomePage | null = null;
@@ -26,7 +26,7 @@ export class App {
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _pipelinePage: PipelinePage | null = null;
-
+    private _manageJenkinsPage: ManageJenkinsPage | null = null;
 
 	constructor(private readonly page: Page) {}
 
@@ -76,5 +76,9 @@ export class App {
 
 	get pipelinePage() {
 		return (this._pipelinePage ??= new PipelinePage(this.page));
+	}
+
+	get manageJenkinsPage() {
+		return (this._manageJenkinsPage ??= new ManageJenkinsPage(this.page));
 	}
 }
