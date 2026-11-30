@@ -12,6 +12,7 @@ import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
 import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
 import { PipelinePage } from "./pages/PipelinePage";
 
+import { FreestyleProjectStatusPage } from "./pages/FreestyleProjectStatusPage";
 
 export class App {
 	private _homePage: HomePage | null = null;
@@ -26,6 +27,7 @@ export class App {
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _pipelinePage: PipelinePage | null = null;
+	private _freestyleProjectStatusPage: FreestyleProjectStatusPage | null = null;
 
 
 	constructor(private readonly page: Page) {}
@@ -76,5 +78,9 @@ export class App {
 
 	get pipelinePage() {
 		return (this._pipelinePage ??= new PipelinePage(this.page));
+	}
+
+	get freestyleProjectStatusPage() {
+		return (this._freestyleProjectStatusPage ??= new FreestyleProjectStatusPage(this.page));
 	}
 }
