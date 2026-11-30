@@ -103,21 +103,23 @@ test.describe("US_10.001 | Visibility and clickability", () => {
 });
 
 test.describe("US_01.003 | Duplicate an existing item", () => {
-	test("TC_01.003.05 | Verify that item is not created from non-existing source", async ({ app, createNewItem, navigateToHomePageFrom }
-		: { app: App } & ItemCreationFixtures & NavigationFixtures) => {
+	test("TC_01.003.05 | Verify that item is not created from non-existing source", async ({ app }
+		: { app: App }) => {
 
-		const existingItemName = newItemPageData.itemName;
 		const newItemName = newItemPageData.timestampItemName();
 
-		await createNewItem(ItemType.Pipeline, existingItemName);
-		await navigateToHomePageFrom(app.configurePipelinePage);
+		await app.homePage.clickNewItemLink();
+		await app.newItemPage.fillItemNameField(newItemPageData.itemName);
+		await app.newItemPage.clickItemType(ItemType.Pipeline);
+		await app.newItemPage.clickOkButton();
+		await app.configurePipelinePage.header.clickLogo();
 
 		await app.homePage.clickNewItemLink();
 		await app.newItemPage.fillItemNameField(newItemName);
 		await app.newItemPage.clickDuplicateItemOption();
 		await app.newItemPage.fillDuplicateItemField(newItemPageData.nonExistingItemName);
 		await app.newItemPage.clickOkButton();
-		await navigateToHomePageFrom(app.errorPage);
+		await app.errorPage.header.clickLogo();
 
 		expect(await app.homePage.getItemNames()).not.toContain(newItemName);
 	});
