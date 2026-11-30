@@ -10,6 +10,7 @@ import { ConfigureOrganizationFolderPage } from "./pages/ConfigurePage/Configure
 import { FolderPage } from "./pages/FolderPage";
 import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
 import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
+import { ErrorPage } from "./pages/ErrorPage";
 import { PipelinePage } from "./pages/PipelinePage";
 
 
@@ -25,6 +26,7 @@ export class App {
 	private _folderPage: FolderPage | null = null;
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
+	private _errorPage: ErrorPage | null = null;
 	private _pipelinePage: PipelinePage | null = null;
 
 
@@ -74,6 +76,10 @@ export class App {
 		return (this._multibranchPipelineRenamePage ??= new MultibranchPipelineRenamePage(this.page));
 	}
 
+	get errorPage() {
+		return (this._errorPage ??= new ErrorPage(this.page));
+	}
+	
 	get pipelinePage() {
 		return (this._pipelinePage ??= new PipelinePage(this.page));
 	}
