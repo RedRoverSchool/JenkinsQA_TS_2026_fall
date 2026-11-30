@@ -8,7 +8,7 @@ export class NewItemPage extends BasePage {
 
 	itemType = (itemType: ItemType) => this.page.getByText(itemType, { exact: true });
 	freestyleProjectType = () => this.page.locator(".hudson_model_FreeStyleProject");
-	folderType = () => this.page.locator(".com_cloudbees_hudson_plugins_folder_Folder");
+	folderType = () => this.page.locator(".com_cloudbees_hudson_plugins_folder_Folder");	
 	duplicateItemOption = () => this.page.locator("#duplicate-job");
 	duplicateItemField = () => this.page.getByPlaceholder("Type to autocomplete");
 	duplicateItemDropdownOption = (itemName: string) => this.page.locator(".jenkins-dropdown__item").filter({ hasText: itemName });
@@ -24,7 +24,7 @@ export class NewItemPage extends BasePage {
 		await this.itemType(itemType).click();
 		return this;
 	}
-
+	
 	async clickFolderType(): Promise<this> {
 		await this.folderType().click();
 		return this;
