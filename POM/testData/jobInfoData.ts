@@ -1,0 +1,19 @@
+import { faker } from "@faker-js/faker";
+
+export enum SourceLink {
+	NewItemLink,
+	CreateJobLink
+}
+
+export enum ItemType {
+	Pipeline,
+	FreestyleProject,
+	MultiConfigurationProject,
+	Folder,
+	MultibranchPipeline,
+	OrganizationFolder
+}
+
+export const jobInfoData = {
+	itemName: faker.word.noun()
+};

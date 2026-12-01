@@ -1,4 +1,5 @@
 import { Page } from "@playwright/test";
+import { CreateItemFlow } from "@/POM/testFlows/CreateItemFlow";
 import { HomePage } from "./pages/HomePage";
 import { NewItemPage } from "./pages/NewItemPage";
 import { ConfigureFreestylePage } from "./pages/ConfigurePage/ConfigureFreestylePage";
@@ -15,6 +16,10 @@ import { PipelinePage } from "./pages/PipelinePage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
 
 export class App {
+	// test flows
+	private _createItemFlow: CreateItemFlow | null = null;
+
+	// page props
 	private _homePage: HomePage | null = null;
 	private _newItemPage: NewItemPage | null = null;
 	private _configureFrestylePage: ConfigureFreestylePage | null = null;
@@ -28,10 +33,16 @@ export class App {
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _errorPage: ErrorPage | null = null;
 	private _pipelinePage: PipelinePage | null = null;
-    private _manageJenkinsPage: ManageJenkinsPage | null = null;
+	private _manageJenkinsPage: ManageJenkinsPage | null = null;
 
 	constructor(private readonly page: Page) {}
 
+	// test flow getters
+	get createItemFlow() {
+		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage));
+	}
+
+	// page props getters
 	get homePage() {
 		return (this._homePage ??= new HomePage(this.page));
 	}
@@ -46,15 +57,15 @@ export class App {
 
 	get configureMultibranchPipelinePage() {
 		return (this._configureMultibranchPipelinePage ??= new ConfigureMultibranchPipelinePage(this.page));
-	}	
-	
+	}
+
 	get configureMultiConfigurationPage() {
 		return (this._configureMultiConfigurationPage ??= new ConfigureMultiConfigurationPage(this.page));
-	}	
+	}
 
 	get configureFolderPage() {
 		return (this._configureFolderPage ??= new ConfigureFolderPage(this.page));
-	}	
+	}
 
 	get configurePipelinePage() {
 		return (this._configurePipelinePage ??= new ConfigurePipelinePage(this.page));
@@ -63,7 +74,7 @@ export class App {
 	get configureOrganizationFolderPage() {
 		return (this._configureOrganizationFolderPage ??= new ConfigureOrganizationFolderPage(this.page));
 	}
-	
+
 	get folderPage() {
 		return (this._folderPage ??= new FolderPage(this.page));
 	}
@@ -71,7 +82,7 @@ export class App {
 	get multibranchPipelinePage() {
 		return (this._multibranchPipelinePage ??= new MultibranchPipelinePage(this.page));
 	}
-	
+
 	get multibranchPipelineRenamePage() {
 		return (this._multibranchPipelineRenamePage ??= new MultibranchPipelineRenamePage(this.page));
 	}
@@ -79,7 +90,7 @@ export class App {
 	get errorPage() {
 		return (this._errorPage ??= new ErrorPage(this.page));
 	}
-	
+
 	get pipelinePage() {
 		return (this._pipelinePage ??= new PipelinePage(this.page));
 	}
