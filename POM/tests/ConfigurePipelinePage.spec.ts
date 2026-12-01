@@ -2,6 +2,7 @@ import { test, expect, App, ItemCreationFixtures } from "@/POM/fixtures/itemCrea
 import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
 import { ItemType, newItemPageData } from "../testData/newItemPageData";
 import { ConfigurePipelinePage } from "../pageObjects/pages/ConfigurePage/ConfigurePipelinePage";
+import { configurePipelinePageData } from "../testData/configurePipelinePageData";
 
 
 test.describe("US_03.003 | Build Triggers", () => {
@@ -24,5 +25,15 @@ test.describe("US_03.003 | Build Triggers", () => {
         await configurePipelinePage.clickTriggersButton();
 
         await expect (configurePipelinePage.buildAfterProjectsField()).toHaveValue(projectName);
+    });
+
+    test("TC_03.003.02 | Verify text in a hint on Build after other project", async ({ app, createNewItem }: 
+        { app: App } & ItemCreationFixtures) => {
+        const configurePipelinePage = await createNewItem(ItemType.Pipeline) as ConfigurePipelinePage;
+
+        await configurePipelinePage.clickTriggersButton();
+        await configurePipelinePage.clickHelpBuildAfterProject();
+
+        await expect (configurePipelinePage.helpFirstParagraphBuidAfterProject()).toHaveText(configurePipelinePageData.textHelpFirstParagraphBuidAfterProject);
     });
 });

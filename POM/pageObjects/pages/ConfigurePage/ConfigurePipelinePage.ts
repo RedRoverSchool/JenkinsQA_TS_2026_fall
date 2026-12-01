@@ -3,17 +3,17 @@ import { ConfigurePage } from "./ConfigurePage";
 export class ConfigurePipelinePage extends ConfigurePage {
     triggersButton = () => this.page.getByRole("button", { name: "Triggers", exact: true });
     helpBuildAfterProject = () => this.page.locator("[helpurl='/descriptor/jenkins.triggers.ReverseBuildTrigger/help']");
-    helpFirstParagraphBuidAfterProject = () => this.page.locator(".help-area .help p").first();
+    helpFirstParagraphBuidAfterProject = () =>
+    this.page
+        .locator(".jenkins-form-item")
+        .filter({ has: this.helpBuildAfterProject() })
+        .locator(".help p")
+        .first();
     buildAfterProjectsCheckbox = () => this.page.getByText("Build after other projects are built");
     buildAfterProjectsField = () => this.page.locator("input[name='_.upstreamProjects']");
     
     async clickTriggersButton(): Promise<this> {
         await this.triggersButton().click();
-        return this;
-    };
-
-    async getTextHelpFirstParagraphBuidAfterProject(): Promise<this> {
-        await this.helpFirstParagraphBuidAfterProject().innerText();
         return this;
     };
 
@@ -24,6 +24,11 @@ export class ConfigurePipelinePage extends ConfigurePage {
 
     async fillBuildAfterProjectsField(nameProject: string): Promise<this> {
         await this.buildAfterProjectsField().fill(nameProject);
+        return this;
+    };
+
+    async clickHelpBuildAfterProject(): Promise<this> {
+        await this.helpBuildAfterProject().click();
         return this;
     };
 
