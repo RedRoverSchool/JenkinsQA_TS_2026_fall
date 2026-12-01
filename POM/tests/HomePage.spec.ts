@@ -64,7 +64,7 @@ newItemPageData.itemTypes.forEach((itemType: ItemType) => {
 			});
 	});
 	//TC_POM_06.002.01, TC_POM_16.010.01
-	test.describe.only(`US_06.002 | ${itemType} Configuration | Rename`, () => {
+	test.describe(`US_06.002 | ${itemType} Configuration | Rename`, () => {
 		test(`TC_POM_06.002.01 | Verify successful rename of ${itemType}`,
 			async ({ app, createNewItem, navigateToHomePageFrom }
 				: { app: App } & ItemCreationFixtures & NavigationFixtures
