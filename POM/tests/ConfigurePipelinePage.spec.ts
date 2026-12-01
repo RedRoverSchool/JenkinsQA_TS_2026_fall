@@ -34,6 +34,6 @@ test.describe("US_03.003 | Build Triggers", () => {
         await configurePipelinePage.clickTriggersButton();
         await configurePipelinePage.clickHelpBuildAfterProject();
 
-        await expect (configurePipelinePage.helpFirstParagraphBuidAfterProject()).toHaveText(configurePipelinePageData.textHelpFirstParagraphBuidAfterProject);
+        await expect(configurePipelinePage.helpFirstParagraphBuidAfterProject()).toHaveText(configurePipelinePageData.textHelpFirstParagraphBuidAfterProject);
     });
 });
