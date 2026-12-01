@@ -4,11 +4,11 @@ import { Page } from "@playwright/test";
 //import { ConfigureNavigation } from
 
 type SaveTargets = {
-	save: object;
+	sidebarMenuRename: object;
 };
 
 export type RenameTargets = SaveTargets & {
-	rename: object;
+	renameItem: object;
 };
 
 export type NavigationCallbacks<TTargets> = {
@@ -29,9 +29,9 @@ export abstract class ItemPage<TTargets extends SaveTargets> extends BasePage {
 	headingByName = (name: string) => this.page.getByRole("heading", { name });
 
 
-	async clickRenameButton(): Promise<TTargets["save"]> {
+	async clickRenameButton(): Promise<TTargets["sidebarMenuRename"]> {
 		await this.renameButton().click();
-		return this.navigation.save();
+		return this.navigation.sidebarMenuRename();
 	}
 
 	async clickDeleteButton(): Promise<void> {

@@ -4,8 +4,8 @@ import { Page } from "@playwright/test";
 import { NavigationCallbacks } from "../ItemPage/ItemPage";
 
 type RenameMultiConfigurationTargets = {
-    save: RenameMultiConfigurationPage;
-    rename: MultiConfigurationProjectPage;
+    sidebarMenuRename: RenameMultiConfigurationPage;
+    renameItem: MultiConfigurationProjectPage;
 };
 
 

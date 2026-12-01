@@ -9,7 +9,7 @@ import { RenameOrganizationFolderPage } from "@/POM/pageObjects/pages/RenameItem
 
 
 type PipelineTargets = {
-	save: RenamePipelinePage;
+	sidebarMenuRename: RenamePipelinePage;
 };
 
 export class PipelinePage extends ItemPage<PipelineTargets> {

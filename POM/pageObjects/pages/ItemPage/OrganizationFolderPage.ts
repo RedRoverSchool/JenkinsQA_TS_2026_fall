@@ -10,7 +10,7 @@ import { Page } from "@playwright/test";
 
 
 type OrganizationFolderTargets = {
-    save: RenameOrganizationFolderPage;
+    sidebarMenuRename: RenameOrganizationFolderPage;
 };
 
 export class OrganizationFolderPage extends ItemPage<OrganizationFolderTargets> {

@@ -4,8 +4,8 @@ import { Page } from "@playwright/test";
 import { NavigationCallbacks } from "../ItemPage/ItemPage";
 
 type RenameOrganizationFolderTargets = {
-    save: RenameOrganizationFolderPage;
-    rename: OrganizationFolderPage;
+    sidebarMenuRename: RenameOrganizationFolderPage;
+    renameItem: OrganizationFolderPage;
 };
 
 

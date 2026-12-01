@@ -9,7 +9,7 @@ import { Page } from "@playwright/test";
 
 
 type MultiConfigurationTargets = {
-	save: RenameMultiConfigurationPage;
+	sidebarMenuRename: RenameMultiConfigurationPage;
 };
 
 export class MultiConfigurationProjectPage extends ItemPage<MultiConfigurationTargets> {

@@ -9,7 +9,7 @@ import { Page } from "@playwright/test";
 
 
 type FreestyleTargets = {
-	save: RenameFreestylePage;
+	sidebarMenuRename: RenameFreestylePage;
 };
 
 export class FreestylePage extends ItemPage<FreestyleTargets> {

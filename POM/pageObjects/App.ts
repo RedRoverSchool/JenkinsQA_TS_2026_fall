@@ -85,7 +85,7 @@ export class App {
 	get folderPage() {
 		return (this._folderPage ??= new FolderPage(this.page,
 			{
-				save: () => this.folderRenamePage
+				sidebarMenuRename: () => this.folderRenamePage
 			})
 		);
 	}
@@ -93,7 +93,7 @@ export class App {
 	get multibranchPipelinePage() {
 		return (this._multibranchPipelinePage ??= new MultibranchPipelinePage(this.page,
 			{
-				save: () => this.multibranchPipelineRenamePage
+				sidebarMenuRename: () => this.multibranchPipelineRenamePage
 			})
 		);
 	}
@@ -101,8 +101,8 @@ export class App {
 	get multibranchPipelineRenamePage(): RenameMultibranchPipelinePage {
 		return (this._multibranchPipelineRenamePage ??= new RenameMultibranchPipelinePage(this.page,
 			{
-				save: () => this.multibranchPipelineRenamePage,
-				rename: () => this.multibranchPipelinePage
+				sidebarMenuRename: () => this.multibranchPipelineRenamePage,
+				renameItem: () => this.multibranchPipelinePage
 			})
 		);
 	}
@@ -110,8 +110,8 @@ export class App {
 	get freestyleRenamePage(): RenameFreestylePage {
 		return (this._freestyleRenamePage ??= new RenameFreestylePage(this.page,
 			{
-				save: () => this.freestyleRenamePage,
-				rename: () => this.freestylePage
+				sidebarMenuRename: () => this.freestyleRenamePage,
+				renameItem: () => this.freestylePage
 			})
 		);
 	}
@@ -119,8 +119,8 @@ export class App {
 	get folderRenamePage(): RenameFolderPage {
 		return (this._folderRenamePage ??= new RenameFolderPage(this.page,
 			{
-				save: () => this.folderRenamePage,
-				rename: () => this.folderPage
+				sidebarMenuRename: () => this.folderRenamePage,
+				renameItem: () => this.folderPage
 			})
 		);
 	}
@@ -128,8 +128,8 @@ export class App {
 	get pipelineRenamePage(): RenamePipelinePage {
 		return (this._pipelineRenamePage ??= new RenamePipelinePage(this.page,
 			{
-				save: () => this.pipelineRenamePage,
-				rename: () => this.pipelinePage
+				sidebarMenuRename: () => this.pipelineRenamePage,
+				renameItem: () => this.pipelinePage
 			})
 		);
 	}
@@ -137,8 +137,8 @@ export class App {
 	get multiConfigurationRenamePage(): RenameMultiConfigurationPage {
 		return (this._multiConfigurationRenamePage ??= new RenameMultiConfigurationPage(this.page,
 			{
-				save: () => this.multiConfigurationRenamePage,
-				rename: () => this.multiConfigurationProjectPage
+				sidebarMenuRename: () => this.multiConfigurationRenamePage,
+				renameItem: () => this.multiConfigurationProjectPage
 			})
 		);
 	}
@@ -146,8 +146,8 @@ export class App {
 	get organizationFolderRenamePage(): RenameOrganizationFolderPage {
 		return (this._organizationFolderRenamePage ??= new RenameOrganizationFolderPage(this.page,
 			{
-				save: () => this.organizationFolderRenamePage,
-				rename: () => this.organizationFolderPage
+				sidebarMenuRename: () => this.organizationFolderRenamePage,
+				renameItem: () => this.organizationFolderPage
 			})
 		);
 	}
@@ -159,7 +159,7 @@ export class App {
 	get pipelinePage() {
 		return (this._pipelinePage ??= new PipelinePage(this.page,
 			{
-				save: () => this.pipelineRenamePage
+				sidebarMenuRename: () => this.pipelineRenamePage
 			})
 		);
 	}
@@ -167,7 +167,7 @@ export class App {
 	get freestylePage() {
 		return (this._freestylePage ??= new FreestylePage(this.page,
 			{
-				save: () => this.freestyleRenamePage
+				sidebarMenuRename: () => this.freestyleRenamePage
 			})
 		);
 	}
@@ -175,7 +175,7 @@ export class App {
 	get multiConfigurationProjectPage() {
 		return (this._multiConfigurationProjectPage ??= new MultiConfigurationProjectPage(this.page,
 			{
-				save: () => this.multiConfigurationRenamePage
+				sidebarMenuRename: () => this.multiConfigurationRenamePage
 			})
 		);
 	}
@@ -183,7 +183,7 @@ export class App {
 	get organizationFolderPage() {
 		return (this._organizationFolderPage ??= new OrganizationFolderPage(this.page,
 			{
-				save: () => this.organizationFolderRenamePage
+				sidebarMenuRename: () => this.organizationFolderRenamePage
 			})
 		);
 	}

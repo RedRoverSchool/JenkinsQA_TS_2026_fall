@@ -8,9 +8,9 @@ export abstract class RenameItemPage<TTargets extends RenameTargets> extends Ite
     errorMessage = () => this.page.locator(".error");
 
 
-    async clickRenameItemButton(): Promise<TTargets["rename"]> {
+    async clickRenameItemButton(): Promise<TTargets["renameItem"]> {
         await this.renameItemButton().click();
-        return this.navigation.rename();
+        return this.navigation.renameItem();
     }
 
     async fillNewNameField(newName: string): Promise<this> {

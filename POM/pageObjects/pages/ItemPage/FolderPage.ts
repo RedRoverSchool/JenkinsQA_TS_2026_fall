@@ -9,7 +9,7 @@ import { Page } from "@playwright/test";
 
 
 type FolderTargets = {
-	save: RenameFolderPage;
+	sidebarMenuRename: RenameFolderPage;
 };
 
 export class FolderPage extends ItemPage<FolderTargets> {

@@ -5,8 +5,8 @@ import { Page } from "@playwright/test";
 import { NavigationCallbacks } from "../ItemPage/ItemPage";
 
 type RenameMultibranchPipelineTargets = {
-    save: RenameMultibranchPipelinePage;
-    rename: MultibranchPipelinePage;
+    sidebarMenuRename: RenameMultibranchPipelinePage;
+    renameItem: MultibranchPipelinePage;
 };
 
 

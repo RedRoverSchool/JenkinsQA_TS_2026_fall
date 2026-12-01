@@ -9,7 +9,7 @@ import { Page } from "@playwright/test";
 
 
 type MultibranchPipelineTargets = {
-    save: RenameMultiConfigurationPage;
+    sidebarMenuRename: RenameMultiConfigurationPage;
 };
 
 
