@@ -6,7 +6,8 @@
 	"type": "module",
 	"scripts": {
 		"build": "tsc && tsc-alias",
-		"test": "npx playwright test"
+		"typecheck": "tsc --noEmit",
+		"test": "npm run typecheck && npx playwright test"
 	},
 	"keywords": [],
 	"author": "",
