@@ -1,6 +1,8 @@
 import { ConfigurePage } from "./ConfigurePage";
+import { PipelinePage } from "@/POM/pageObjects/pages/ItemPage/PipelinePage";
 
-export class ConfigurePipelinePage extends ConfigurePage {
+
+export class ConfigurePipelinePage extends ConfigurePage<PipelinePage> {
     triggersButton = () => this.page.getByRole("button", { name: "Triggers", exact: true });
     helpBuildAfterProject = () => this.page.locator("[helpurl='/descriptor/jenkins.triggers.ReverseBuildTrigger/help']");
     helpFirstParagraphBuidAfterProject = () => this.page.locator(".help-area .help p").first();

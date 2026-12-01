@@ -1,0 +1,22 @@
+import { ItemPage, NavigationCallbacks } from "./ItemPage";
+import { Page } from "@playwright/test";
+import { RenameFreestylePage } from "@/POM/pageObjects/pages/RenameItemPage/RenameFreestylePage";
+import { RenameFolderPage } from "@/POM/pageObjects/pages/RenameItemPage/RenameFolderPage";
+import { RenamePipelinePage } from "@/POM/pageObjects/pages/RenameItemPage/RenamePipelinePage";
+import { RenameMultibranchPipelinePage } from "@/POM/pageObjects/pages/RenameItemPage/RenameMultibranchPipelinePage";
+import { RenameMultiConfigurationPage } from "@/POM/pageObjects/pages/RenameItemPage/RenameMultiConfigurationProjectPage";
+import { RenameOrganizationFolderPage } from "@/POM/pageObjects/pages/RenameItemPage/RenameOrganizationFolderPage";
+
+
+type PipelineTargets = {
+	save: RenamePipelinePage;
+};
+
+export class PipelinePage extends ItemPage<PipelineTargets> {
+	constructor(page: Page,
+		navigation: NavigationCallbacks<PipelineTargets>,
+	) {
+		super(page, navigation);
+	}
+
+}
