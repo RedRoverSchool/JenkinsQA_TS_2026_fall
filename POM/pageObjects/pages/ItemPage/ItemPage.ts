@@ -1,7 +1,6 @@
 import { BasePage } from "../@components";
 import { Page } from "@playwright/test";
 
-//import { ConfigureNavigation } from
 
 type SaveTargets = {
 	sidebarMenuRename: object;

@@ -1,5 +1,5 @@
-import { RenameItemPage } from "./RenameItemPage";
 import { MultibranchPipelinePage } from "@/POM/pageObjects/pages/ItemPage/MultibranchPipelinePage";
+import { RenameItemPage } from "./RenameItemPage";
 
 import { Page } from "@playwright/test";
 import { NavigationCallbacks } from "../ItemPage/ItemPage";

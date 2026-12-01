@@ -1,5 +1,4 @@
 import { ItemPage, RenameTargets } from "../ItemPage/ItemPage";
-import { Page } from "@playwright/test";
 
 export abstract class RenameItemPage<TTargets extends RenameTargets> extends ItemPage<TTargets> {
 
