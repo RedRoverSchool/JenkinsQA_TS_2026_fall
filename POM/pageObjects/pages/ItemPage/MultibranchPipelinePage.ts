@@ -1,10 +1,11 @@
 import { RenameMultiConfigurationPage } from "@/POM/pageObjects/pages/RenameItemPage/RenameMultiConfigurationProjectPage";
 import { Page } from "@playwright/test";
 import { ItemPage, NavigationCallbacks } from "./ItemPage";
+import { RenameMultibranchPipelinePage } from "../RenameItemPage/RenameMultibranchPipelinePage";
 
 
 type MultibranchPipelineTargets = {
-    sidebarMenuRename: RenameMultiConfigurationPage;
+    sidebarMenuRename: RenameMultibranchPipelinePage;
 };
 
 

@@ -71,7 +71,7 @@ newItemPageData.itemTypes.forEach((itemType: ItemType) => {
 			) => {
 
 				const uniqueItemName = newItemPageData.timestampItemName();
-				const configurePage = await createNewItem(ItemType.MultibranchPipeline, uniqueItemName);
+				const configurePage = await createNewItem(itemType, uniqueItemName);
 				const itemPage = await configurePage.clickSaveButton();
 				const renamePage = await itemPage.clickRenameButton();
 
