@@ -19,10 +19,8 @@ import { RenamePipelinePage } from "./pages/RenameItemPage/RenamePipelinePage";
 import { RenameMultibranchPipelinePage } from "./pages/RenameItemPage/RenameMultibranchPipelinePage";
 import { RenameMultiConfigurationPage } from "./pages/RenameItemPage/RenameMultiConfigurationProjectPage";
 import { RenameOrganizationFolderPage } from "./pages/RenameItemPage/RenameOrganizationFolderPage";
-
 import { ErrorPage } from "./pages/ErrorPage";
-
-
+import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
 
 export class App {
 	private _homePage: HomePage | null = null;
@@ -46,7 +44,7 @@ export class App {
 	private _organizationFolderRenamePage: RenameOrganizationFolderPage | null = null;
 	private _errorPage: ErrorPage | null = null;
 	private _pipelinePage: PipelinePage | null = null;
-
+    private _manageJenkinsPage: ManageJenkinsPage | null = null;
 
 	constructor(private readonly page: Page) { }
 
@@ -188,4 +186,7 @@ export class App {
 		);
 	}
 
+	get manageJenkinsPage() {
+		return (this._manageJenkinsPage ??= new ManageJenkinsPage(this.page));
+	}
 }
