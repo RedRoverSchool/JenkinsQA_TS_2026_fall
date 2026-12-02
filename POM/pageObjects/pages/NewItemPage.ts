@@ -4,7 +4,6 @@ import { ItemType } from "@/POM/testData/jobInfoData";
 
 export class NewItemPage extends BasePage {
 	itemNameField = () => this.page.locator("#name");
-
 	validationMessage = () => this.page.locator(".error");
 
 	itemType = (itemType: ItemTypeByName) => this.page.getByText(itemType, { exact: true });
