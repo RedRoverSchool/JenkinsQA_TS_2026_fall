@@ -33,22 +33,22 @@ export class NewItemPage extends BasePage {
 	async selectItemType(itemType: ItemType): Promise<this> {
 		switch (itemType) {
 			case ItemType.Pipeline:
-				this.pipelineType().click();
+				await this.pipelineType().click();
 				break;
 			case ItemType.FreestyleProject:
-				this.freestyleProjectType().click();
+				await this.freestyleProjectType().click();
 				break;
 			case ItemType.MultiConfigurationProject:
-				this.multiConfigurationType().click();
+				await this.multiConfigurationType().click();
 				break;
 			case ItemType.Folder:
-				this.folderType().click();
+				await this.folderType().click();
 				break;
 			case ItemType.MultibranchPipeline:
-				this.multibranchPipelineType().click();
+				await this.multibranchPipelineType().click();
 				break;
 			case ItemType.OrganizationFolder:
-				this.organizationFolderType().click();
+				await this.organizationFolderType().click();
 				break;
 		}
 
