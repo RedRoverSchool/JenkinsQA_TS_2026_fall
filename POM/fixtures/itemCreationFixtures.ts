@@ -1,6 +1,7 @@
 import { test as base, NavigationFixtures, App } from "./navigationFixtures";
 import { ConfigurePage } from "@/POM/pageObjects/pages/ConfigurePage/ConfigurePage";
-import { ItemTypeByName, newItemPageData } from "../testData/newItemPageData";
+import { newItemPageData } from "../testData/newItemPageData";
+import { ItemTypeByName } from "../testData/jobInfoData";
 
 export interface ItemCreationFixtures {
 	createNewItem: (

@@ -1,5 +1,5 @@
 import { test, expect, App, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
-import { ItemTypeByName } from "../testData/newItemPageData";
+import { ItemTypeByName } from "../testData/jobInfoData";
 import { newItemPageData } from "../testData/newItemPageData";
 import { configureFolderPageData } from "../testData/configureFolderPageData";
 import { ConfigureFolderPage } from "@/POM/pageObjects/pages/ConfigurePage/ConfigureFolderPage";

@@ -14,6 +14,32 @@ export enum ItemType {
 	OrganizationFolder
 }
 
+export enum ItemTypeByName {
+	FreestyleProject = "Freestyle project",
+	Pipeline = "Pipeline",
+	MultiConfigurationProject = "Multi-configuration project",
+	Folder = "Folder",
+	MultibranchPipeline = "Multibranch Pipeline",
+	OrganizationFolder = "Organization Folder"
+}
+
 export const jobInfoData = {
-	itemName: faker.word.noun()
+	itemName: faker.word.noun(),
+	jobPopupOptions: {
+        changes: "Changes",
+        workspace: "Workspace",
+        buildNow: "Build Now",
+        deleteProject: "Delete Project",
+        configure: "Configure",
+        rename: "Rename"
+    },
+	itemTypes: [
+		ItemTypeByName.FreestyleProject,
+		ItemTypeByName.Pipeline,
+		ItemTypeByName.MultiConfigurationProject,
+		ItemTypeByName.Folder,
+		ItemTypeByName.MultibranchPipeline,
+		ItemTypeByName.OrganizationFolder
+	]
 };
+

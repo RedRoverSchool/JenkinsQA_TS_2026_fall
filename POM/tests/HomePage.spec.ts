@@ -1,5 +1,6 @@
 import { expect, App } from "@/POM/fixtures/baseFixture";
-import { newItemPageData, ItemTypeByName } from "../testData/newItemPageData";
+import { newItemPageData } from "../testData/newItemPageData";
+import { ItemTypeByName } from "../testData/jobInfoData";
 import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
 import { test, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
 import { multibranchPipelinePageData } from "../testData/multibranchPipelineRenamePageData";
@@ -33,6 +34,21 @@ test.describe("Home Page Tests", () => {
         	app.homePage.projectStatusItemName().filter({ hasText: jobInfoData.itemName })  
     	).not.toBeVisible();
 	});
+
+	for (let i=0; i<jobInfoData.itemTypes.length; i++) {
+		test.only(`TC_POM_03.001.01 | Verify dropdown configure option for ${jobInfoData.itemTypes[i]}`, async ({ app }: { app: App }) => {
+			await app.createItemFlow.createItem(
+				SourceLink.NewItemLink,
+				jobInfoData.itemName,
+				app.typeRelations[i].itemType
+			);
+			await app.typeRelations[i].configurePage.header.clickLogo();
+			await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
+			await app.homePage.expandItemMenu(jobInfoData.itemName)
+
+			expect(await app.homePage.getMenuItems()).toContain(jobInfoData.jobPopupOptions.configure);
+		});
+	}	
 });
 
 // ------
