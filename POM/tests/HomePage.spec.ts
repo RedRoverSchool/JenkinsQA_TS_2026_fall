@@ -36,7 +36,7 @@ test.describe("Home Page Tests", () => {
 	});
 
 	for (let i=0; i<jobInfoData.itemTypes.length; i++) {
-		test.only(`TC_POM_03.001.01 | Verify dropdown configure option for ${jobInfoData.itemTypes[i]}`, async ({ app }: { app: App }) => {
+		test(`TC_POM_03.001.01 | Verify dropdown configure option for ${jobInfoData.itemTypes[i]}`, async ({ app }: { app: App }) => {
 			await app.createItemFlow.createItem(
 				SourceLink.NewItemLink,
 				jobInfoData.itemName,
