@@ -37,7 +37,7 @@ export class App {
 	private _manageJenkinsPage: ManageJenkinsPage | null = null;
 
 	constructor(private readonly page: Page) {};
-	typeRelations = [
+	itemTypeRelations = [
 		{itemType:ItemType.Pipeline,configurePage:this.configurePipelinePage},
 		{itemType:ItemType.FreestyleProject,configurePage:this.configureFreestylePage},
 		{itemType:ItemType.Folder,configurePage:this.configureFolderPage},

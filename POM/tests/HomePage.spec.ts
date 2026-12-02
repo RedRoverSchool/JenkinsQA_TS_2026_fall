@@ -36,13 +36,13 @@ test.describe("Home Page Tests", () => {
 	});
 
 	for (let i=0; i<jobInfoData.itemTypes.length; i++) {
-		test.only(`TC_POM_03.001.01 | Verify dropdown configure option for ${jobInfoData.itemTypes[i]}`, async ({ app }: { app: App }) => {
+		test(`TC_POM_03.001.01 | Verify dropdown configure option for ${jobInfoData.itemTypes[i]}`, async ({ app }: { app: App }) => {
 			await app.createItemFlow.createItem(
 				SourceLink.NewItemLink,
 				jobInfoData.itemName,
-				app.typeRelations[i].itemType
+				app.itemTypeRelations[i].itemType
 			);
-			await app.typeRelations[i].configurePage.header.clickLogo();
+			await app.itemTypeRelations[i].configurePage.header.clickLogo();
 			await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
 			await app.homePage.expandItemMenu(jobInfoData.itemName)
 
