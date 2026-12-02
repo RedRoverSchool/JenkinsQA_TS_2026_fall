@@ -4,6 +4,7 @@ import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
 import { test, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
 import { multibranchPipelinePageData } from "../testData/multibranchPipelineRenamePageData";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
+import { Page } from "@playwright/test";
 
 test.describe("Home Page Tests", () => {
 	test("TC_01.001.01 | Verify item creation", async ({ app }: { app: App }) => {
@@ -16,6 +17,19 @@ test.describe("Home Page Tests", () => {
 		await app.configureFreestylePage.header.clickLogo();
 
 		await expect(app.homePage.itemName()).toHaveText(jobInfoData.itemName);
+	});
+
+	test("TC_01.002.12 | Verify deleting a folder", async ({ app,page }: { app: App ,page:Page} ) => {
+		await app.createItemFlow.createItem(
+			SourceLink.NewItemLink,
+			jobInfoData.itemName,
+			ItemType.Folder
+		);
+		await app.configureFolderPage.clickSaveButton();
+		await app.statusFolderPage.clickDeleteFolderButton();
+		await app.statusFolderPage.clickConfirmDeleteButton();
+		
+		await expect(app.homePage.projectStatusItemName()).not.toBeVisible();
 	});
 });
 
@@ -84,22 +98,7 @@ newItemPageData.itemTypes.forEach((itemType: ItemTypeByName) => {
 	});
 });
 
-test.describe("US_01.002 | Folder", () => {
-	test("TC_01.002.12 | Verify deleting a folder", async ({
-		app,
-		createNewItem
-	}: { app: App } & ItemCreationFixtures) => {
-		const configurePage = await createNewItem(
-			ItemTypeByName.Folder,
-			newItemPageData.dashboardItemsNames.get(ItemTypeByName.Folder)
-		);
-		configurePage.clickSaveButton();
-		await app.folderPage.clickDeleteFolderButton();
-		await app.folderPage.clickConfirmDeleteButton();
 
-		await expect(app.homePage.projectStatusItemName()).not.toBeVisible();
-	});
-});
 
 test.describe("US_06.002 | Multibranch-pipeline Configuration | Rename ", () => {
 	test("TC_POM_06.002.01 | Verify successful rename of Multibranch Pipeline", async ({

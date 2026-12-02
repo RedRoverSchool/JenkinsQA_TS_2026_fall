@@ -8,7 +8,7 @@ import { ConfigurePipelinePage } from "./pages/ConfigurePage/ConfigurePipelinePa
 import { ConfigureMultibranchPipelinePage } from "./pages/ConfigurePage/ConfigureMultibranchPipelinePage";
 import { ConfigureMultiConfigurationPage } from "./pages/ConfigurePage/ConfigureMultiConfigurationProjectPage";
 import { ConfigureOrganizationFolderPage } from "./pages/ConfigurePage/ConfigureOrganizationFolderPage";
-import { FolderPage } from "./pages/FolderPage";
+import { StatusFolderPage } from "./pages/StatusFolderPage";
 import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
 import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
 import { ErrorPage } from "./pages/ErrorPage";
@@ -28,7 +28,7 @@ export class App {
 	private _configureFolderPage: ConfigureFolderPage | null = null;
 	private _configurePipelinePage: ConfigurePipelinePage | null = null;
 	private _configureOrganizationFolderPage: ConfigureOrganizationFolderPage | null = null;
-	private _folderPage: FolderPage | null = null;
+	private _folderPage: StatusFolderPage | null = null;
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _errorPage: ErrorPage | null = null;
@@ -75,8 +75,8 @@ export class App {
 		return (this._configureOrganizationFolderPage ??= new ConfigureOrganizationFolderPage(this.page));
 	}
 
-	get folderPage() {
-		return (this._folderPage ??= new FolderPage(this.page));
+	get statusFolderPage() {
+		return (this._folderPage ??= new StatusFolderPage(this.page));
 	}
 
 	get multibranchPipelinePage() {
