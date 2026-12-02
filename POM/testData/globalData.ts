@@ -1,4 +1,4 @@
 // глобальные данные идут сюда
-export const footerPageData = {
+export const footerAboutPageData = {
     aboutUrlPart: "/manage/about/"
 };
