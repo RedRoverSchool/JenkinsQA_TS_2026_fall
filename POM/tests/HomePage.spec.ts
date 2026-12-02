@@ -28,8 +28,10 @@ test.describe("Home Page Tests", () => {
 		await app.configureFolderPage.clickSaveButton();
 		await app.statusFolderPage.clickDeleteFolderButton();
 		await app.statusFolderPage.clickConfirmDeleteButton();
-		
-		await expect(app.homePage.projectStatusItemName()).not.toBeVisible();
+				
+		await expect(
+        	app.homePage.projectStatusItemName().filter({ hasText: jobInfoData.itemName })  
+    	).not.toBeVisible();
 	});
 });
 
