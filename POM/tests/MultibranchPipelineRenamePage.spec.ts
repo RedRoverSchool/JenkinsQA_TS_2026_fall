@@ -18,3 +18,4 @@ test.describe("Rename Multibranch Pipeline Configuration Tests", () => {
 		await expect(app.multibranchPipelineRenamePage.errorMessage()).toHaveText(errorMessagesData.emptyNameMessage);
 	});
 });
+
