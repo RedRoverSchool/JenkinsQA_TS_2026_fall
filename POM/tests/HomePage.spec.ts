@@ -4,7 +4,7 @@ import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
 import { test, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
 import { multibranchPipelinePageData } from "../testData/multibranchPipelineRenamePageData";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
-import { Page } from "@playwright/test";
+
 
 test.describe("Home Page Tests", () => {
 	test("TC_01.001.01 | Verify item creation", async ({ app }: { app: App }) => {
@@ -19,7 +19,7 @@ test.describe("Home Page Tests", () => {
 		await expect(app.homePage.itemName()).toHaveText(jobInfoData.itemName);
 	});
 
-	test("TC_01.002.12 | Verify deleting a folder", async ({ app,page }: { app: App ,page:Page} ) => {
+	test("TC_01.002.12 | Verify deleting a folder", async ({ app }: { app: App } ) => {
 		await app.createItemFlow.createItem(
 			SourceLink.NewItemLink,
 			jobInfoData.itemName,
