@@ -30,4 +30,33 @@ test.describe("US_01.002 | Folder", () => {
 
 		await app.statusFolderPage.verifyUrl(new RegExp(`/job/${folderName}/?$`));
 	});
+
+	test("TC_01.002.08 | Verify folder creation with Display Name and Description", async ({
+		app,
+		createNewItem
+	}: { app: App } & ItemCreationFixtures) => {
+		const folderData = configureFolderPageData.folderWithDetails;
+
+		const configureFolderPage = (await createNewItem(
+			ItemTypeByName.Folder,
+			folderData.name
+		)) as ConfigureFolderPage;
+
+		await configureFolderPage.fillDisplayNameField(folderData.displayName);
+		await configureFolderPage.fillDescriptionField(folderData.description);
+		await configureFolderPage.clickSaveButton();
+
+		await app.statusFolderPage.header.clickLogo();
+		await expect(app.homePage.itemLinkWithName(folderData.name))
+			.toHaveText(folderData.displayName);
+		await app.homePage.clickOnItemTypeWithName(folderData.name);
+
+		await app.statusFolderPage.verifyUrl(
+			new RegExp(`/job/${folderData.name}/?$`)
+		);
+		await expect(app.statusFolderPage.headingByName(folderData.displayName))
+			.toBeVisible();
+		await expect(app.statusFolderPage.folderDescription(folderData.description))
+			.toBeVisible();
+	});
 });
