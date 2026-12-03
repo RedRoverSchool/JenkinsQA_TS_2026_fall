@@ -1,6 +1,6 @@
 import { test, expect, App } from "@/POM/fixtures/baseFixture";
 
-test.describe("Manage Jenkins Page", () => {
+test.describe("Manage Jenkins Page Tests", () => {
     test("TC_POM_10.001.02 | Verify redirect to Management page", async ({ app }: { app: App }) => {
         await app.homePage.header.clickManageJenkinsAction();
 
@@ -11,7 +11,7 @@ test.describe("Manage Jenkins Page", () => {
         await app.homePage.header.clickManageJenkinsAction();
         const randomSettingWord = await app.manageJenkinsPage.fillRandomSettingWord();
 
-        await expect(app.manageJenkinsPage.searchResultsDropdown()).toContainText(randomSettingWord);
         await expect(app.manageJenkinsPage.searchResultsDropdown()).toBeVisible();
+        await expect(app.manageJenkinsPage.searchResultsDropdown()).toContainText(randomSettingWord);
     });
 });

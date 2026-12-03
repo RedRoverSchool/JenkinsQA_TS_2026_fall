@@ -1,3 +1,5 @@
+import { faker } from "@faker-js/faker";
+
 export enum ManageJenkinsSettings {
     System = "System",
     Tools = "Tools",
@@ -42,4 +44,7 @@ export const manageJenkinsPageData = {
         ManageJenkinsSettings.ScriptConsole,
         ManageJenkinsSettings.PrepareForShutdown
     ]
+}
+export function getRandomSettingWord(): ManageJenkinsSettings {
+    return faker.helpers.enumValue(ManageJenkinsSettings);
 };
