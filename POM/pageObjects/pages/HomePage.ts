@@ -30,11 +30,11 @@ export class HomePage extends BasePage {
 		await this.itemLinkWithName(itemName).hover();
 	}
 
-	async expandItemMenu(itemName: string): Promise<void> {
+	async expandItemDropdownMenu(itemName: string): Promise<void> {
 		await this.itemMenuExpanderArrow(itemName).click();
 	}
 	
-	async getMenuItems(): Promise<string[]> {
+	async getDropdownMenuList(): Promise<string[]> {
 		return await this.contextPopupMenuItems().allInnerTexts();
 	}
 
