@@ -34,8 +34,8 @@ export const jobInfoData = {
         rename: "Rename"
     },
 	itemTypes: [
-		ItemTypeByName.Pipeline,
 		ItemTypeByName.FreestyleProject,
+		ItemTypeByName.Pipeline,
 		ItemTypeByName.MultiConfigurationProject,
 		ItemTypeByName.Folder,
 		ItemTypeByName.MultibranchPipeline,
