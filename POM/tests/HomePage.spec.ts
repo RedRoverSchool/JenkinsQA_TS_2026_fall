@@ -33,6 +33,25 @@ test.describe("Home Page Tests", () => {
         	app.homePage.projectStatusItemName().filter({ hasText: jobInfoData.itemName })  
     	).not.toBeVisible();
 	});
+
+	test("TC_01.003.05 | Verify that item is not created from non-existing source", async ({ app }: { app: App }) => {
+		await app.createItemFlow.createItem(
+			SourceLink.NewItemLink,
+			jobInfoData.itemName,
+			ItemType.Pipeline
+		);
+
+		await app.configurePipelinePage.header.clickLogo();
+
+		await app.homePage.clickNewItemLink();
+		await app.newItemPage.fillItemNameField(jobInfoData.copyItemName);
+		await app.newItemPage.clickDuplicateItemOption();
+		await app.newItemPage.fillDuplicateItemField(jobInfoData.nonExistingItemName);
+		await app.newItemPage.clickOkButton();
+		await app.errorPage.header.clickLogo();
+
+		expect(await app.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
+	});
 });
 
 // ------
@@ -121,30 +140,5 @@ test.describe("US_10.001 | Visibility and clickability", () => {
 	test("TC_POM_10.001.01 | Verify visibility of Manage Jenkins option", async ({ app }: { app: App }) => {
 		await expect(app.homePage.header.manageJenkinsActionLink()).toBeVisible();
 		await expect(app.homePage.header.manageJenkinsIcon()).toBeVisible();
-	});
-});
-
-test.describe("US_01.003 | Duplicate an existing item", () => {
-	test("TC_01.003.05 | Verify that item is not created from non-existing source", async ({
-		app
-	}: {
-		app: App;
-	}) => {
-		const newItemName = newItemPageData.timestampItemName();
-
-		await app.homePage.clickNewItemLink();
-		await app.newItemPage.fillItemNameField(newItemPageData.itemName);
-		await app.newItemPage.clickItemType(ItemTypeByName.Pipeline);
-		await app.newItemPage.clickOkButton();
-		await app.configurePipelinePage.header.clickLogo();
-
-		await app.homePage.clickNewItemLink();
-		await app.newItemPage.fillItemNameField(newItemName);
-		await app.newItemPage.clickDuplicateItemOption();
-		await app.newItemPage.fillDuplicateItemField(newItemPageData.nonExistingItemName);
-		await app.newItemPage.clickOkButton();
-		await app.errorPage.header.clickLogo();
-
-		expect(await app.homePage.getItemNames()).not.toContain(newItemName);
 	});
 });

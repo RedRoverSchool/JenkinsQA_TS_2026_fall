@@ -11,7 +11,6 @@ export enum ItemTypeByName {
 
 export const newItemPageData = {
 	itemName: faker.word.noun(),
-	nonExistingItemName: "non-existing-item",
 	folderName: faker.lorem.word(),
 	timestampItemName: () => {
 		return `item-${Date.now()}`;
