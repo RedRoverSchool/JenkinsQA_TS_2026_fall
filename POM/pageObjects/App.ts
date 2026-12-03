@@ -1,4 +1,5 @@
 import { Page } from "@playwright/test";
+import { CreateItemFlow } from "@/POM/testFlows/CreateItemFlow";
 import { HomePage } from "./pages/HomePage";
 import { NewItemPage } from "./pages/NewItemPage";
 import { ConfigureFreestylePage } from "./pages/ConfigurePage/ConfigureFreestylePage";
@@ -7,14 +8,19 @@ import { ConfigurePipelinePage } from "./pages/ConfigurePage/ConfigurePipelinePa
 import { ConfigureMultibranchPipelinePage } from "./pages/ConfigurePage/ConfigureMultibranchPipelinePage";
 import { ConfigureMultiConfigurationPage } from "./pages/ConfigurePage/ConfigureMultiConfigurationProjectPage";
 import { ConfigureOrganizationFolderPage } from "./pages/ConfigurePage/ConfigureOrganizationFolderPage";
-import { FolderPage } from "./pages/FolderPage";
+import { StatusFolderPage } from "./pages/StatusFolderPage";
 import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
 import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
 import { ErrorPage } from "./pages/ErrorPage";
 import { PipelinePage } from "./pages/PipelinePage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
+import {AboutJenkinsPage} from "./pages/AboutJenkinsPage";
 
 export class App {
+	// test flows
+	private _createItemFlow: CreateItemFlow | null = null;
+
+	// page props
 	private _homePage: HomePage | null = null;
 	private _newItemPage: NewItemPage | null = null;
 	private _configureFrestylePage: ConfigureFreestylePage | null = null;
@@ -23,15 +29,22 @@ export class App {
 	private _configureFolderPage: ConfigureFolderPage | null = null;
 	private _configurePipelinePage: ConfigurePipelinePage | null = null;
 	private _configureOrganizationFolderPage: ConfigureOrganizationFolderPage | null = null;
-	private _folderPage: FolderPage | null = null;
+	private _folderPage: StatusFolderPage | null = null;
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _errorPage: ErrorPage | null = null;
 	private _pipelinePage: PipelinePage | null = null;
-    private _manageJenkinsPage: ManageJenkinsPage | null = null;
+	private _manageJenkinsPage: ManageJenkinsPage | null = null;
+	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
 
 	constructor(private readonly page: Page) {}
 
+	// test flow getters
+	get createItemFlow() {
+		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage));
+	}
+
+	// page props getters
 	get homePage() {
 		return (this._homePage ??= new HomePage(this.page));
 	}
@@ -46,15 +59,15 @@ export class App {
 
 	get configureMultibranchPipelinePage() {
 		return (this._configureMultibranchPipelinePage ??= new ConfigureMultibranchPipelinePage(this.page));
-	}	
-	
+	}
+
 	get configureMultiConfigurationPage() {
 		return (this._configureMultiConfigurationPage ??= new ConfigureMultiConfigurationPage(this.page));
-	}	
+	}
 
 	get configureFolderPage() {
 		return (this._configureFolderPage ??= new ConfigureFolderPage(this.page));
-	}	
+	}
 
 	get configurePipelinePage() {
 		return (this._configurePipelinePage ??= new ConfigurePipelinePage(this.page));
@@ -63,15 +76,15 @@ export class App {
 	get configureOrganizationFolderPage() {
 		return (this._configureOrganizationFolderPage ??= new ConfigureOrganizationFolderPage(this.page));
 	}
-	
-	get folderPage() {
-		return (this._folderPage ??= new FolderPage(this.page));
+
+	get statusFolderPage() {
+		return (this._folderPage ??= new StatusFolderPage(this.page));
 	}
 
 	get multibranchPipelinePage() {
 		return (this._multibranchPipelinePage ??= new MultibranchPipelinePage(this.page));
 	}
-	
+
 	get multibranchPipelineRenamePage() {
 		return (this._multibranchPipelineRenamePage ??= new MultibranchPipelineRenamePage(this.page));
 	}
@@ -79,12 +92,16 @@ export class App {
 	get errorPage() {
 		return (this._errorPage ??= new ErrorPage(this.page));
 	}
-	
+
 	get pipelinePage() {
 		return (this._pipelinePage ??= new PipelinePage(this.page));
 	}
 
 	get manageJenkinsPage() {
 		return (this._manageJenkinsPage ??= new ManageJenkinsPage(this.page));
+	}
+
+	get aboutJenkinsPage() {
+		return (this._aboutJenkinsPage ??= new AboutJenkinsPage(this.page));
 	}
 }
