@@ -1,4 +1,4 @@
-import { ConfigurePage } from "./ConfigurePage";
+import { ConfigurePage } from "./index";
 
 export class ConfigureFolderPage extends ConfigurePage {
     displayNameField = () => this.page.locator("input.jenkins-input.validated");
