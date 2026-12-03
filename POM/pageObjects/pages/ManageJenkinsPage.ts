@@ -1,4 +1,3 @@
-// import { faker } from "@faker-js/faker";
 import { BasePage } from "./@components";
 import { ManageJenkinsSettings, getRandomSettingWord } from "../../testData/manageJenkinsPageData";
 
@@ -7,7 +6,6 @@ export class ManageJenkinsPage extends BasePage {
     systemConfigurationHeading = () => this.page.getByRole("heading", { name: "System Configuration" });
     searchField = () => this.page.locator("#settings-search-bar");
     searchResultsDropdown = () => this.page.locator(".jenkins-search__results-container");
-    noResultsMessage = () => this.page.locator(".jenkins-search__results-item--no-results");
 
     async fillSearchField(setting: ManageJenkinsSettings | string): Promise<this> {
         await this.searchField().fill(setting);
