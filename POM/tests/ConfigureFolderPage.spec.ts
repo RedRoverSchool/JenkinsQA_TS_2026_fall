@@ -5,7 +5,7 @@ test.describe("Configure Folder Page Tests", () => {
 	test("TC_01.003.04 | Verify that description is copied from the source item", async ({ app }:
 		{ app: App }) => {
 
-		await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.sourceItemName, ItemType.Folder);
+		await app.createItemFlow.createItem(ItemType.Folder, jobInfoData.sourceItemName);
 
 		await app.configureFolderPage.fillDescriptionField(jobInfoData.description);
 		await app.configureFolderPage.clickSaveButton();

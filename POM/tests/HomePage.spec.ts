@@ -9,9 +9,8 @@ import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
 test.describe("Home Page Tests", () => {
 	test("TC_01.001.01 | Verify item creation", async ({ app }: { app: App }) => {
 		await app.createItemFlow.createItem(
-			SourceLink.NewItemLink,
-			jobInfoData.itemName,
-			ItemType.FreestyleProject
+			ItemType.FreestyleProject,
+			jobInfoData.itemName			
 		);
 
 		await app.configureFreestylePage.header.clickLogo();
@@ -20,7 +19,7 @@ test.describe("Home Page Tests", () => {
 	});
 
 	test("TC_01.002.12 | Verify deleting a folder", async ({ app }: { app: App }) => {
-		await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, ItemType.Folder);
+		await app.createItemFlow.createItem(ItemType.Folder,jobInfoData.itemName);
 		await app.configureFolderPage.clickSaveButton();
 		await app.statusFolderPage.clickDeleteFolderButton();
 		await app.statusFolderPage.clickConfirmDeleteButton();
@@ -35,7 +34,9 @@ test.describe("Home Page Tests", () => {
 	}: {
 		app: App;
 	}) => {
-		await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, ItemType.Pipeline);
+		await app.createItemFlow.createItem(
+			ItemType.Pipeline
+		);
 
 		await app.configurePipelinePage.header.clickLogo();
 
@@ -88,9 +89,8 @@ test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
 		const indexOfType = i - 1;
 		test(`TC_POM_0${i+1}.001.01 | Verify dropdown configure option for ${jobInfoData.itemTypes[indexOfType]}`, async ({ app }: { app: App }) => {
 			await app.createItemFlow.createItem(
-				SourceLink.NewItemLink,
-				jobInfoData.itemName,
-				app.itemTypeRelations[indexOfType].itemType
+				app.itemTypeRelations[indexOfType].itemType,
+				jobInfoData.itemName
 			);
 			await app.itemTypeRelations[indexOfType].configurePage.header.clickLogo();
 			await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
@@ -98,7 +98,16 @@ test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
 
 			expect(await app.homePage.getDropdownMenuList()).toContain(jobInfoData.jobPopupOptions.configure);
 		});
-	}	
+	}
+
+	for (let i=1; i<=jobInfoData.itemTypes.length; i++) {
+		const indexOfType = i - 1;
+		test(`TC_01.001.03 | Verify ${jobInfoData.itemTypes[indexOfType]} item creation`, async ({ app }: { app: App }) => {
+			await app.createItemFlow.createItem(app.itemTypeRelations[indexOfType].itemType);
+			await app.itemTypeRelations[indexOfType].configurePage.header.clickLogo();
+			await expect(app.homePage.projectStatusItemName()).toHaveCount(1);
+		});
+	}
 });
 
 // ------
@@ -119,15 +128,7 @@ newItemPageData.itemTypes.forEach((itemType: ItemTypeByName) => {
 			await expect(app.homePage.projectStatusItemName()).toHaveText(validItemName);
 		});
 
-		test(`TC_01.001.03 | Verify ${itemType} item creation`, async ({
-			app,
-			createNewItem,
-			navigateToHomePageFrom
-		}: { app: App } & ItemCreationFixtures & NavigationFixtures) => {
-			const configurePage = await createNewItem(itemType);
-			await navigateToHomePageFrom(configurePage);
-			await expect(app.homePage.projectStatusItemName()).toHaveCount(1);
-		});
+
 	});
 
 	test.describe(`US_16.001 | Access to the ${itemType} from the Dashboard`, () => {
@@ -156,7 +157,7 @@ newItemPageData.itemTypes.forEach((itemType: ItemTypeByName) => {
 				await navigateToHomePageFrom(configurePage);
 			}
 
-			const uniqueItemName = newItemPageData.timestampItemName();
+			const uniqueItemName = jobInfoData.timestampItemName();
 			const configurePage = await createNewItem(itemType, uniqueItemName);
 			await navigateToHomePageFrom(configurePage);
 
@@ -171,7 +172,7 @@ test.describe("US_06.002 | Multibranch-pipeline Configuration | Rename ", () => 
 		app,
 		createNewItem
 	}: { app: App } & ItemCreationFixtures) => {
-		const uniqueItemName = newItemPageData.timestampItemName();
+		const uniqueItemName = jobInfoData.timestampItemName();
 		await createNewItem(ItemTypeByName.MultibranchPipeline, uniqueItemName);
 		await app.configureMultibranchPipelinePage.clickSaveButton();
 		await app.multibranchPipelinePage.clickRenameButton();

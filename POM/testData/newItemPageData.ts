@@ -4,9 +4,7 @@ import { ItemTypeByName } from "./jobInfoData";
 export const newItemPageData = {
 	itemName: faker.word.noun(),
 	folderName: faker.lorem.word(),
-	timestampItemName: () => {
-		return `item-${Date.now()}`;
-	},
+
 	itemTypes: [
 		ItemTypeByName.FreestyleProject,
 		ItemTypeByName.Pipeline,

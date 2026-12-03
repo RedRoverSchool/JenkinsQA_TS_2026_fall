@@ -1,7 +1,6 @@
 import { test as base, NavigationFixtures, App } from "./navigationFixtures";
 import { ConfigurePage } from "@/POM/pageObjects/pages/ConfigurePage/ConfigurePage";
-import { newItemPageData } from "../testData/newItemPageData";
-import { ItemTypeByName } from "../testData/jobInfoData";
+import { jobInfoData, ItemTypeByName } from "../testData/jobInfoData";
 
 export interface ItemCreationFixtures {
 	createNewItem: (
@@ -15,7 +14,7 @@ export const test = base.extend<ItemCreationFixtures>({
 	createNewItem: async ({ app }: { app: App } & NavigationFixtures & ItemCreationFixtures, use) => {
 		const createWithName: ItemCreationFixtures["createNewItem"] = async (
 			itemType: ItemTypeByName,
-			itemName: string = newItemPageData.timestampItemName(),
+			itemName: string = jobInfoData.timestampItemName(),
 			submitByKeyboard = false
 		) => {
 			await app.homePage.clickNewItemLink();
