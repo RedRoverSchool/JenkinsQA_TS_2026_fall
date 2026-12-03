@@ -29,7 +29,7 @@ export class App {
 	private _configureFolderPage: ConfigureFolderPage | null = null;
 	private _configurePipelinePage: ConfigurePipelinePage | null = null;
 	private _configureOrganizationFolderPage: ConfigureOrganizationFolderPage | null = null;
-	private _folderPage: StatusFolderPage | null = null;
+	private _statusFolderPage: StatusFolderPage | null = null;
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _errorPage: ErrorPage | null = null;
@@ -78,7 +78,7 @@ export class App {
 	}
 
 	get statusFolderPage() {
-		return (this._folderPage ??= new StatusFolderPage(this.page));
+		return (this._statusFolderPage ??= new StatusFolderPage(this.page));
 	}
 
 	get multibranchPipelinePage() {
