@@ -14,6 +14,7 @@ import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRename
 import { ErrorPage } from "./pages/ErrorPage";
 import { PipelinePage } from "./pages/PipelinePage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
+import {AboutJenkinsPage} from "./pages/AboutJenkinsPage";
 
 export class App {
 	// test flows
@@ -28,12 +29,13 @@ export class App {
 	private _configureFolderPage: ConfigureFolderPage | null = null;
 	private _configurePipelinePage: ConfigurePipelinePage | null = null;
 	private _configureOrganizationFolderPage: ConfigureOrganizationFolderPage | null = null;
-	private _folderPage: StatusFolderPage | null = null;
+	private _statusFolderPage: StatusFolderPage | null = null;
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _errorPage: ErrorPage | null = null;
 	private _pipelinePage: PipelinePage | null = null;
 	private _manageJenkinsPage: ManageJenkinsPage | null = null;
+	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
 
 	constructor(private readonly page: Page) {}
 
@@ -76,7 +78,7 @@ export class App {
 	}
 
 	get statusFolderPage() {
-		return (this._folderPage ??= new StatusFolderPage(this.page));
+		return (this._statusFolderPage ??= new StatusFolderPage(this.page));
 	}
 
 	get multibranchPipelinePage() {
@@ -97,5 +99,9 @@ export class App {
 
 	get manageJenkinsPage() {
 		return (this._manageJenkinsPage ??= new ManageJenkinsPage(this.page));
+	}
+
+	get aboutJenkinsPage() {
+		return (this._aboutJenkinsPage ??= new AboutJenkinsPage(this.page));
 	}
 }
