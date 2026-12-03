@@ -1,8 +1,8 @@
 import { ConfigurePage } from "./ConfigurePage";
-import { FolderPage } from "@/POM/pageObjects/pages/ItemPage/FolderPage";
+import { StatusFolderPage } from "@/POM/pageObjects/pages/StatusPage/StatusFolderPage";
 
 
-export class ConfigureFolderPage extends ConfigurePage<FolderPage> {
+export class ConfigureFolderPage extends ConfigurePage<StatusFolderPage> {
     displayNameField = () => this.page.locator("input.jenkins-input.validated");
 	
 	async fillDisplayNameField(displayName: string): Promise<this> {

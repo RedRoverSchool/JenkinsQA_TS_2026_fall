@@ -1,13 +1,13 @@
 import { RenameFreestylePage } from "@/POM/pageObjects/pages/RenameItemPage/RenameFreestylePage";
 import { Page } from "@playwright/test";
-import { ItemPage, NavigationCallbacks } from "./ItemPage";
+import { ItemPage, NavigationCallbacks } from ".";
 
 
 type FreestyleTargets = {
 	sidebarMenuRename: RenameFreestylePage;
 };
 
-export class FreestylePage extends ItemPage<FreestyleTargets> {
+export class StatusFreestylePage extends ItemPage<FreestyleTargets> {
 	constructor(page: Page,
 		navigation: NavigationCallbacks<FreestyleTargets>,
 	) {

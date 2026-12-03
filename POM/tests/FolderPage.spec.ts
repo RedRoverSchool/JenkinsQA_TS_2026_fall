@@ -14,8 +14,8 @@ test.describe("US_01.002 | Folder", () => {
 		await configureFolderPage.fillDisplayNameField(configureFolderPageData.displayName);
 		await configureFolderPage.clickSaveButton();
 
-		await app.folderPage.verifyUrl(new RegExp(`/job/${newItemPageData.folderName}/?$`));
-		await expect(app.folderPage.headingByName(configureFolderPageData.displayName)).toBeVisible();
+		await app.statusFolderPage.verifyUrl(new RegExp(`/job/${newItemPageData.folderName}/?$`));
+		await expect(app.statusFolderPage.headingByName(configureFolderPageData.displayName)).toBeVisible();
 	});
 	
 	test("TC_01.002.04 | Verify creating folder", 
@@ -25,7 +25,7 @@ test.describe("US_01.002 | Folder", () => {
 		const configurePage = await createNewItem(ItemType.Folder, folderName);
 		await configurePage.clickSaveButton();
 
-		await app.folderPage.verifyUrl(new RegExp(`/job/${folderName}/?$`));
+		await app.statusFolderPage.verifyUrl(new RegExp(`/job/${folderName}/?$`));
 	});
 	
 });

@@ -7,12 +7,12 @@ import { ConfigurePipelinePage } from "./pages/ConfigurePage/ConfigurePipelinePa
 import { ConfigureMultibranchPipelinePage } from "./pages/ConfigurePage/ConfigureMultibranchPipelinePage";
 import { ConfigureMultiConfigurationPage } from "./pages/ConfigurePage/ConfigureMultiConfigurationProjectPage";
 import { ConfigureOrganizationFolderPage } from "./pages/ConfigurePage/ConfigureOrganizationFolderPage";
-import { FreestylePage } from "@/POM/pageObjects/pages/ItemPage/FreestylePage";
-import { FolderPage } from "@/POM/pageObjects/pages/ItemPage/FolderPage";
-import { PipelinePage } from "@/POM/pageObjects/pages/ItemPage/PipelinePage";
-import { MultibranchPipelinePage } from "@/POM/pageObjects/pages/ItemPage/MultibranchPipelinePage";
-import { MultiConfigurationProjectPage } from "@/POM/pageObjects/pages/ItemPage/MultiConfigurationProjectPage";
-import { OrganizationFolderPage } from "@/POM/pageObjects/pages/ItemPage/OrganizationFolderPage";
+import { StatusFreestylePage } from "@/POM/pageObjects/pages/StatusPage/StatusFreestylePage";
+import { StatusFolderPage } from "@/POM/pageObjects/pages/StatusPage/StatusFolderPage";
+import { StatusPipelinePage } from "@/POM/pageObjects/pages/StatusPage/StatusPipelinePage";
+import { StatusMultibranchPipelinePage } from "@/POM/pageObjects/pages/StatusPage/StatusMultibranchPipelinePage";
+import { StatusMultiConfigurationProjectPage } from "@/POM/pageObjects/pages/StatusPage/StatusMultiConfigurationProjectPage";
+import { StatusOrganizationFolderPage } from "@/POM/pageObjects/pages/StatusPage/StatusOrganizationFolderPage";
 import { RenameFreestylePage } from "./pages/RenameItemPage/RenameFreestylePage";
 import { RenameFolderPage } from "./pages/RenameItemPage/RenameFolderPage";
 import { RenamePipelinePage } from "./pages/RenameItemPage/RenamePipelinePage";
@@ -31,11 +31,12 @@ export class App {
 	private _configureFolderPage: ConfigureFolderPage | null = null;
 	private _configurePipelinePage: ConfigurePipelinePage | null = null;
 	private _configureOrganizationFolderPage: ConfigureOrganizationFolderPage | null = null;
-	private _folderPage: FolderPage | null = null;
-	private _freestylePage: FreestylePage | null = null;
-	private _multiConfigurationProjectPage: MultiConfigurationProjectPage | null = null;
-	private _organizationFolderPage: OrganizationFolderPage | null = null;
-	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
+	private _statusPipelinePage: StatusPipelinePage | null = null;
+	private _statusFolderPage: StatusFolderPage | null = null;
+	private _statusFreestylePage: StatusFreestylePage | null = null;
+	private _statusMultiConfigurationProjectPage: StatusMultiConfigurationProjectPage | null = null;
+	private _statusOrganizationFolderPage: StatusOrganizationFolderPage | null = null;
+	private _statusMultibranchPipelinePage: StatusMultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: RenameMultibranchPipelinePage | null = null;
 	private _freestyleRenamePage: RenameFreestylePage | null = null;
 	private _folderRenamePage: RenameFolderPage | null = null;
@@ -43,7 +44,6 @@ export class App {
 	private _multiConfigurationRenamePage: RenameMultiConfigurationPage | null = null;
 	private _organizationFolderRenamePage: RenameOrganizationFolderPage | null = null;
 	private _errorPage: ErrorPage | null = null;
-	private _pipelinePage: PipelinePage | null = null;
     private _manageJenkinsPage: ManageJenkinsPage | null = null;
 
 	constructor(private readonly page: Page) { }
@@ -57,39 +57,39 @@ export class App {
 	}
 
 	get configureFreestylePage() {
-		return (this._configureFrestylePage ??= new ConfigureFreestylePage(this.page, () => this.freestylePage));
+		return (this._configureFrestylePage ??= new ConfigureFreestylePage(this.page, () => this.statusFreestylePage));
 	}
 
 	get configureMultibranchPipelinePage() {
-		return (this._configureMultibranchPipelinePage ??= new ConfigureMultibranchPipelinePage(this.page, () => this.multibranchPipelinePage));
+		return (this._configureMultibranchPipelinePage ??= new ConfigureMultibranchPipelinePage(this.page, () => this.statusMultibranchPipelinePage));
 	}
 
 	get configureMultiConfigurationPage() {
-		return (this._configureMultiConfigurationPage ??= new ConfigureMultiConfigurationPage(this.page, () => this.multiConfigurationProjectPage));
+		return (this._configureMultiConfigurationPage ??= new ConfigureMultiConfigurationPage(this.page, () => this.statusMultiConfigurationProjectPage));
 	}
 
 	get configureFolderPage() {
-		return (this._configureFolderPage ??= new ConfigureFolderPage(this.page, () => this.folderPage));
+		return (this._configureFolderPage ??= new ConfigureFolderPage(this.page, () => this.statusFolderPage));
 	}
 
 	get configurePipelinePage() {
-		return (this._configurePipelinePage ??= new ConfigurePipelinePage(this.page, () => this.pipelinePage));
+		return (this._configurePipelinePage ??= new ConfigurePipelinePage(this.page, () => this.statusPipelinePage));
 	}
 
 	get configureOrganizationFolderPage() {
-		return (this._configureOrganizationFolderPage ??= new ConfigureOrganizationFolderPage(this.page, () => this.organizationFolderPage));
+		return (this._configureOrganizationFolderPage ??= new ConfigureOrganizationFolderPage(this.page, () => this.statusOrganizationFolderPage));
 	}
 
-	get folderPage() {
-		return (this._folderPage ??= new FolderPage(this.page,
+	get statusFolderPage() {
+		return (this._statusFolderPage ??= new StatusFolderPage(this.page,
 			{
 				sidebarMenuRename: () => this.folderRenamePage
 			})
 		);
 	}
 
-	get multibranchPipelinePage() {
-		return (this._multibranchPipelinePage ??= new MultibranchPipelinePage(this.page,
+	get statusMultibranchPipelinePage() {
+		return (this._statusMultibranchPipelinePage ??= new StatusMultibranchPipelinePage(this.page,
 			{
 				sidebarMenuRename: () => this.multibranchPipelineRenamePage
 			})
@@ -100,7 +100,7 @@ export class App {
 		return (this._multibranchPipelineRenamePage ??= new RenameMultibranchPipelinePage(this.page,
 			{
 				sidebarMenuRename: () => this.multibranchPipelineRenamePage,
-				renameItem: () => this.multibranchPipelinePage
+				renameItem: () => this.statusMultibranchPipelinePage
 			})
 		);
 	}
@@ -109,7 +109,7 @@ export class App {
 		return (this._freestyleRenamePage ??= new RenameFreestylePage(this.page,
 			{
 				sidebarMenuRename: () => this.freestyleRenamePage,
-				renameItem: () => this.freestylePage
+				renameItem: () => this.statusFreestylePage
 			})
 		);
 	}
@@ -118,7 +118,7 @@ export class App {
 		return (this._folderRenamePage ??= new RenameFolderPage(this.page,
 			{
 				sidebarMenuRename: () => this.folderRenamePage,
-				renameItem: () => this.folderPage
+				renameItem: () => this.statusFolderPage
 			})
 		);
 	}
@@ -127,7 +127,7 @@ export class App {
 		return (this._pipelineRenamePage ??= new RenamePipelinePage(this.page,
 			{
 				sidebarMenuRename: () => this.pipelineRenamePage,
-				renameItem: () => this.pipelinePage
+				renameItem: () => this.statusPipelinePage
 			})
 		);
 	}
@@ -136,7 +136,7 @@ export class App {
 		return (this._multiConfigurationRenamePage ??= new RenameMultiConfigurationPage(this.page,
 			{
 				sidebarMenuRename: () => this.multiConfigurationRenamePage,
-				renameItem: () => this.multiConfigurationProjectPage
+				renameItem: () => this.statusMultiConfigurationProjectPage
 			})
 		);
 	}
@@ -145,7 +145,7 @@ export class App {
 		return (this._organizationFolderRenamePage ??= new RenameOrganizationFolderPage(this.page,
 			{
 				sidebarMenuRename: () => this.organizationFolderRenamePage,
-				renameItem: () => this.organizationFolderPage
+				renameItem: () => this.statusOrganizationFolderPage
 			})
 		);
 	}
@@ -154,32 +154,32 @@ export class App {
 		return (this._errorPage ??= new ErrorPage(this.page));
 	}
 
-	get pipelinePage() {
-		return (this._pipelinePage ??= new PipelinePage(this.page,
+	get statusPipelinePage() {
+		return (this._statusPipelinePage ??= new StatusPipelinePage(this.page,
 			{
 				sidebarMenuRename: () => this.pipelineRenamePage
 			})
 		);
 	}
 
-	get freestylePage() {
-		return (this._freestylePage ??= new FreestylePage(this.page,
+	get statusFreestylePage() {
+		return (this._statusFreestylePage ??= new StatusFreestylePage(this.page,
 			{
 				sidebarMenuRename: () => this.freestyleRenamePage
 			})
 		);
 	}
 
-	get multiConfigurationProjectPage() {
-		return (this._multiConfigurationProjectPage ??= new MultiConfigurationProjectPage(this.page,
+	get statusMultiConfigurationProjectPage() {
+		return (this._statusMultiConfigurationProjectPage ??= new StatusMultiConfigurationProjectPage(this.page,
 			{
 				sidebarMenuRename: () => this.multiConfigurationRenamePage
 			})
 		);
 	}
 
-	get organizationFolderPage() {
-		return (this._organizationFolderPage ??= new OrganizationFolderPage(this.page,
+	get statusOrganizationFolderPage() {
+		return (this._statusOrganizationFolderPage ??= new StatusOrganizationFolderPage(this.page,
 			{
 				sidebarMenuRename: () => this.organizationFolderRenamePage
 			})

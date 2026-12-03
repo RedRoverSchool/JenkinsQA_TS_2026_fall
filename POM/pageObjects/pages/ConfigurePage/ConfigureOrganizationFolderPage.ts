@@ -1,4 +1,4 @@
 import { ConfigurePage } from "./ConfigurePage";
-import { OrganizationFolderPage } from "@/POM/pageObjects/pages/ItemPage/OrganizationFolderPage";
+import { StatusOrganizationFolderPage } from "@/POM/pageObjects/pages/StatusPage/StatusOrganizationFolderPage";
 
-export class ConfigureOrganizationFolderPage extends ConfigurePage<OrganizationFolderPage> {}
+export class ConfigureOrganizationFolderPage extends ConfigurePage<StatusOrganizationFolderPage> {}

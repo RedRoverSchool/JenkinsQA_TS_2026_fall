@@ -1,11 +1,11 @@
-import { RenameItemPage } from "./RenameItemPage";
-import { PipelinePage } from "@/POM/pageObjects/pages/ItemPage/PipelinePage";
+import { RenameItemPage } from ".";
+import { StatusPipelinePage } from "@/POM/pageObjects/pages/StatusPage/StatusPipelinePage";
 import { Page } from "@playwright/test";
-import { NavigationCallbacks } from "../ItemPage/ItemPage";
+import { NavigationCallbacks } from "../StatusPage";
 
 type RenamePipelineTargets = {
     sidebarMenuRename: RenamePipelinePage;
-    renameItem: PipelinePage;
+    renameItem: StatusPipelinePage;
 };
 
 

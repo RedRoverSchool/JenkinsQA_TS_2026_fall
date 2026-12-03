@@ -1,11 +1,11 @@
-import { RenameItemPage } from "./RenameItemPage";
-import { FolderPage } from "@/POM/pageObjects/pages/ItemPage/FolderPage";
+import { RenameItemPage } from ".";
+import { StatusFolderPage } from "@/POM/pageObjects/pages/StatusPage/StatusFolderPage";
 import { Page } from "@playwright/test";
-import { NavigationCallbacks } from "../ItemPage/ItemPage";
+import { NavigationCallbacks } from "../StatusPage";
 
 type RenameFolderTargets = {
     sidebarMenuRename: RenameFolderPage;
-    renameItem: FolderPage;
+    renameItem: StatusFolderPage;
 };
 
 

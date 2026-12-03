@@ -1,12 +1,12 @@
-import { MultibranchPipelinePage } from "@/POM/pageObjects/pages/ItemPage/MultibranchPipelinePage";
-import { RenameItemPage } from "./RenameItemPage";
+import { StatusMultibranchPipelinePage } from "@/POM/pageObjects/pages/StatusPage/StatusMultibranchPipelinePage";
+import { RenameItemPage } from ".";
 
 import { Page } from "@playwright/test";
-import { NavigationCallbacks } from "../ItemPage/ItemPage";
+import { NavigationCallbacks } from "../StatusPage";
 
 type RenameMultibranchPipelineTargets = {
     sidebarMenuRename: RenameMultibranchPipelinePage;
-    renameItem: MultibranchPipelinePage;
+    renameItem: StatusMultibranchPipelinePage;
 };
 
 

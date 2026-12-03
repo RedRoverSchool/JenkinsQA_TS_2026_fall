@@ -1,5 +1,5 @@
 import { ConfigurePage } from "./ConfigurePage";
 
-import { FreestylePage } from "@/POM/pageObjects/pages/ItemPage/FreestylePage";
+import { StatusFreestylePage } from "@/POM/pageObjects/pages/StatusPage/StatusFreestylePage";
 
-export class ConfigureFreestylePage extends ConfigurePage<FreestylePage>{}
+export class ConfigureFreestylePage extends ConfigurePage<StatusFreestylePage>{}

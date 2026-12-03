@@ -1,11 +1,11 @@
-import { RenameItemPage } from "./RenameItemPage";
-import { MultiConfigurationProjectPage } from "@/POM/pageObjects/pages/ItemPage/MultiConfigurationProjectPage";
+import { RenameItemPage } from ".";
+import { StatusMultiConfigurationProjectPage } from "@/POM/pageObjects/pages/StatusPage/StatusMultiConfigurationProjectPage";
 import { Page } from "@playwright/test";
-import { NavigationCallbacks } from "../ItemPage/ItemPage";
+import { NavigationCallbacks } from "../StatusPage";
 
 type RenameMultiConfigurationTargets = {
     sidebarMenuRename: RenameMultiConfigurationPage;
-    renameItem: MultiConfigurationProjectPage;
+    renameItem: StatusMultiConfigurationProjectPage;
 };
 
 

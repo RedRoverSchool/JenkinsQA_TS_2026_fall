@@ -90,8 +90,8 @@ test.describe("US_01.002 | Folder", () => {
 
 		const configurePage = await createNewItem(ItemType.Folder, newItemPageData.dashboardItemsNames.get(ItemType.Folder));
 		configurePage.clickSaveButton();
-		await app.folderPage.clickDeleteButton();
-		await app.folderPage.clickConfirmDeleteButton();
+		await app.statusFolderPage.clickDeleteButton();
+		await app.statusFolderPage.clickConfirmDeleteButton();
 
 		await expect(app.homePage.projectStatusItemName()).not.toBeVisible();
 	});

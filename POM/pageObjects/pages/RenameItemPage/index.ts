@@ -1,4 +1,4 @@
-import { ItemPage, RenameTargets } from "../ItemPage/ItemPage";
+import { ItemPage, RenameTargets } from "../StatusPage";
 
 export abstract class RenameItemPage<TTargets extends RenameTargets> extends ItemPage<TTargets> {
 

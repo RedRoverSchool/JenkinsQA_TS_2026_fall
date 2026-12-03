@@ -10,7 +10,7 @@ test.describe("US_06.002 | Multibranch Pipeline Configuration > Rename", () => {
         await app.newItemPage.clickItemType(ItemType.MultibranchPipeline);
         await app.newItemPage.clickOkButton();
         await app.configureMultibranchPipelinePage.clickSaveButton();
-        await app.multibranchPipelinePage.clickRenameButton();
+        await app.statusMultibranchPipelinePage.clickRenameButton();
         await app.multibranchPipelineRenamePage.clearNewNameField();
         const errorMessage = "No name is specified";
         await expect(app.multibranchPipelineRenamePage.errorMessage()).toBeVisible(); 

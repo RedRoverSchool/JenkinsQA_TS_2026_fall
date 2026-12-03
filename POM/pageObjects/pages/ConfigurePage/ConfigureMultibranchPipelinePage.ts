@@ -1,5 +1,5 @@
 import { ConfigurePage } from "./ConfigurePage";
-import { MultibranchPipelinePage } from "@/POM/pageObjects/pages/ItemPage/MultibranchPipelinePage";
+import { StatusMultibranchPipelinePage } from "@/POM/pageObjects/pages/StatusPage/StatusMultibranchPipelinePage";
 
 
-export class ConfigureMultibranchPipelinePage extends ConfigurePage<MultibranchPipelinePage> {}
+export class ConfigureMultibranchPipelinePage extends ConfigurePage<StatusMultibranchPipelinePage> {}
