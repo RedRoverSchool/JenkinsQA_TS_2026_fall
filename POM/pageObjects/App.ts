@@ -1,5 +1,6 @@
 import { Page } from "@playwright/test";
 import { CreateItemFlow } from "@/POM/testFlows/CreateItemFlow";
+import AxeBuilder from "@axe-core/playwright";
 import { HomePage } from "./pages/HomePage";
 import { NewItemPage } from "./pages/NewItemPage";
 import { ConfigureFreestylePage } from "./pages/ConfigurePage/ConfigureFreestylePage";
@@ -15,6 +16,7 @@ import { ErrorPage } from "./pages/ErrorPage";
 import { PipelinePage } from "./pages/PipelinePage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
 import { ItemType } from "../testData/jobInfoData"
+import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
 
 export class App {
 	// test flows
@@ -29,12 +31,13 @@ export class App {
 	private _configureFolderPage: ConfigureFolderPage | null = null;
 	private _configurePipelinePage: ConfigurePipelinePage | null = null;
 	private _configureOrganizationFolderPage: ConfigureOrganizationFolderPage | null = null;
-	private _folderPage: StatusFolderPage | null = null;
+	private _statusFolderPage: StatusFolderPage | null = null;
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _errorPage: ErrorPage | null = null;
 	private _pipelinePage: PipelinePage | null = null;
 	private _manageJenkinsPage: ManageJenkinsPage | null = null;
+	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
 
 	constructor(private readonly page: Page) { };
 
@@ -68,6 +71,27 @@ export class App {
 	// test flow getters
 	get createItemFlow() {
 		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage));
+	}
+
+	// accessibility
+	async checkPageAccessibility(includeSelector?: string, excludeSelector?: string) {
+		const builder = new AxeBuilder({ page: this.page }).withTags(["wcag2a", "wcag2aa"]);
+
+		// include тестирует только этот элемент, пропускает все остальное
+		if (includeSelector) {
+			builder.include(includeSelector);
+		}
+
+		// exclude
+		//      если includeSelector существует, тестирует его, но игнорирует excludeSelector внутри
+		//      если includeSelector отсутствует, то тестирует всю страницу и игнорирует excludeSelector
+		if (excludeSelector) {
+			builder.exclude(excludeSelector);
+		}
+
+		const result = await builder.analyze();
+
+		return result.violations;
 	}
 
 	// page props getters
@@ -104,7 +128,7 @@ export class App {
 	}
 
 	get statusFolderPage() {
-		return (this._folderPage ??= new StatusFolderPage(this.page));
+		return (this._statusFolderPage ??= new StatusFolderPage(this.page));
 	}
 
 	get multibranchPipelinePage() {
@@ -125,5 +149,9 @@ export class App {
 
 	get manageJenkinsPage() {
 		return (this._manageJenkinsPage ??= new ManageJenkinsPage(this.page));
+	}
+
+	get aboutJenkinsPage() {
+		return (this._aboutJenkinsPage ??= new AboutJenkinsPage(this.page));
 	}
 }

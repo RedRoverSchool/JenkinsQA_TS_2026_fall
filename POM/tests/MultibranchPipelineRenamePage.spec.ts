@@ -1,18 +1,20 @@
-import { test, expect, App, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
-import { newItemPageData } from "../testData/newItemPageData";
-import { ItemTypeByName } from "../testData/jobInfoData";
+import { test, expect, App } from "@/POM/fixtures/baseFixture";
+import { errorMessagesData } from "../testData/errorMessagesData";
+import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
 
-test.describe("US_06.002 | Multibranch Pipeline Configuration > Rename", () => {
-	test("TC_POM_06.002.02 | Verify error when renaming with empty name", async ({ app }: { app: App }) => {
-		await app.homePage.clickNewItemLink();
-		await app.newItemPage.fillItemNameField(newItemPageData.itemName);
-		await app.newItemPage.clickItemType(ItemTypeByName.MultibranchPipeline);
-		await app.newItemPage.clickOkButton();
+
+test.describe("Rename Multibranch Pipeline Configuration Tests", () => {
+	test("TC_06.002.02 | Verify error with empty name", async ({ app }: { app: App }) => {
+		await app.createItemFlow.createItem(
+					SourceLink.NewItemLink,
+					jobInfoData.itemName,
+					ItemType.MultibranchPipeline
+				);
+		
 		await app.configureMultibranchPipelinePage.clickSaveButton();
 		await app.multibranchPipelinePage.clickRenameButton();
-		await app.multibranchPipelineRenamePage.clearNewNameField();
-		const errorMessage = "No name is specified";
+		await app.multibranchPipelineRenamePage.clearNewNameField();		
 		await expect(app.multibranchPipelineRenamePage.errorMessage()).toBeVisible();
-		await expect(app.multibranchPipelineRenamePage.errorMessage()).toHaveText(errorMessage);
+		await expect(app.multibranchPipelineRenamePage.errorMessage()).toHaveText(errorMessagesData.emptyNameMessage);
 	});
 });

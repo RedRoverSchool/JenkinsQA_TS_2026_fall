@@ -40,6 +40,10 @@ export const jobInfoData = {
 		ItemTypeByName.Folder,
 		ItemTypeByName.MultibranchPipeline,
 		ItemTypeByName.OrganizationFolder
-	]
+	],
+	sourceItemName: `source-${faker.word.noun()}`,
+	copyItemName: `copy-${faker.word.noun()}`,
+	nonExistingItemName: "non-existing-item",
+	description: faker.lorem.sentence(),
 };
 

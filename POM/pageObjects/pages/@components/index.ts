@@ -19,4 +19,8 @@ export abstract class BasePage {
 	async verifyUrl(regExpr: RegExp) {
 		await expect(this.page).toHaveURL(regExpr);
 	}
+
+	async getUrl(): Promise<string> {
+        return this.page.url();
+    }
 }
