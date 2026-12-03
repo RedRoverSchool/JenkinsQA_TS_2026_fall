@@ -9,11 +9,6 @@ export class ManageJenkinsPage extends BasePage {
     searchResultsDropdown = () => this.page.locator(".jenkins-search__results-container");
     noResultsMessage = () => this.page.locator(".jenkins-search__results-item--no-results");
 
-    // getRandomSettingWord(): ManageJenkinsSettings {
-    //     return faker.helpers.enumValue(ManageJenkinsSettings);
-    // }
-
-
     async fillSearchField(setting: ManageJenkinsSettings | string): Promise<this> {
         await this.searchField().fill(setting);
         return this;
