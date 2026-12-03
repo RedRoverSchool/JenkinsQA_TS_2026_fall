@@ -1,5 +1,5 @@
 import { test, expect, App } from "@/POM/fixtures/baseFixture";
-import { footerAboutPageData } from "@/POM/testData/globalData";
+import { urlAboutPageData } from "@/POM/testData/globalData";
 
 test.describe("About Jenkins Page Tests ", () => {
 	
@@ -7,6 +7,8 @@ test.describe("About Jenkins Page Tests ", () => {
 
 			await app.homePage.footer.clickJenkinsVersionButton();
 			await app.homePage.footer.clickAboutJenkinsLink();
-			await app.aboutJenkinsPage.verifyUrl(footerAboutPageData.aboutUrlPart);
+
+			const currentUrlAboutPage = await app.aboutJenkinsPage.getUrlAboutPage();
+			expect(currentUrlAboutPage).toContain(urlAboutPageData.aboutUrlPart);
 	});
 });
