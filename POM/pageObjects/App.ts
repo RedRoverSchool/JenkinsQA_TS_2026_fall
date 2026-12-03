@@ -38,14 +38,28 @@ export class App {
 
 	constructor(private readonly page: Page) {};
 	itemTypeRelations = [
-		{itemType:ItemType.Pipeline,configurePage:this.configurePipelinePage},
-		{itemType:ItemType.FreestyleProject,configurePage:this.configureFreestylePage},
-		{itemType:ItemType.Folder,configurePage:this.configureFolderPage},
-		{itemType:ItemType.MultiConfigurationProject,configurePage:this.configureMultiConfigurationPage},
-		{itemType:ItemType.MultibranchPipeline,configurePage:this.configureMultibranchPipelinePage},
-		{itemType:ItemType.OrganizationFolder,configurePage:this.configureOrganizationFolderPage},
+		{ 
+    itemType:ItemType.Pipeline,
+    configurePage:this.configurePipelinePage, 
+  },
+		{ 
+    itemType:ItemType.FreestyleProject,
+    configurePage:this.configureFreestylePage,
+  },
+		{ itemType:ItemType.Folder,
+    configurePage:this.configureFolderPage
+  },
+		{ itemType:ItemType.MultiConfigurationProject,
+    configurePage:this.configureMultiConfigurationPage,
+  },
+		{
+    itemType:ItemType.MultibranchPipeline,
+    configurePage:this.configureMultibranchPipelinePage,
+  },
+		{ itemType:ItemType.OrganizationFolder,
+    configurePage:this.configureOrganizationFolderPage
+  },
 	];
-	static typeRelationsCount = 6;
 	
 	// test flow getters
 	get createItemFlow() {
