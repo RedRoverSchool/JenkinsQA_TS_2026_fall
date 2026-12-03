@@ -11,8 +11,6 @@ export enum ItemTypeByName {
 
 export const newItemPageData = {
 	itemName: faker.word.noun(),
-	sourceItemName: `source-${faker.word.noun()}`,
-	copyItemName: `copy-${faker.word.noun()}`,
 	nonExistingItemName: "non-existing-item",
 	folderName: faker.lorem.word(),
 	timestampItemName: () => {
