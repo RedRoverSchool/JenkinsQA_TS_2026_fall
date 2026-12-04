@@ -43,3 +43,170 @@ test.describe("Playground Tests - not real tests", () => {
 	//     })
 	// });
 });
+
+
+// advanced grepping (фильтрация тестов)
+--------------------------------------------
+
+// test.describe("grepping", { tag: "@regression" }, () => {
+// 	test("test 1", { tag: ["@billing", "@critical"] }, async ({ app }: { app: App }) => {
+// 		// test here
+// 	});
+
+// 	test("test 2", { tag: "@smoke"}, async ({ app }: { app: App }) => {
+// 		// test here
+// 	});
+
+// 	test("test 3", { tag: ["@billing", "@critical", "@slow"] }, async ({ app }: { app: App }) => {
+// 		// test here
+// 	});
+// });
+
+
+// npx playwright test --grep "@smoke"
+// npx playwright test --grep "@smoke | @billing"  (или)
+// npx playwright test --grep "(?=.*@billing)(?=.*@critical)"  (и)
+
+// npx playwright test --grep-invert "@slow"
+
+// npx playwright test --grep "(?=.*@billing)(?=.*@critical)" --grep-invert "@slow"
+
+// ^ - начать с 
+// $ - закончить с 
+
+
+// test("test 3", { tag: ["@auth", "@billing", "@mobile", "@smoke"] }, async ({ app }: { app: App }) => {});
+
+// test("test 3", { tag: ["@auth", "@billing", "@mobile", "@regression", "@slow", "@smoke", "@webhook"] }, async ({ app }: { app: App }) => {});
+
+// npx playwright test --grep "^@auth @billing @mobile @smoke$"
+
+// npx playwright test --grep "@smoke\b"    @smoke   @smoke-fast  @smokeslow
+
+
+
+
+// // playwright.config.ts
+
+// import { defineConfig } from "@playwright/test";
+
+// export default defineConfig({
+//     projects: [
+//         {
+//             name: "smoke",
+//             grep: /@smoke/
+//         },
+//         {
+//             name: "smoke-and-slow-but-not-regression",
+//             grep: /(?=.*@smoke)(?=.*@slow)/,
+//             grepInvert: /@regression/
+//         },
+//         {
+//             name: "not-flaky",
+//             grepInvert: /@flaky/
+//         }
+//     ]
+// })
+
+// npx playwright test --project=smoke-and-slow-but-not-regression
+
+
+
+// // package.json
+
+// {
+	
+// 	"scripts": {
+// 		"build": "tsc && tsc-alias",
+// 		"test": "npx playwright test",
+//         "test:smoke": "npx playwright test --grep \"@smoke\"",
+//         "test:regression": "npx playwright test --grep \"@regression\""
+// 	},
+// }
+
+
+// npm run test:smoke
+
+
+// // ci
+
+// on: 
+//     pull_request:
+//         branches: [main]
+
+//     schedule:
+//         - cron: "0 2 * * *"
+
+// jobs:
+//     test:
+//         runs-on: ubuntu-latest
+//         steps:
+//             - uses: actions/checkout@v4
+
+//             - uses: actions/setup-node@v4
+//               with:
+//                   node-version: 20
+
+//             - name: Set up Java 25
+//               uses: actions/setup-java@v4
+//               with:
+//                   java-version: "25"
+//                   distribution: "temurin"
+
+//             - name: run pr checks
+//               if: github.event_name == "pull_request"
+//               run: npx playwright test --grep "@smoke"
+
+//             - name: run nightly regression
+//               if: github.event_name == "schedule"
+//               run: npx playwrgiht test --grep "@regression"
+
+
+
+
+// cron: "0           2                       *                 *         *"
+
+//     minute      hour (24-hour format)     day of month      month    day of week
+//     * - any
+
+
+
+
+
+// chaining
+
+
+		// await this.homePage.clickNewItemLink();
+		// await this.newItemPage.fillItemNameField(itemName);
+		// await this.newItemPage.selectItemType(itemType);
+		// await this.newItemPage.clickOkButton();
+
+
+        // await this.homePage
+        //     .clickNewItemLink()
+        //     .then(async (o) => await o.fillItemNameField(itemName))
+        //     .then(async (o) => await o.selectItemType(itemType))
+        //     .then(async (o) => await o.clickOkButton())
+
+
+
+
+// accessibility testing
+
+// WCAG (Web Content Accessibility Guidelines)
+
+/*
+
+A  wcag2.0  2.1  2.2
+AA
+AAA
+
+
+wcag2a, wcag2aa, wcag21a, wcag21aa
+
+*/
+
+
+// axe-core/playwright
+
+// npm install
