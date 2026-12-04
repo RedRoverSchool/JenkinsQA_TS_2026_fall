@@ -7,7 +7,7 @@ test.describe("Manage Jenkins Page Tests", () => {
         await expect(app.manageJenkinsPage.systemConfigurationHeading()).toBeVisible();
     });
 
-    test(`TC_POM_10.002.01 | Verify that matching  setting appear in the dropdown when searching on the Manage Jenkins page`, async ({ app }: { app: App }) => {
+    test(`TC_POM_10.002.01 | Verify matching settings in search dropdown`, async ({ app }: { app: App }) => {
         await app.homePage.header.clickManageJenkinsAction();
         const randomSettingWord = await app.manageJenkinsPage.fillRandomSettingWord();
 
