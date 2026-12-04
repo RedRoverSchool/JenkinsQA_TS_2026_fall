@@ -1,8 +1,5 @@
 import { test, expect, App } from "@/POM/fixtures/baseFixture";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
-import { ItemTypeByName, newItemPageData } from "../testData/newItemPageData";
-import { ConfigurePipelinePage } from "../pageObjects/pages/ConfigurePage/ConfigurePipelinePage";
-import { ItemType, jobInfoData, SourceLink } from "../testData/jobInfoData";
 
 test.describe("Configure Pipeline Page Tests", () => {
 	test("TC_03.003.01 | Choose Build after other project", async ({ app }: { app: App }) => {
@@ -41,7 +38,7 @@ test.describe("Configure Pipeline Page Tests", () => {
 
 		await app.configurePipelinePage.fillDescriptionField(jobInfoData.description);
 		await app.configurePipelinePage.clickSaveButton();
-		await app.pipelinePage.header.clickLogo();
+		await app.statusPipelinePage.header.clickLogo();
 
 		await app.homePage.clickNewItemLink();
 		await app.newItemPage.fillItemNameField(jobInfoData.copyItemName);
