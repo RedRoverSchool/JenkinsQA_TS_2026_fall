@@ -1,10 +1,10 @@
 import { expect, App } from "@/POM/fixtures/baseFixture";
+import AxeBuilder from "@axe-core/playwright";
 import { newItemPageData, ItemTypeByName } from "../testData/newItemPageData";
 import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
 import { test, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
 import { multibranchPipelinePageData } from "../testData/multibranchPipelineRenamePageData";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
-
 
 test.describe("Home Page Tests", () => {
 	test("TC_01.001.01 | Verify item creation", async ({ app }: { app: App }) => {
@@ -19,19 +19,50 @@ test.describe("Home Page Tests", () => {
 		await expect(app.homePage.itemName()).toHaveText(jobInfoData.itemName);
 	});
 
-	test("TC_01.002.12 | Verify deleting a folder", async ({ app }: { app: App } ) => {
-		await app.createItemFlow.createItem(
-			SourceLink.NewItemLink,
-			jobInfoData.itemName,
-			ItemType.Folder
-		);
+	test("TC_01.002.12 | Verify deleting a folder", async ({ app }: { app: App }) => {
+		await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, ItemType.Folder);
 		await app.configureFolderPage.clickSaveButton();
 		await app.statusFolderPage.clickDeleteFolderButton();
 		await app.statusFolderPage.clickConfirmDeleteButton();
-				
+
 		await expect(
-        	app.homePage.projectStatusItemName().filter({ hasText: jobInfoData.itemName })  
-    	).not.toBeVisible();
+			app.homePage.projectStatusItemName().filter({ hasText: jobInfoData.itemName })
+		).not.toBeVisible();
+	});
+});
+
+test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
+	test("acc1", async ({ app }: { app: App }) => {
+		const violations = await app.checkPageAccessibility();
+
+		expect(violations).toEqual([]);
+	});
+
+	// ошибок не больше чем 10 (например) --> обычно плохо
+	test("acc2", async ({ app }: { app: App }) => {
+		const violations = await app.checkPageAccessibility();
+
+		expect(violations.length).toBeLessThan(10);
+	});
+
+	// фильтруем только важные ошибки
+	test("acc3", async ({ app }: { app: App }) => {
+		const violations = await app.checkPageAccessibility();
+
+		const highImpactViolations = violations.filter(
+			(v) => v.impact === "critical" || v.impact === "serious"
+		);
+
+		expect(highImpactViolations).toEqual([]);
+	});
+
+	// фокусируемся на одну ошибку, например alt tag на картинке.
+	test("acc4", async ({ app }: { app: App }) => {
+		const violations = await app.checkPageAccessibility();
+
+		const altTextFails = violations.filter((v) => v.id == "image-alt");
+
+		expect(altTextFails).toEqual([]);
 	});
 
 	test("TC_01.003.05 | Verify that item is not created from non-existing source", async ({ app }: { app: App }) => {
@@ -118,8 +149,6 @@ newItemPageData.itemTypes.forEach((itemType: ItemTypeByName) => {
 		});
 	});
 });
-
-
 
 test.describe("US_06.002 | Multibranch-pipeline Configuration | Rename ", () => {
 	test("TC_POM_06.002.01 | Verify successful rename of Multibranch Pipeline", async ({

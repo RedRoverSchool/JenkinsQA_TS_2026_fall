@@ -1,5 +1,6 @@
 import { Page } from "@playwright/test";
 import { CreateItemFlow } from "@/POM/testFlows/CreateItemFlow";
+import AxeBuilder from "@axe-core/playwright";
 import { HomePage } from "./pages/HomePage";
 import { NewItemPage } from "./pages/NewItemPage";
 import { ConfigureFreestylePage } from "./pages/ConfigurePage/ConfigureFreestylePage";
@@ -14,7 +15,7 @@ import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRename
 import { ErrorPage } from "./pages/ErrorPage";
 import { PipelinePage } from "./pages/PipelinePage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
-import {AboutJenkinsPage} from "./pages/AboutJenkinsPage";
+import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
 
 export class App {
 	// test flows
@@ -42,6 +43,27 @@ export class App {
 	// test flow getters
 	get createItemFlow() {
 		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage));
+	}
+
+	// accessibility
+	async checkPageAccessibility(includeSelector?: string, excludeSelector?: string) {
+		const builder = new AxeBuilder({ page: this.page }).withTags(["wcag2a", "wcag2aa"]);
+
+		// include тестирует только этот элемент, пропускает все остальное
+		if (includeSelector) {
+			builder.include(includeSelector);
+		}
+
+		// exclude
+		//      если includeSelector существует, тестирует его, но игнорирует excludeSelector внутри
+		//      если includeSelector отсутствует, то тестирует всю страницу и игнорирует excludeSelector
+		if (excludeSelector) {
+			builder.exclude(excludeSelector);
+		}
+
+		const result = await builder.analyze();
+
+		return result.violations;
 	}
 
 	// page props getters
