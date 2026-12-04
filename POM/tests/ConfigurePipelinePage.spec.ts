@@ -12,7 +12,6 @@ test.describe("Configure Pipeline Page Tests", () => {
 					ItemType.FreestyleProject
 				);
 
-		await app.configureFreestylePage.clickSaveButton();
 		await app.configureFreestylePage.header.clickLogo();
 
 		await app.createItemFlow.createItem(
