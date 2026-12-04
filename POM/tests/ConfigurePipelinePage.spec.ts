@@ -1,5 +1,8 @@
 import { test, expect, App } from "@/POM/fixtures/baseFixture";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
+import { ItemTypeByName, newItemPageData } from "../testData/newItemPageData";
+import { ConfigurePipelinePage } from "../pageObjects/pages/ConfigurePage/ConfigurePipelinePage";
+import { ItemType, jobInfoData, SourceLink } from "../testData/jobInfoData";
 
 test.describe("Configure Pipeline Page Tests", () => {
 	test("TC_03.003.01 | Choose Build after other project", async ({ app }: { app: App }) => {
@@ -29,5 +32,24 @@ test.describe("Configure Pipeline Page Tests", () => {
 		await app.configurePipelinePage.clickTriggersButton();
 
 		await expect(app.configurePipelinePage.buildAfterProjectsField()).toHaveValue(projectName);
+	});
+
+	test("TC_01.003.04 | Verify that description is copied from the source item", async ({ app }:
+		{ app: App }) => {
+
+		await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.sourceItemName, ItemType.Pipeline);
+
+		await app.configurePipelinePage.fillDescriptionField(jobInfoData.description);
+		await app.configurePipelinePage.clickSaveButton();
+		await app.pipelinePage.header.clickLogo();
+
+		await app.homePage.clickNewItemLink();
+		await app.newItemPage.fillItemNameField(jobInfoData.copyItemName);
+		await app.newItemPage.clickDuplicateItemOption();
+		await app.newItemPage.fillDuplicateItemField(jobInfoData.sourceItemName);
+		await app.newItemPage.clickDuplicateItemDropdownOption(jobInfoData.sourceItemName);
+		await app.newItemPage.clickOkButton();
+
+		await expect(app.configurePipelinePage.descriptionField()).toHaveValue(jobInfoData.description);
 	});
 });
