@@ -1,6 +1,6 @@
 import type { HomePage } from "@/POM/pageObjects/pages/HomePage";
 import type { NewItemPage } from "@/POM/pageObjects/pages/NewItemPage";
-import { SourceLink, ItemType } from "../testData/jobInfoData";
+import { SourceLink, ItemType, jobInfoData } from "../testData/jobInfoData";
 
 export class CreateItemFlow {
 	constructor(
@@ -8,7 +8,11 @@ export class CreateItemFlow {
 		private readonly newItemPage: NewItemPage
 	) {}
 
-	async createItem(sourceLink: SourceLink, itemName: string, itemType: ItemType): Promise<void> {
+	async createItem(
+		itemType: ItemType, 
+		itemName: string = jobInfoData.timestampItemName(),
+		sourceLink: SourceLink = SourceLink.NewItemLink
+	): Promise<void> {
 		if (sourceLink === SourceLink.CreateJobLink) {
 			await this.homePage.clickCreateJobLink();
 		} else {

@@ -41,6 +41,9 @@ export const jobInfoData = {
 		ItemTypeByName.MultibranchPipeline,
 		ItemTypeByName.OrganizationFolder
 	],
+	timestampItemName: () => {
+		return `item-${Date.now()}`;
+	},
 	sourceItemName: `source-${faker.word.noun()}`,
 	copyItemName: `copy-${faker.word.noun()}`,
 	nonExistingItemName: "non-existing-item",

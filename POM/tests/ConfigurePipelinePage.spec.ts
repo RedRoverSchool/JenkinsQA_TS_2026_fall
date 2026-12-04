@@ -11,7 +11,7 @@ test.describe("Configure Pipeline Page Tests", () => {
 		createNewItem,
 		navigateToHomePageFrom
 	}: { app: App } & ItemCreationFixtures & NavigationFixtures) => {
-		const projectName = newItemPageData.timestampItemName();
+		const projectName = jobInfoData.timestampItemName();
 
 		const configurePageProject = await createNewItem(ItemTypeByName.FreestyleProject, projectName);
 		await app.configureFreestylePage.clickSaveButton();
@@ -33,7 +33,7 @@ test.describe("Configure Pipeline Page Tests", () => {
 	test("TC_01.003.04 | Verify that description is copied from the source item", async ({ app }:
 		{ app: App }) => {
 
-		await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.sourceItemName, ItemType.Pipeline);
+		await app.createItemFlow.createItem(ItemType.Pipeline, jobInfoData.sourceItemName);
 
 		await app.configurePipelinePage.fillDescriptionField(jobInfoData.description);
 		await app.configurePipelinePage.clickSaveButton();
