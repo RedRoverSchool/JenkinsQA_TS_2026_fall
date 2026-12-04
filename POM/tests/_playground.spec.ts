@@ -1,7 +1,9 @@
 import { Page } from "@/base";
 import { test, expect, App } from "@/POM/fixtures/baseFixture";
+import { globalSettings } from "../testData/globalData";
 
-test.describe("Playground Tests - not real tests", () => {
+test.describe("Playground Tests - not real tests",
+	{ tag: globalSettings.tag }, () => {
 	test("name of the test", async ({ app }: { app: App }) => {
 		// test here
 	});

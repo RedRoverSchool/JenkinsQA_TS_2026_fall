@@ -4,8 +4,10 @@ import { newItemPageData } from "../testData/newItemPageData";
 import { ItemTypeByName } from "../testData/jobInfoData";
 import { ConfigurePipelinePage } from "../pageObjects/pages/ConfigurePage/ConfigurePipelinePage";
 import { ItemType, jobInfoData, SourceLink } from "../testData/jobInfoData";
+import { globalSettings } from "../testData/globalData";
 
-test.describe("Configure Pipeline Page Tests", () => {
+test.describe("Configure Pipeline Page Tests",
+	{ tag: globalSettings.tag }, () => {
 	test("TC_03.003.01 | Choose Build after other project", async ({
 		app,
 		createNewItem,
@@ -13,9 +15,14 @@ test.describe("Configure Pipeline Page Tests", () => {
 	}: { app: App } & ItemCreationFixtures & NavigationFixtures) => {
 		const projectName = jobInfoData.timestampItemName();
 
-		const configurePageProject = await createNewItem(ItemTypeByName.FreestyleProject, projectName);
+		
+		await app.createItemFlow.createItem(
+						ItemType.FreestyleProject,
+						projectName
+					);
+		
 		await app.configureFreestylePage.clickSaveButton();
-		await navigateToHomePageFrom(configurePageProject);
+		await app.statusFolderPage.header.clickLogo();
 
 		const configurePipelinePage = (await createNewItem(ItemTypeByName.Pipeline)) as ConfigurePipelinePage;
 
