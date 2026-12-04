@@ -1,5 +1,4 @@
 import { expect, App } from "@/POM/fixtures/baseFixture";
-import AxeBuilder from "@axe-core/playwright";
 import { newItemPageData, ItemTypeByName } from "../testData/newItemPageData";
 import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
 import { test, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
@@ -28,6 +27,25 @@ test.describe("Home Page Tests", () => {
 		await expect(
 			app.homePage.projectStatusItemName().filter({ hasText: jobInfoData.itemName })
 		).not.toBeVisible();
+	});
+
+	test("TC_01.003.05 | Verify that item is not created from non-existing source", async ({
+		app
+	}: {
+		app: App;
+	}) => {
+		await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, ItemType.Pipeline);
+
+		await app.configurePipelinePage.header.clickLogo();
+
+		await app.homePage.clickNewItemLink();
+		await app.newItemPage.fillItemNameField(jobInfoData.copyItemName);
+		await app.newItemPage.clickDuplicateItemOption();
+		await app.newItemPage.fillDuplicateItemField(jobInfoData.nonExistingItemName);
+		await app.newItemPage.clickOkButton();
+		await app.errorPage.header.clickLogo();
+
+		expect(await app.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
 	});
 });
 
@@ -63,25 +81,6 @@ test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
 		const altTextFails = violations.filter((v) => v.id == "image-alt");
 
 		expect(altTextFails).toEqual([]);
-	});
-
-	test("TC_01.003.05 | Verify that item is not created from non-existing source", async ({ app }: { app: App }) => {
-		await app.createItemFlow.createItem(
-			SourceLink.NewItemLink,
-			jobInfoData.itemName,
-			ItemType.Pipeline
-		);
-
-		await app.configurePipelinePage.header.clickLogo();
-
-		await app.homePage.clickNewItemLink();
-		await app.newItemPage.fillItemNameField(jobInfoData.copyItemName);
-		await app.newItemPage.clickDuplicateItemOption();
-		await app.newItemPage.fillDuplicateItemField(jobInfoData.nonExistingItemName);
-		await app.newItemPage.clickOkButton();
-		await app.errorPage.header.clickLogo();
-
-		expect(await app.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
 	});
 });
 
