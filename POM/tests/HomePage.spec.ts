@@ -48,6 +48,22 @@ test.describe("Home Page Tests", () => {
 
 		expect(await app.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
 	});
+
+	for (let i=1; i<=jobInfoData.itemTypes.length; i++) {
+		const indexOfType = i - 1;
+		test(`TC_POM_0${i+1}.001.01 | Verify dropdown configure option for ${jobInfoData.itemTypes[indexOfType]}`, async ({ app }: { app: App }) => {
+			await app.createItemFlow.createItem(
+				SourceLink.NewItemLink,
+				jobInfoData.itemName,
+				app.itemTypeRelations[indexOfType].itemType
+			);
+			await app.itemTypeRelations[indexOfType].configurePage.header.clickLogo();
+			await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
+			await app.homePage.expandItemDropdownMenu(jobInfoData.itemName)
+
+			expect(await app.homePage.getDropdownMenuList()).toContain(jobInfoData.jobPopupOptions.configure);
+		});
+	}	
 });
 
 test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
@@ -84,21 +100,6 @@ test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
 		expect(altTextFails).toEqual([]);
 	});
 
-	for (let i=1; i<=jobInfoData.itemTypes.length; i++) {
-		const indexOfType = i - 1;
-		test(`TC_POM_0${i+1}.001.01 | Verify dropdown configure option for ${jobInfoData.itemTypes[indexOfType]}`, async ({ app }: { app: App }) => {
-			await app.createItemFlow.createItem(
-				SourceLink.NewItemLink,
-				jobInfoData.itemName,
-				app.itemTypeRelations[indexOfType].itemType
-			);
-			await app.itemTypeRelations[indexOfType].configurePage.header.clickLogo();
-			await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
-			await app.homePage.expandItemDropdownMenu(jobInfoData.itemName)
-
-			expect(await app.homePage.getDropdownMenuList()).toContain(jobInfoData.jobPopupOptions.configure);
-		});
-	}	
 });
 
 // ------
