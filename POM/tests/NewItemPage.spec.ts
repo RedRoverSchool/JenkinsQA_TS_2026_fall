@@ -1,9 +1,10 @@
 import { newItemPageData } from "../testData/newItemPageData";
 import { ItemType } from "../testData/jobInfoData";
 import { test, expect, App } from "@/POM/fixtures/baseFixture";
+import { globalSettings } from "../testData/globalData";
 
 test.describe("New Item Page Tests",
-	{ tag: "@only" }, () => {
+	{ tag: globalSettings.tag }, () => {
 	for (const symbol of newItemPageData.unsafeCharacters) {
 		test(`TC_01.001.17 | Verify validation message for unsafe character "${symbol}"`, 
 			

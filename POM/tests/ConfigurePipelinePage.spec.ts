@@ -15,14 +15,9 @@ test.describe("Configure Pipeline Page Tests",
 	}: { app: App } & ItemCreationFixtures & NavigationFixtures) => {
 		const projectName = jobInfoData.timestampItemName();
 
-		
-		await app.createItemFlow.createItem(
-						ItemType.FreestyleProject,
-						projectName
-					);
-		
+		const configurePageProject = await createNewItem(ItemTypeByName.FreestyleProject, projectName);
 		await app.configureFreestylePage.clickSaveButton();
-		await app.statusFolderPage.header.clickLogo();
+		await navigateToHomePageFrom(configurePageProject);
 
 		const configurePipelinePage = (await createNewItem(ItemTypeByName.Pipeline)) as ConfigurePipelinePage;
 
