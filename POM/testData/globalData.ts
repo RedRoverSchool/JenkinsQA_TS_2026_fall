@@ -4,5 +4,5 @@ export const urlAboutPageData = {
 };
 
 export const globalSettings = {
-    tag: "@a11y"
+    tag: "@JenkinsUSTests"
 }
