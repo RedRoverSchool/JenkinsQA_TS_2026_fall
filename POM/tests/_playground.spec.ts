@@ -6,6 +6,10 @@ test.describe("Playground Tests - not real tests", () => {
 		// test here
 	});
 
+	//
+	//
+
+	// --------------
 	// serial test
 	// --------------
 
@@ -21,8 +25,12 @@ test.describe("Playground Tests - not real tests", () => {
 	//     });
 	// });
 
+	//
+	//
+
+	// --------------
 	// steps test
-	// --------------------
+	// --------------
 
 	// test("create order and verify it appears in search", async ({ page }: { page: Page }) => {
 	// 	// Общий код
@@ -44,9 +52,12 @@ test.describe("Playground Tests - not real tests", () => {
 	// });
 });
 
+//
+//
 
+// --------------------------------------------
 // advanced grepping (фильтрация тестов)
---------------------------------------------
+// --------------------------------------------
 
 // test.describe("grepping", { tag: "@regression" }, () => {
 // 	test("test 1", { tag: ["@billing", "@critical"] }, async ({ app }: { app: App }) => {
@@ -62,7 +73,6 @@ test.describe("Playground Tests - not real tests", () => {
 // 	});
 // });
 
-
 // npx playwright test --grep "@smoke"
 // npx playwright test --grep "@smoke | @billing"  (или)
 // npx playwright test --grep "(?=.*@billing)(?=.*@critical)"  (и)
@@ -71,9 +81,8 @@ test.describe("Playground Tests - not real tests", () => {
 
 // npx playwright test --grep "(?=.*@billing)(?=.*@critical)" --grep-invert "@slow"
 
-// ^ - начать с 
-// $ - закончить с 
-
+// ^ - начать с
+// $ - закончить с
 
 // test("test 3", { tag: ["@auth", "@billing", "@mobile", "@smoke"] }, async ({ app }: { app: App }) => {});
 
@@ -82,9 +91,6 @@ test.describe("Playground Tests - not real tests", () => {
 // npx playwright test --grep "^@auth @billing @mobile @smoke$"
 
 // npx playwright test --grep "@smoke\b"    @smoke   @smoke-fast  @smokeslow
-
-
-
 
 // // playwright.config.ts
 
@@ -110,12 +116,10 @@ test.describe("Playground Tests - not real tests", () => {
 
 // npx playwright test --project=smoke-and-slow-but-not-regression
 
-
-
 // // package.json
 
 // {
-	
+
 // 	"scripts": {
 // 		"build": "tsc && tsc-alias",
 // 		"test": "npx playwright test",
@@ -124,13 +128,11 @@ test.describe("Playground Tests - not real tests", () => {
 // 	},
 // }
 
-
 // npm run test:smoke
-
 
 // // ci
 
-// on: 
+// on:
 //     pull_request:
 //         branches: [main]
 
@@ -161,37 +163,35 @@ test.describe("Playground Tests - not real tests", () => {
 //               if: github.event_name == "schedule"
 //               run: npx playwrgiht test --grep "@regression"
 
-
-
-
 // cron: "0           2                       *                 *         *"
 
 //     minute      hour (24-hour format)     day of month      month    day of week
 //     * - any
 
+//
+//
 
-
-
-
+// --------------
 // chaining
+// --------------
 
+// await this.homePage.clickNewItemLink();
+// await this.newItemPage.fillItemNameField(itemName);
+// await this.newItemPage.selectItemType(itemType);
+// await this.newItemPage.clickOkButton();
 
-		// await this.homePage.clickNewItemLink();
-		// await this.newItemPage.fillItemNameField(itemName);
-		// await this.newItemPage.selectItemType(itemType);
-		// await this.newItemPage.clickOkButton();
+// await this.homePage
+//     .clickNewItemLink()
+//     .then(async (o) => await o.fillItemNameField(itemName))
+//     .then(async (o) => await o.selectItemType(itemType))
+//     .then(async (o) => await o.clickOkButton())
 
+//
+//
 
-        // await this.homePage
-        //     .clickNewItemLink()
-        //     .then(async (o) => await o.fillItemNameField(itemName))
-        //     .then(async (o) => await o.selectItemType(itemType))
-        //     .then(async (o) => await o.clickOkButton())
-
-
-
-
+// -----------------------
 // accessibility testing
+// -----------------------
 
 // WCAG (Web Content Accessibility Guidelines)
 
@@ -205,7 +205,6 @@ AAA
 wcag2a, wcag2aa, wcag21a, wcag21aa
 
 */
-
 
 // axe-core/playwright
 
