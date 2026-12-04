@@ -1,7 +1,6 @@
 import { BasePage } from "../@components";
 
 export class ConfigurePage extends BasePage {
-
     saveButton = () => this.page.getByRole("button", { name: "Save" });
     descriptionField = () => this.page.locator("textarea[name$='description']");
 
