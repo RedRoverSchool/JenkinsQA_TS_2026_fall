@@ -35,6 +35,7 @@ export class HomePage extends BasePage {
 	}
 	
 	async getDropdownMenuList(): Promise<string[]> {
+		await this.popupLocator().waitFor({ state: "visible"});
 		return await this.contextPopupMenuItems().allInnerTexts();
 	}
 
