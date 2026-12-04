@@ -1,6 +1,7 @@
 import { test, expect, App, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
 import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
-import { ItemTypeByName, newItemPageData } from "../testData/newItemPageData";
+import { newItemPageData } from "../testData/newItemPageData";
+import { ItemTypeByName } from "../testData/jobInfoData";
 import { ConfigurePipelinePage } from "../pageObjects/pages/ConfigurePage/ConfigurePipelinePage";
 import { ItemType, jobInfoData, SourceLink } from "../testData/jobInfoData";
 
