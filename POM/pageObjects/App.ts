@@ -9,11 +9,11 @@ import { ConfigurePipelinePage } from "./pages/ConfigurePage/ConfigurePipelinePa
 import { ConfigureMultibranchPipelinePage } from "./pages/ConfigurePage/ConfigureMultibranchPipelinePage";
 import { ConfigureMultiConfigurationPage } from "./pages/ConfigurePage/ConfigureMultiConfigurationProjectPage";
 import { ConfigureOrganizationFolderPage } from "./pages/ConfigurePage/ConfigureOrganizationFolderPage";
-import { StatusFolderPage } from "./pages/StatusFolderPage";
+import { StatusFolderPage } from "./pages/StatusPage/StatusFolderPage";
+import { StatusPipelinePage } from "./pages/StatusPage/StatusPipelinePage";
 import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
 import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
 import { ErrorPage } from "./pages/ErrorPage";
-import { PipelinePage } from "./pages/PipelinePage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
 import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
 
@@ -31,10 +31,11 @@ export class App {
 	private _configurePipelinePage: ConfigurePipelinePage | null = null;
 	private _configureOrganizationFolderPage: ConfigureOrganizationFolderPage | null = null;
 	private _statusFolderPage: StatusFolderPage | null = null;
+	private _statusPipelinePage: StatusPipelinePage | null = null;
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _errorPage: ErrorPage | null = null;
-	private _pipelinePage: PipelinePage | null = null;
+	
 	private _manageJenkinsPage: ManageJenkinsPage | null = null;
 	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
 
@@ -115,8 +116,8 @@ export class App {
 		return (this._errorPage ??= new ErrorPage(this.page));
 	}
 
-	get pipelinePage() {
-		return (this._pipelinePage ??= new PipelinePage(this.page));
+	get statusPipelinePage() {
+		return (this._statusPipelinePage ??= new StatusPipelinePage(this.page));
 	}
 
 	get manageJenkinsPage() {
