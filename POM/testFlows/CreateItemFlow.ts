@@ -11,6 +11,7 @@ export class CreateItemFlow {
 	async createItem(
 		itemType: ItemType, 
 		itemName: string = jobInfoData.timestampItemName(),
+		submitByKeyboard: boolean = false,
 		sourceLink: SourceLink = SourceLink.NewItemLink
 	): Promise<void> {
 		if (sourceLink === SourceLink.CreateJobLink) {
@@ -21,6 +22,10 @@ export class CreateItemFlow {
 
 		await this.newItemPage.fillItemNameField(itemName);
 		await this.newItemPage.selectItemType(itemType);
-		await this.newItemPage.clickOkButton();
+		if (submitByKeyboard) {
+			await this.newItemPage.submitFormByKeyboard();
+		} else {
+			await this.newItemPage.clickOkButton();
+		}
 	}
 }

@@ -4,8 +4,10 @@ import { newItemPageData } from "../testData/newItemPageData";
 import { ItemTypeByName } from "../testData/jobInfoData";
 import { ConfigurePipelinePage } from "../pageObjects/pages/ConfigurePage/ConfigurePipelinePage";
 import { ItemType, jobInfoData, SourceLink } from "../testData/jobInfoData";
+import { globalSettings } from "../testData/globalData";
 
-test.describe("Configure Pipeline Page Tests", () => {
+test.describe("Configure Pipeline Page Tests",
+	{ tag: globalSettings.tag }, () => {
 	test("TC_03.003.01 | Choose Build after other project", async ({
 		app,
 		createNewItem,

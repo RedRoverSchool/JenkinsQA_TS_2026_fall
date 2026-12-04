@@ -5,8 +5,10 @@ import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
 import { test, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
 import { multibranchPipelinePageData } from "../testData/multibranchPipelineRenamePageData";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
+import { globalSettings } from "../testData/globalData";
 
-test.describe("Home Page Tests", () => {
+test.describe("Home Page Tests",
+	{ tag: globalSettings.tag }, () => {
 	test("TC_01.001.01 | Verify item creation", async ({ app }: { app: App }) => {
 		await app.createItemFlow.createItem(
 			ItemType.FreestyleProject,
@@ -115,7 +117,8 @@ test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
 // ------
 
 newItemPageData.itemTypes.forEach((itemType: ItemTypeByName) => {
-	test.describe(`US_01.001 | Create new ${itemType} item `, () => {
+	test.describe(`US_01.001 | Create new ${itemType} item `,
+		{ tag: globalSettings.tag }, () => {
 		test(`TC_01.001.01 | Verify  ${itemType} item creation`, async ({
 			app,
 			navigateToHomePageFrom,
@@ -131,7 +134,8 @@ newItemPageData.itemTypes.forEach((itemType: ItemTypeByName) => {
 
 	});
 
-	test.describe(`US_16.001 | Access to the ${itemType} from the Dashboard`, () => {
+	test.describe(`US_16.001 | Access to the ${itemType} from the Dashboard`,
+		{ tag: globalSettings.tag }, () => {
 		test("TC_16.001.01 | Verify few Projects' names are visible on the Dashboard", async ({
 			app,
 			createNewItem,
@@ -146,7 +150,8 @@ newItemPageData.itemTypes.forEach((itemType: ItemTypeByName) => {
 		});
 	});
 
-	test.describe(`US_20.001 | Open ${itemType} from Dashboard`, () => {
+	test.describe(`US_20.001 | Open ${itemType} from Dashboard`, 
+		{ tag: globalSettings.tag },() => {
 		test(`TC_POM_20.001.01 | Verify an item of type ${itemType} is listed among existing items on the common Dashboard`, async ({
 			app,
 			createNewItem,
@@ -167,7 +172,8 @@ newItemPageData.itemTypes.forEach((itemType: ItemTypeByName) => {
 	});
 });
 
-test.describe("US_06.002 | Multibranch-pipeline Configuration | Rename ", () => {
+test.describe("US_06.002 | Multibranch-pipeline Configuration | Rename ", 
+	{ tag: globalSettings.tag }, () => {
 	test("TC_POM_06.002.01 | Verify successful rename of Multibranch Pipeline", async ({
 		app,
 		createNewItem
@@ -182,7 +188,8 @@ test.describe("US_06.002 | Multibranch-pipeline Configuration | Rename ", () => 
 		await expect(app.homePage.projectStatusItemName()).toHaveText(multibranchPipelinePageData.newName);
 	});
 });
-test.describe("US_10.001 | Visibility and clickability", () => {
+test.describe("US_10.001 | Visibility and clickability", 
+	{ tag: globalSettings.tag },() => {
 	test("TC_POM_10.001.01 | Verify visibility of Manage Jenkins option", async ({ app }: { app: App }) => {
 		await expect(app.homePage.header.manageJenkinsActionLink()).toBeVisible();
 		await expect(app.homePage.header.manageJenkinsIcon()).toBeVisible();

@@ -1,7 +1,9 @@
 import { test, expect, App } from "@/POM/fixtures/baseFixture";
 import { ItemType, jobInfoData, SourceLink } from "../testData/jobInfoData";
+import { globalSettings } from "../testData/globalData";
 
-test.describe("Configure Folder Page Tests", () => {
+test.describe("Configure Folder Page Tests",
+	{ tag: globalSettings.tag }, () => {
 	test("TC_01.003.04 | Verify that description is copied from the source item", async ({ app }:
 		{ app: App }) => {
 
