@@ -17,6 +17,7 @@ import { ErrorPage } from "./pages/ErrorPage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
 import { ItemType } from "../testData/jobInfoData"
 import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
+import { ConfigurePage } from "./pages/ConfigurePage";
 
 export class App {
 	// test flows
@@ -36,38 +37,32 @@ export class App {
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _errorPage: ErrorPage | null = null;
-	
+
 	private _manageJenkinsPage: ManageJenkinsPage | null = null;
 	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
+	
+	itemTypeRelations: { configurePage: ConfigurePage } [] = [];
 
-	constructor(private readonly page: Page) { };
-
-	itemTypeRelations = [
-		{
-			itemType: ItemType.FreestyleProject,
+	constructor(private readonly page: Page) {
+		this.itemTypeRelations[ItemType.FreestyleProject] =	{
 			configurePage: this.configureFreestylePage,
-		},
-		{
-			itemType: ItemType.Pipeline,
-			configurePage: this.configurePipelinePage
-		},
-		{
-			itemType: ItemType.MultiConfigurationProject,
+		};
+		this.itemTypeRelations[ItemType.Pipeline] =	{
+			configurePage: this.configurePipelinePage,
+		};
+		this.itemTypeRelations[ItemType.MultiConfigurationProject] = {
 			configurePage: this.configureMultiConfigurationPage,
-		},
-		{
-			itemType: ItemType.Folder,
+		};
+		this.itemTypeRelations[ItemType.Folder] ={
 			configurePage: this.configureFolderPage,
-		},
-		{
-			itemType: ItemType.MultibranchPipeline,
+		};
+		this.itemTypeRelations[ItemType.MultibranchPipeline] ={
 			configurePage: this.configureMultibranchPipelinePage,
-		},
-		{
-			itemType: ItemType.OrganizationFolder,
+		};
+		this.itemTypeRelations[ItemType.OrganizationFolder] ={
 			configurePage: this.configureOrganizationFolderPage,
-		}
-	];
+		};
+	};
 
 	// test flow getters
 	get createItemFlow() {

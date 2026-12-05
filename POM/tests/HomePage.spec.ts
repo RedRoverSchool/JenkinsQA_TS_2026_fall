@@ -49,22 +49,22 @@ test.describe("Home Page Tests", () => {
 		expect(await app.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
 	});
 
-	const titles = [
-		`TC_02.001.01 | Verify dropdown configure option for ${ItemTypeByName.FreestyleProject}`,
-		`TC_03.001.01 | Verify dropdown configure option for ${ItemTypeByName.Pipeline}`,
-		`TC_04.001.01 | Verify dropdown configure option for ${ItemTypeByName.MultiConfigurationProject}`,
-		`TC_05.001.01 | Verify dropdown configure option for ${ItemTypeByName.Folder}`,
-		`TC_06.001.01 | Verify dropdown configure option for ${ItemTypeByName.MultibranchPipeline}`,
-		`TC_07.001.01 | Verify dropdown configure option for ${ItemTypeByName.OrganizationFolder}`
+	const testExamples = [
+		{ title: `TC_02.001.01 | Verify dropdown configure option for ${ItemTypeByName.FreestyleProject}`, itemType: ItemType.FreestyleProject },
+		{ title: `TC_03.001.01 | Verify dropdown configure option for ${ItemTypeByName.Pipeline}`, itemType: ItemType.Pipeline },
+		{ title: `TC_04.001.01 | Verify dropdown configure option for ${ItemTypeByName.MultiConfigurationProject}`, itemType: ItemType.MultiConfigurationProject },
+		{ title: `TC_05.001.01 | Verify dropdown configure option for ${ItemTypeByName.Folder}`, itemType: ItemType.Folder },
+		{ title: `TC_06.001.01 | Verify dropdown configure option for ${ItemTypeByName.MultibranchPipeline}`, itemType: ItemType.MultibranchPipeline },
+		{ title: `TC_07.001.01 | Verify dropdown configure option for ${ItemTypeByName.OrganizationFolder}`, itemType: ItemType.OrganizationFolder }
 	];
-	for (let i = 0; i < jobInfoData.itemTypes.length; i++) {
-		test(titles[i], async ({ app }: { app: App }) => {
+	for (let i = 0; i < testExamples.length; i++) {
+		test(testExamples[i].title, async ({ app }: { app: App }) => {
 			await app.createItemFlow.createItem(
 				SourceLink.NewItemLink,
 				jobInfoData.itemName,
-				app.itemTypeRelations[i].itemType
+				testExamples[i].itemType
 			);
-			await app.itemTypeRelations[i].configurePage.header.clickLogo();
+			await app.itemTypeRelations[testExamples[i].itemType].configurePage.header.clickLogo();
 			await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
 			await app.homePage.expandItemDropdownMenu(jobInfoData.itemName)
 
