@@ -77,7 +77,7 @@ test.describe("Home Page Tests", () => {
 
 			expect(await app.homePage.getDropdownMenuList()).toContain(jobInfoData.jobPopupOptions.configure);
 		});
-	}
+	});
 });
 
 test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
