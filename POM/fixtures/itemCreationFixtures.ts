@@ -1,5 +1,5 @@
 import { test as base, NavigationFixtures, App } from "./navigationFixtures";
-import { ConfigurePage } from "@/POM/pageObjects/pages/ConfigurePage/ConfigurePage";
+import { ConfigurePage } from "@/POM/pageObjects/pages/ConfigurePage";
 import { newItemPageData } from "../testData/newItemPageData";
 import { ItemTypeByName } from "../testData/jobInfoData";
 
