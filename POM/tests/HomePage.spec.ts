@@ -49,8 +49,8 @@ test.describe("Home Page Tests", () => {
 		expect(await app.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
 	});
 
-	const testExamples:string[] = [];
-	testExamples[ItemType.FreestyleProject] = 
+	const testExamples: string[] = [];
+	testExamples[ItemType.FreestyleProject] =
 		`TC_02.001.01 | Verify dropdown configure option for ${ItemTypeByName.FreestyleProject}`;
 	testExamples[ItemType.Pipeline] =
 		`TC_03.001.01 | Verify dropdown configure option for ${ItemTypeByName.Pipeline}`;
@@ -61,10 +61,9 @@ test.describe("Home Page Tests", () => {
 	testExamples[ItemType.MultibranchPipeline] =
 		`TC_06.001.01 | Verify dropdown configure option for ${ItemTypeByName.MultibranchPipeline}`;
 	testExamples[ItemType.OrganizationFolder] =
-		`TC_07.001.01 | Verify dropdown configure option for ${ItemTypeByName.OrganizationFolder}`;	
-	
-		jobInfoData.itemTypes.forEach((itemType: ItemType) =>
-	 {
+		`TC_07.001.01 | Verify dropdown configure option for ${ItemTypeByName.OrganizationFolder}`;
+
+	jobInfoData.itemTypes.forEach((itemType: ItemType) => {
 		test(testExamples[itemType], async ({ app }: { app: App }) => {
 			await app.createItemFlow.createItem(
 				SourceLink.NewItemLink,
