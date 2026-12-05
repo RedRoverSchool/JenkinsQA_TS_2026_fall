@@ -1,6 +1,6 @@
-import { BasePage } from "./@components";
+import { BasePage } from "../@components";
 
-export class PipelinePage extends BasePage {
+export class StatusPage extends BasePage {
 		
 	configureButton = () => this.page.locator('#side-panel a[href$="/configure"]');
 
