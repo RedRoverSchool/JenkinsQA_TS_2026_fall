@@ -1,6 +1,6 @@
-import { ItemPage, RenameTargets } from "../StatusPage";
+import { StatusPage, RenameTargets } from "../StatusPage";
 
-export abstract class RenameItemPage<TTargets extends RenameTargets> extends ItemPage<TTargets> {
+export abstract class RenameItemPage<TTargets extends RenameTargets> extends StatusPage<TTargets> {
 
     renameItemButton = () => this.page.getByRole("button", { name: "Rename" });
     newNameField = () => this.page.locator("input[name='newName']");
