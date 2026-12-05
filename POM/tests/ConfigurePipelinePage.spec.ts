@@ -51,12 +51,17 @@ test.describe("Configure Pipeline Page Tests", () => {
 		await expect(app.configurePipelinePage.descriptionField()).toHaveValue(jobInfoData.description);
 	});
 
-	test("TC_03.003.02 | Verify text in a hint on Build after other project", async ({ app, createNewItem }: 
-        { app: App } & ItemCreationFixtures) => {
-        const configurePipelinePage = await createNewItem(ItemType.Pipeline) as ConfigurePipelinePage;
+	test("TC_03.003.02 | Verify text in a hint on Build after other project", async ({ app }: 
+        { app: App }) => {
+        await app.createItemFlow.createItem(
+					SourceLink.NewItemLink,
+					jobInfoData.sourceItemName,
+					ItemType.Pipeline
+				);
 
-        await configurePipelinePage.clickTriggersButton();
-        await configurePipelinePage.clickHelpBuildAfterProject();
+        await app.configurePipelinePage.clickTriggersButton();
+        await app.configurePipelinePage.clickHelpBuildAfterProject();
 
-        await expect(configurePipelinePage.helpFirstParagraphBuidAfterProject()).toHaveText(configurePipelinePageData.textHelpFirstParagraphBuidAfterProject);
+        await expect(app.configurePipelinePage.helpFirstParagraphBuidAfterProject()).toHaveText(configurePipelinePageData.textHelpFirstParagraphBuidAfterProject);
+    });
 });
