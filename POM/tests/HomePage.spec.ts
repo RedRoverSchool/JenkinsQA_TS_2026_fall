@@ -49,22 +49,29 @@ test.describe("Home Page Tests", () => {
 		expect(await app.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
 	});
 
-	const testExamples = [
-		{ title: `TC_02.001.01 | Verify dropdown configure option for ${ItemTypeByName.FreestyleProject}`, itemType: ItemType.FreestyleProject },
-		{ title: `TC_03.001.01 | Verify dropdown configure option for ${ItemTypeByName.Pipeline}`, itemType: ItemType.Pipeline },
-		{ title: `TC_04.001.01 | Verify dropdown configure option for ${ItemTypeByName.MultiConfigurationProject}`, itemType: ItemType.MultiConfigurationProject },
-		{ title: `TC_05.001.01 | Verify dropdown configure option for ${ItemTypeByName.Folder}`, itemType: ItemType.Folder },
-		{ title: `TC_06.001.01 | Verify dropdown configure option for ${ItemTypeByName.MultibranchPipeline}`, itemType: ItemType.MultibranchPipeline },
-		{ title: `TC_07.001.01 | Verify dropdown configure option for ${ItemTypeByName.OrganizationFolder}`, itemType: ItemType.OrganizationFolder }
-	];
-	for (let i = 0; i < testExamples.length; i++) {
-		test(testExamples[i].title, async ({ app }: { app: App }) => {
+	const testExamples:string[] = [];
+	testExamples[ItemType.FreestyleProject] = 
+		`TC_02.001.01 | Verify dropdown configure option for ${ItemTypeByName.FreestyleProject}`;
+	testExamples[ItemType.Pipeline] =
+		`TC_03.001.01 | Verify dropdown configure option for ${ItemTypeByName.Pipeline}`;
+	testExamples[ItemType.MultiConfigurationProject] =
+		`TC_04.001.01 | Verify dropdown configure option for ${ItemTypeByName.MultiConfigurationProject}`;
+	testExamples[ItemType.Folder] =
+		`TC_05.001.01 | Verify dropdown configure option for ${ItemTypeByName.Folder}`;
+	testExamples[ItemType.MultibranchPipeline] =
+		`TC_06.001.01 | Verify dropdown configure option for ${ItemTypeByName.MultibranchPipeline}`;
+	testExamples[ItemType.OrganizationFolder] =
+		`TC_07.001.01 | Verify dropdown configure option for ${ItemTypeByName.OrganizationFolder}`;	
+	
+		jobInfoData.itemTypes.forEach((itemType: ItemType) =>
+	 {
+		test(testExamples[itemType], async ({ app }: { app: App }) => {
 			await app.createItemFlow.createItem(
 				SourceLink.NewItemLink,
 				jobInfoData.itemName,
-				testExamples[i].itemType
+				itemType
 			);
-			await app.itemTypeRelations[testExamples[i].itemType].configurePage.header.clickLogo();
+			await app.itemTypeRelations[itemType].configurePage.header.clickLogo();
 			await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
 			await app.homePage.expandItemDropdownMenu(jobInfoData.itemName)
 
