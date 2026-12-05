@@ -1,5 +1,6 @@
 import { test, expect, App } from "@/POM/fixtures/baseFixture";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
+import { configurePipelinePageData } from "../testData/configurePipelinePageData";
 
 test.describe("Configure Pipeline Page Tests", () => {
 	test("TC_03.003.01 | Choose Build after other project", async ({ app }: { app: App }) => {
@@ -49,4 +50,18 @@ test.describe("Configure Pipeline Page Tests", () => {
 
 		await expect(app.configurePipelinePage.descriptionField()).toHaveValue(jobInfoData.description);
 	});
+
+	test("TC_03.003.02 | Verify text in a hint on Build after other project", async ({ app }: 
+        { app: App }) => {
+        await app.createItemFlow.createItem(
+					SourceLink.NewItemLink,
+					jobInfoData.sourceItemName,
+					ItemType.Pipeline
+				);
+
+        await app.configurePipelinePage.clickTriggersButton();
+        await app.configurePipelinePage.clickHelpBuildAfterProject();
+
+        await expect(app.configurePipelinePage.helpFirstParagraphBuidAfterProject()).toHaveText(configurePipelinePageData.textHelpFirstParagraphBuidAfterProject);
+    });
 });
