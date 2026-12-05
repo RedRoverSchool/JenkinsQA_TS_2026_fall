@@ -1,4 +1,4 @@
-import { ConfigurePage } from "./ConfigurePage";
+import { ConfigurePage } from "./index";
 
 export class ConfigurePipelinePage extends ConfigurePage {
     triggersButton = () => this.page.getByRole("button", { name: "Triggers", exact: true });
