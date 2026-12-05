@@ -43,7 +43,8 @@ export const manageJenkinsPageData = {
         ManageJenkinsSettings.JenkinsCLI,
         ManageJenkinsSettings.ScriptConsole,
         ManageJenkinsSettings.PrepareForShutdown
-    ]
+    ],
+    noResultsMessage: "No results",
 }
 export function getRandomSettingWord(): ManageJenkinsSettings {
     return faker.helpers.enumValue(ManageJenkinsSettings);
