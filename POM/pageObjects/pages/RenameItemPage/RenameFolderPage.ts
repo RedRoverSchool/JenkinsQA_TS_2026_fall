@@ -2,6 +2,7 @@ import { RenameItemPage } from ".";
 import { StatusFolderPage } from "@/POM/pageObjects/pages/StatusPage/StatusFolderPage";
 import { Page } from "@playwright/test";
 import { NavigationCallbacks } from "../StatusPage";
+import { ItemTypeByName } from "@/POM/testData/newItemPageData";
 
 type RenameFolderTargets = {
     sidebarMenuRename: RenameFolderPage;
@@ -14,6 +15,6 @@ export class RenameFolderPage extends RenameItemPage<RenameFolderTargets> {
         page: Page,
         navigation: NavigationCallbacks<RenameFolderTargets>,
     ) {
-        super(page, navigation);
+        super(page, navigation, ItemTypeByName.Folder);
     }
 }

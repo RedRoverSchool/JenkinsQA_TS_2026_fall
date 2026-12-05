@@ -2,6 +2,7 @@ import { RenameItemPage } from ".";
 import { StatusMultiConfigurationProjectPage } from "@/POM/pageObjects/pages/StatusPage/StatusMultiConfigurationProjectPage";
 import { Page } from "@playwright/test";
 import { NavigationCallbacks } from "../StatusPage";
+import { ItemTypeByName } from "@/POM/testData/newItemPageData";
 
 type RenameMultiConfigurationTargets = {
     sidebarMenuRename: RenameMultiConfigurationPage;
@@ -14,7 +15,7 @@ export class RenameMultiConfigurationPage extends RenameItemPage<RenameMultiConf
         page: Page,
         navigation: NavigationCallbacks<RenameMultiConfigurationTargets>,
     ) {
-        super(page, navigation);
+        super(page, navigation, ItemTypeByName.MultiConfigurationProject);
     }
 }
 

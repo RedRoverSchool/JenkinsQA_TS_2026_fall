@@ -3,6 +3,7 @@ import { RenameItemPage } from ".";
 
 import { Page } from "@playwright/test";
 import { NavigationCallbacks } from "../StatusPage";
+import { ItemTypeByName } from "@/POM/testData/newItemPageData";
 
 type RenameMultibranchPipelineTargets = {
     sidebarMenuRename: RenameMultibranchPipelinePage;
@@ -15,6 +16,6 @@ export class RenameMultibranchPipelinePage extends RenameItemPage<RenameMultibra
         page: Page,
         navigation: NavigationCallbacks<RenameMultibranchPipelineTargets>,
     ) {
-        super(page, navigation);
+        super(page, navigation, ItemTypeByName.MultibranchPipeline);
     }
 }
