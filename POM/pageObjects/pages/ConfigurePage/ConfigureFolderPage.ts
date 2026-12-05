@@ -1,5 +1,5 @@
-import { ConfigurePage } from "./ConfigurePage";
 import { StatusFolderPage } from "@/POM/pageObjects/pages/StatusPage/StatusFolderPage";
+import { ConfigurePage } from "./index";
 
 
 export class ConfigureFolderPage extends ConfigurePage<StatusFolderPage> {

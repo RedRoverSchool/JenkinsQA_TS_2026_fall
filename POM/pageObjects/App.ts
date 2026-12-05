@@ -1,4 +1,6 @@
 import { Page } from "@playwright/test";
+import { CreateItemFlow } from "@/POM/testFlows/CreateItemFlow";
+import AxeBuilder from "@axe-core/playwright";
 import { HomePage } from "./pages/HomePage";
 import { NewItemPage } from "./pages/NewItemPage";
 import { ConfigureFreestylePage } from "./pages/ConfigurePage/ConfigureFreestylePage";
@@ -21,8 +23,13 @@ import { RenameMultiConfigurationPage } from "./pages/RenameItemPage/RenameMulti
 import { RenameOrganizationFolderPage } from "./pages/RenameItemPage/RenameOrganizationFolderPage";
 import { ErrorPage } from "./pages/ErrorPage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
+import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
 
 export class App {
+	// test flows
+	private _createItemFlow: CreateItemFlow | null = null;
+
+	// page props
 	private _homePage: HomePage | null = null;
 	private _newItemPage: NewItemPage | null = null;
 	private _configureFrestylePage: ConfigureFreestylePage | null = null;
@@ -45,9 +52,38 @@ export class App {
 	private _organizationFolderRenamePage: RenameOrganizationFolderPage | null = null;
 	private _errorPage: ErrorPage | null = null;
     private _manageJenkinsPage: ManageJenkinsPage | null = null;
+	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
+
 
 	constructor(private readonly page: Page) { }
 
+	// test flow getters
+	get createItemFlow() {
+		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage));
+	}
+
+	// accessibility
+	async checkPageAccessibility(includeSelector?: string, excludeSelector?: string) {
+		const builder = new AxeBuilder({ page: this.page }).withTags(["wcag2a", "wcag2aa"]);
+
+		// include тестирует только этот элемент, пропускает все остальное
+		if (includeSelector) {
+			builder.include(includeSelector);
+		}
+
+		// exclude
+		//      если includeSelector существует, тестирует его, но игнорирует excludeSelector внутри
+		//      если includeSelector отсутствует, то тестирует всю страницу и игнорирует excludeSelector
+		if (excludeSelector) {
+			builder.exclude(excludeSelector);
+		}
+
+		const result = await builder.analyze();
+
+		return result.violations;
+	}
+
+	// page props getters
 	get homePage() {
 		return (this._homePage ??= new HomePage(this.page));
 	}
@@ -188,5 +224,9 @@ export class App {
 
 	get manageJenkinsPage() {
 		return (this._manageJenkinsPage ??= new ManageJenkinsPage(this.page));
+	}
+
+	get aboutJenkinsPage() {
+		return (this._aboutJenkinsPage ??= new AboutJenkinsPage(this.page));
 	}
 }

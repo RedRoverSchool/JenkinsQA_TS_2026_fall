@@ -1,5 +1,5 @@
 import { BasePage } from "../@components";
-import { Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
 
 
 

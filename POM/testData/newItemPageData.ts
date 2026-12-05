@@ -1,6 +1,6 @@
 import { faker } from "@faker-js/faker";
 
-export enum ItemType {
+export enum ItemTypeByName {
 	FreestyleProject = "Freestyle project",
 	Pipeline = "Pipeline",
 	MultiConfigurationProject = "Multi-configuration project",
@@ -11,26 +11,25 @@ export enum ItemType {
 
 export const newItemPageData = {
 	itemName: faker.word.noun(),
-	sourceItemName: `source-${(faker.word.noun())}`,
-	copyItemName: `copy-${(faker.word.noun())}`,
-	nonExistingItemName: "non-existing-item",
 	folderName: faker.lorem.word(),
-	timestampItemName: () => {return `item-${Date.now()}`},
+	timestampItemName: () => {
+		return `item-${Date.now()}`;
+	},
 	itemTypes: [
-		ItemType.FreestyleProject, 
-		ItemType.Pipeline, 
-		ItemType.MultiConfigurationProject, 
-		ItemType.Folder, 
-		ItemType.MultibranchPipeline, 
-		ItemType.OrganizationFolder
+		ItemTypeByName.FreestyleProject,
+		ItemTypeByName.Pipeline,
+		ItemTypeByName.MultiConfigurationProject,
+		ItemTypeByName.Folder,
+		ItemTypeByName.MultibranchPipeline,
+		ItemTypeByName.OrganizationFolder
 	],
-	dashboardItemsNames: new Map([		
-		[ItemType.FreestyleProject, faker.word.noun()], 
-		[ItemType.Pipeline, faker.word.noun()],
-		[ItemType.MultiConfigurationProject, faker.word.noun()],
-		[ItemType.Folder, faker.word.noun()],
-		[ItemType.MultibranchPipeline, faker.word.noun()], 
-		[ItemType.OrganizationFolder,  faker.word.noun()]
+	dashboardItemsNames: new Map([
+		[ItemTypeByName.FreestyleProject, faker.word.noun()],
+		[ItemTypeByName.Pipeline, faker.word.noun()],
+		[ItemTypeByName.MultiConfigurationProject, faker.word.noun()],
+		[ItemTypeByName.Folder, faker.word.noun()],
+		[ItemTypeByName.MultibranchPipeline, faker.word.noun()],
+		[ItemTypeByName.OrganizationFolder, faker.word.noun()]
 	]),
-	unsafeCharacters : ['/', '!', '%', '$', '&', ';', ':', '@'],
+	unsafeCharacters: ["/", "!", "%", "$", "&", ";", ":", "@"]
 };

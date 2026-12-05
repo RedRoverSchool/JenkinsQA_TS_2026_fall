@@ -1,4 +1,4 @@
-import { ConfigurePage } from "./ConfigurePage";
 import { StatusMultiConfigurationProjectPage } from "@/POM/pageObjects/pages/StatusPage/StatusMultiConfigurationProjectPage";
+import { ConfigurePage } from "./index";
 
 export class ConfigureMultiConfigurationPage extends ConfigurePage<StatusMultiConfigurationProjectPage> {}

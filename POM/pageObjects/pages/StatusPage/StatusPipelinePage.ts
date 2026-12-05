@@ -1,17 +1,26 @@
 import { RenamePipelinePage } from "@/POM/pageObjects/pages/RenameItemPage/RenamePipelinePage";
 import { Page } from "@playwright/test";
-import { ItemPage, NavigationCallbacks } from ".";
+import { StatusPage, NavigationCallbacks } from ".";
+import { ItemTypeByName } from "@/POM/testData/newItemPageData";
 
 
 type PipelineTargets = {
 	sidebarMenuRename: RenamePipelinePage;
 };
+let deleteButton:string;
+export class StatusPipelinePage extends StatusPage<PipelineTargets> {
 
-export class StatusPipelinePage extends ItemPage<PipelineTargets> {
+
+	[deleteButton] = this.clickDeleteButton;
+
 	constructor(page: Page,
 		navigation: NavigationCallbacks<PipelineTargets>,
 	) {
-		super(page, navigation);
+		super(page, navigation, ItemTypeByName.Pipeline);
+		deleteButton = "clickDelete" + ItemTypeByName.Pipeline.replaceAll(" ", "") + "Button";
 	}
+
+
+
 
 }

@@ -5,20 +5,20 @@ import { ConfigurePipelinePage } from "@/POM/pageObjects/pages/ConfigurePage/Con
 import { ConfigureMultibranchPipelinePage } from "@/POM/pageObjects/pages/ConfigurePage/ConfigureMultibranchPipelinePage";
 import { ConfigureMultiConfigurationPage } from "@/POM/pageObjects/pages/ConfigurePage/ConfigureMultiConfigurationProjectPage";
 import { ConfigureOrganizationFolderPage } from "@/POM/pageObjects/pages/ConfigurePage/ConfigureOrganizationFolderPage";
-import { ItemType, newItemPageData } from "../testData/newItemPageData";
+import { ItemTypeByName, newItemPageData } from "../testData/newItemPageData";
 
 type ConfigurePageByItemType = {
-  [ItemType.FreestyleProject]: ConfigureFreestylePage;
-  [ItemType.Pipeline]: ConfigurePipelinePage;
-  [ItemType.MultiConfigurationProject]: ConfigureMultiConfigurationPage;
-  [ItemType.Folder]: ConfigureFolderPage;
-  [ItemType.MultibranchPipeline]: ConfigureMultibranchPipelinePage;
-  [ItemType.OrganizationFolder]: ConfigureOrganizationFolderPage;
+  [ItemTypeByName.FreestyleProject]: ConfigureFreestylePage;
+  [ItemTypeByName.Pipeline]: ConfigurePipelinePage;
+  [ItemTypeByName.MultiConfigurationProject]: ConfigureMultiConfigurationPage;
+  [ItemTypeByName.Folder]: ConfigureFolderPage;
+  [ItemTypeByName.MultibranchPipeline]: ConfigureMultibranchPipelinePage;
+  [ItemTypeByName.OrganizationFolder]: ConfigureOrganizationFolderPage;
 };
 
 export interface ItemCreationFixtures {
 
-    createNewItem: <T extends ItemType>(
+    createNewItem: <T extends ItemTypeByName>(
         itemType: T,
         itemName?: string,
         submitByKeyboard?: boolean
@@ -26,11 +26,9 @@ export interface ItemCreationFixtures {
 };
 
 export const test = base.extend<ItemCreationFixtures>({
-
-    createNewItem: async ({ app }: { app: App } & NavigationFixtures & ItemCreationFixtures, use) => {
-
-        const createWithName: ItemCreationFixtures["createNewItem"] = async <T extends ItemType>(
-                    itemType: ItemType,
+	createNewItem: async ({ app }: { app: App } & NavigationFixtures & ItemCreationFixtures, use) => {
+        const createWithName: ItemCreationFixtures["createNewItem"] = async <T extends ItemTypeByName>(
+                    itemType: ItemTypeByName,
                     itemName: string = newItemPageData.timestampItemName(), 
                     submitByKeyboard = false) => 
         {
@@ -45,17 +43,17 @@ export const test = base.extend<ItemCreationFixtures>({
             }
         
             switch (itemType) {
-                case ItemType.FreestyleProject:
+                case ItemTypeByName.FreestyleProject:
                     return app.configureFreestylePage as ConfigurePageByItemType[T];
-                case ItemType.Pipeline:
+                case ItemTypeByName.Pipeline:
                     return app.configurePipelinePage as ConfigurePageByItemType[T];
-                case ItemType.MultiConfigurationProject:
+                case ItemTypeByName.MultiConfigurationProject:
                     return app.configureMultiConfigurationPage as ConfigurePageByItemType[T];
-                case ItemType.Folder:
+                case ItemTypeByName.Folder:
                     return app.configureFolderPage as ConfigurePageByItemType[T];
-                case ItemType.MultibranchPipeline:
+                case ItemTypeByName.MultibranchPipeline:
                     return app.configureMultibranchPipelinePage as ConfigurePageByItemType[T];
-                case ItemType.OrganizationFolder:
+                case ItemTypeByName.OrganizationFolder:
                     return app.configureOrganizationFolderPage as ConfigurePageByItemType[T];
                 default:
                     throw new Error(`Unhandled item type: ${itemType}`);

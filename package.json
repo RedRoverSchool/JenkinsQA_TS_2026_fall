@@ -7,12 +7,14 @@
 	"scripts": {
 		"build": "tsc && tsc-alias",
 		"typecheck": "tsc --noEmit",
-		"test": "npm run typecheck && npx playwright test"
+		"test": "npm run typecheck && npx playwright test",
+		"test:ci": "npx playwright test --grep-invert @a11y"
 	},
 	"keywords": [],
 	"author": "",
 	"license": "ISC",
 	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
 		"@faker-js/faker": "^10.4.0",
 		"@playwright/test": "^1.58.2",
 		"@types/node": "^25.3.3",

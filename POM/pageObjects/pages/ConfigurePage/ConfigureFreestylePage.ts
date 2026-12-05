@@ -1,4 +1,4 @@
-import { ConfigurePage } from "./ConfigurePage";
+import { ConfigurePage } from "./index";
 
 import { StatusFreestylePage } from "@/POM/pageObjects/pages/StatusPage/StatusFreestylePage";
 
