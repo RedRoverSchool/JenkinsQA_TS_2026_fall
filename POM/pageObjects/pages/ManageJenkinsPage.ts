@@ -1,7 +1,8 @@
 import { BasePage } from "./@components";
 import { ManageJenkinsSettings, getRandomSettingWord } from "../../testData/manageJenkinsPageData";
+import { HomePage } from "./HomePage";
 
-export class ManageJenkinsPage extends BasePage {
+export class ManageJenkinsPage extends BasePage<HomePage> {
     // locators
     systemConfigurationHeading = () => this.page.getByRole("heading", { name: "System Configuration" });
     searchField = () => this.page.locator("#settings-search-bar");

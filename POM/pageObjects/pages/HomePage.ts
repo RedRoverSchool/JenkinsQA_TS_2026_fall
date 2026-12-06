@@ -1,6 +1,6 @@
 import { BasePage } from "./@components";
 
-export class HomePage extends BasePage {
+export class HomePage extends BasePage<HomePage> {
 	// locators
 	newItemLink = () => this.page.locator("#side-panel a[href$='newJob']");
 	createJobLink = () => this.page.locator(".empty-state-section a[href$='newJob']");

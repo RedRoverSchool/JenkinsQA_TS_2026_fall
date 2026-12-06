@@ -1,14 +1,12 @@
-import { test as base, Page } from "@playwright/test";
+import { test as base, type Page } from "@playwright/test";
 import { cleanData } from "./helpers/cleanData";
 
-export const test = base.extend({
+export const test = base.extend<{ page: Page }>({
 	page: async ({ page, request }, use) => {
 		await cleanData(request);
-
 		await page.goto("/");
-
 		await use(page);
-	}
+	},
 });
 
 export const expect = base.expect;

@@ -1,7 +1,7 @@
 import { Page } from "@playwright/test";
 
-export class Header {
-	constructor(private readonly page: Page) { }
+export class Header<HomePage> {
+	constructor(private readonly page: Page, private readonly goHome: () => HomePage) { }
 
 	// locators
 	logoLink = () => this.page.locator(".app-jenkins-logo");
@@ -10,8 +10,9 @@ export class Header {
 	userActionLink = () => this.page.locator("#root-action-UserAction");
 
 	// actions
-	async clickLogo(): Promise<void> {
+	async clickLogo(): Promise<HomePage> {
 		await this.logoLink().click();
+		return this.goHome();
 	}
 	async clickSearchAction(): Promise<void> {
 		await this.searchActionLink().click();

@@ -8,9 +8,9 @@ test.describe("US_06.002 | Multibranch Pipeline Configuration > Rename", () => {
 		await app.newItemPage.clickItemType(ItemTypeByName.MultibranchPipeline);
 		await app.newItemPage.clickOkButton();
 		await app.configureMultibranchPipelinePage.clickSaveButton();
-		await app.multibranchPipelinePage.clickRenameButton();
+		await app.statusMultibranchPipelinePage.clickRenameButton();
 		await app.multibranchPipelineRenamePage.clearNewNameField();
-		await app.multibranchPipelineRenamePage.clickRenameButton();
-		await expect(app.multibranchPipelinePage.errorMessage()).toBeVisible();
+		await app.multibranchPipelineRenamePage.clickRenameItemButton();
+		await expect(app.errorPage.errorMessage()).toBeVisible();
 	});
 });

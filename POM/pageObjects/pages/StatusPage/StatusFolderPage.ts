@@ -1,15 +1,26 @@
-import { StatusPage } from "../StatusPage";
+import { Page } from "@playwright/test";
+import { StatusPage, NavigationCallbacks, CommonTargets } from ".";
+import { ItemTypeByName } from "@/POM/testData/newItemPageData";
+import { RenameFolderPage } from "../RenameItemPage/RenameFolderPage";
+import { ConfigurePage } from "../ConfigurePage";
+import { ConfigureFolderPage } from "../ConfigurePage/ConfigureFolderPage";
 
-export class StatusFolderPage extends StatusPage {
-	headingByName = (name: string) => this.page.getByRole("heading", { name });
-	deleteFolderButton = () => this.page.getByRole("link", { name: "Delete Folder" });	
-	confirmDeleteButton = () => this.page.getByRole("button", { name: "Yes" });
+export type FolderTargets = CommonTargets & {
+	sidebarMenuConfigure:ConfigureFolderPage;
+	sidebarMenuRename: RenameFolderPage;
+};
+const deleteButton = "clickDelete" + ItemTypeByName.Folder + "Button";
+export class StatusFolderPage extends StatusPage<FolderTargets> {
+	
+	[deleteButton] = this.clickDeleteButton;
 
-	async clickDeleteFolderButton(): Promise<void> {
-		await this.deleteFolderButton().click();
-	}
+	constructor(page: Page,
+		navigation: NavigationCallbacks<FolderTargets>,
+		
+	) {
+		super(page, navigation, ItemTypeByName.Folder);
+	};
 
-	async clickConfirmDeleteButton(): Promise<void> {
-		await this.confirmDeleteButton().click();
-	}
 }
+
+
