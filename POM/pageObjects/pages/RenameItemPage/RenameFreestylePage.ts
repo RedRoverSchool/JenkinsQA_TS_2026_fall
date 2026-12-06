@@ -1,11 +1,10 @@
 import { RenameItemPage } from ".";
-import { StatusFreestylePage } from "@/POM/pageObjects/pages/StatusPage/StatusFreestylePage";
+import { FreestyleTargets, StatusFreestylePage } from "@/POM/pageObjects/pages/StatusPage/StatusFreestylePage";
 import { Page } from "@playwright/test";
 import { NavigationCallbacks } from "../StatusPage";
 import { ItemTypeByName } from "@/POM/testData/newItemPageData";
 
-type RenameFreestyleTargets = {
-    sidebarMenuRename: RenameFreestylePage;
+type RenameFreestyleTargets = FreestyleTargets &{
     renameItem: StatusFreestylePage;
 };
 

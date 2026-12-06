@@ -1,12 +1,13 @@
-import { RenameFolderPage } from "@/POM/pageObjects/pages/RenameItemPage/RenameFolderPage";
 import { Page } from "@playwright/test";
-import { StatusPage, NavigationCallbacks } from ".";
+import { StatusPage, NavigationCallbacks, CommonTargets } from ".";
 import { ItemTypeByName } from "@/POM/testData/newItemPageData";
+import { RenameFolderPage } from "../RenameItemPage/RenameFolderPage";
+import { ConfigurePage } from "../ConfigurePage";
+import { ConfigureFolderPage } from "../ConfigurePage/ConfigureFolderPage";
 
-
-type FolderTargets = {
+export type FolderTargets = CommonTargets & {
+	sidebarMenuConfigure:ConfigureFolderPage;
 	sidebarMenuRename: RenameFolderPage;
-	
 };
 const deleteButton = "clickDelete" + ItemTypeByName.Folder + "Button";
 export class StatusFolderPage extends StatusPage<FolderTargets> {
@@ -20,7 +21,6 @@ export class StatusFolderPage extends StatusPage<FolderTargets> {
 		super(page, navigation, ItemTypeByName.Folder);
 	};
 
-	// async clickDeleteButton(): Promise<void> {
-	// 	await this.deleteButton(ItemTypeByName.Folder).click();
-	// }
 }
+
+

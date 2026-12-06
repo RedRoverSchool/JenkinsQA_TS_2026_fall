@@ -1,10 +1,12 @@
 import { RenameMultiConfigurationPage } from "@/POM/pageObjects/pages/RenameItemPage/RenameMultiConfigurationProjectPage";
 import { Page } from "@playwright/test";
-import { StatusPage, NavigationCallbacks } from ".";
+import { StatusPage, NavigationCallbacks, CommonTargets } from ".";
 import { ItemTypeByName } from "@/POM/testData/newItemPageData";
+import { ConfigureMultiConfigurationPage } from "../ConfigurePage/ConfigureMultiConfigurationProjectPage";
 
 
-type MultiConfigurationTargets = {
+export type MultiConfigurationTargets = CommonTargets &{
+	sidebarMenuConfigure:ConfigureMultiConfigurationPage;
 	sidebarMenuRename: RenameMultiConfigurationPage;
 };
 const deleteButton = "clickDelete" + ItemTypeByName.MultiConfigurationProject + "Button";
@@ -17,7 +19,4 @@ export class StatusMultiConfigurationProjectPage extends StatusPage<MultiConfigu
 		super(page, navigation, ItemTypeByName.MultiConfigurationProject);
 	};
 
-	//async clickDeleteButton(): Promise<void> {
-	//		await this.deleteButton(ItemTypeByName.MultiConfigurationProject).click();
-	//}
 }

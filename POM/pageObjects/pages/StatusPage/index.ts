@@ -1,13 +1,18 @@
 import { ItemTypeByName } from "@/POM/testData/newItemPageData";
 import { BasePage } from "../@components";
 import type { Page } from "@playwright/test";
+import { HomePage } from "../HomePage";
 
+export type CommonTargets = {
+	parrentFolder: HomePage; //dashboard
+};
 
-type SaveTargets = {
+type StatusPageTargets = CommonTargets & {
+	sidebarMenuConfigure: object;
 	sidebarMenuRename: object;
 };
 
-export type RenameTargets = SaveTargets & {
+export type RenameTargets = StatusPageTargets & {
 	renameItem: object;
 };
 
@@ -15,13 +20,13 @@ export type NavigationCallbacks<TTargets> = {
 	[K in keyof TTargets]: () => TTargets[K];
 };
 
-export abstract class StatusPage<TTargets extends SaveTargets> extends BasePage {
+export abstract class StatusPage<TTargets extends StatusPageTargets> extends BasePage<HomePage> {
 	readonly deleteButton: ReturnType<Page["getByRole"]>;
 
 	itemName = () => this.page.getByRole("heading", { level: 1 });
 
 	constructor(page: Page, protected readonly navigation: NavigationCallbacks<TTargets>, protected readonly itemType: ItemTypeByName) {
-		super(page);
+		super(page, navigation.parrentFolder);
 		this.deleteButton = this.page.getByRole("link", { name: this.deleteButtonName });
 
 		const deleteMethodName = `delete${this.itemType}` as keyof this;
@@ -47,15 +52,21 @@ export abstract class StatusPage<TTargets extends SaveTargets> extends BasePage 
 		return this.navigation.sidebarMenuRename();
 	}
 
-	protected async clickDeleteButton(): Promise<void> {
+	async clickDeleteButton(): Promise<this> {
 		await this.deleteButton.click();
+		return this;
 	}
 
-	async clickConfirmDeleteButton(): Promise<void> {
+	async clickConfirmDeleteButton(): Promise<TTargets["parrentFolder"]> {
 		await this.confirmDeleteButton().click();
+		return this.navigation.parrentFolder();
 	}
 
-	async clickConfigureButton(): Promise<void> {
+	async clickConfigureButton(): Promise<TTargets["sidebarMenuConfigure"]> {
 		await this.configureButton().click();
+		return this.navigation.sidebarMenuConfigure();
 	}
 }
+
+
+

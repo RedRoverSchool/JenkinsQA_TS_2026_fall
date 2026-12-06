@@ -18,16 +18,17 @@ test.describe("Home Page Tests", () => {
 		await expect(app.homePage.itemName()).toHaveText(jobInfoData.itemName);
 	});
 
-	test.only("TC_01.002.12 | Verify deleting a folder", async ({ app }: { app: App }) => {
-		await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, ItemType.Pipeline);
-		await app.configurePipelinePage.clickSaveButton();
-		await app.statusPipelinePage.clickDeletePipelineButton();
-		await app.statusPipelinePage.clickConfirmDeleteButton();
-
-		await expect(
-			app.homePage.projectStatusItemName().filter({ hasText: jobInfoData.itemName })
-		).not.toBeVisible();
-	});
+	test("TC_01.002.12 | Verify deleting a folder",
+		async ({ createNewItem }: ItemCreationFixtures) => {
+			createNewItem(ItemTypeByName.Folder, jobInfoData.itemName).
+				then(async (configurePage) => await configurePage.clickSaveButton()).
+				then(async (statusPage) => await statusPage.clickDeleteFolderButton()).
+				then(async (statusPage) => await statusPage.clickConfirmDeleteButton()).
+				then(async (homePage) =>
+					await expect(
+						homePage.projectStatusItemName().filter({ hasText: jobInfoData.itemName })
+					).not.toBeVisible());
+		});
 
 	test("TC_01.003.05 | Verify that item is not created from non-existing source", async ({
 		app

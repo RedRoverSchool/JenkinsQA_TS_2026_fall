@@ -1,11 +1,13 @@
 import { RenameMultiConfigurationPage } from "@/POM/pageObjects/pages/RenameItemPage/RenameMultiConfigurationProjectPage";
 import { Page } from "@playwright/test";
-import { StatusPage, NavigationCallbacks } from ".";
+import { StatusPage, NavigationCallbacks, CommonTargets } from ".";
 import { RenameMultibranchPipelinePage } from "../RenameItemPage/RenameMultibranchPipelinePage";
 import { ItemTypeByName } from "@/POM/testData/newItemPageData";
+import { ConfigureMultibranchPipelinePage } from "../ConfigurePage/ConfigureMultibranchPipelinePage";
 
 
-type MultibranchPipelineTargets = {
+export type MultibranchPipelineTargets = CommonTargets & {
+    sidebarMenuConfigure:ConfigureMultibranchPipelinePage;
     sidebarMenuRename: RenameMultibranchPipelinePage;
 };
 
@@ -18,7 +20,4 @@ export class StatusMultibranchPipelinePage extends StatusPage<MultibranchPipelin
         super(page, navigation, ItemTypeByName.MultibranchPipeline);
     };
 
-    //async clickDeleteButton(): Promise<void> {
-    //    await this.deleteButton().click();
-    //}
 }

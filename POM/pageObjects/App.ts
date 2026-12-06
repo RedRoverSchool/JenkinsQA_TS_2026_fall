@@ -85,40 +85,42 @@ export class App {
 
 	// page props getters
 	get homePage() {
-		return (this._homePage ??= new HomePage(this.page));
+		return (this._homePage ??= new HomePage(this.page, (): HomePage => this.homePage));
 	}
 
 	get newItemPage() {
-		return (this._newItemPage ??= new NewItemPage(this.page));
+		return (this._newItemPage ??= new NewItemPage(this.page, (): HomePage => this.homePage));
 	}
 
-	get configureFreestylePage() {
-		return (this._configureFrestylePage ??= new ConfigureFreestylePage(this.page, () => this.statusFreestylePage));
+	get configureFreestylePage():ConfigureFreestylePage {
+		return (this._configureFrestylePage ??= new ConfigureFreestylePage(this.page, () => this.statusFreestylePage, () => this.homePage));
 	}
 
-	get configureMultibranchPipelinePage() {
-		return (this._configureMultibranchPipelinePage ??= new ConfigureMultibranchPipelinePage(this.page, () => this.statusMultibranchPipelinePage));
+	get configureMultibranchPipelinePage(): ConfigureMultibranchPipelinePage {
+		return (this._configureMultibranchPipelinePage ??= new ConfigureMultibranchPipelinePage(this.page, () => this.statusMultibranchPipelinePage, () => this.homePage));
 	}
 
-	get configureMultiConfigurationPage() {
-		return (this._configureMultiConfigurationPage ??= new ConfigureMultiConfigurationPage(this.page, () => this.statusMultiConfigurationProjectPage));
+	get configureMultiConfigurationPage(): ConfigureMultiConfigurationPage {
+		return (this._configureMultiConfigurationPage ??= new ConfigureMultiConfigurationPage(this.page, () => this.statusMultiConfigurationProjectPage, () => this.homePage));
 	}
 
-	get configureFolderPage() {
-		return (this._configureFolderPage ??= new ConfigureFolderPage(this.page, () => this.statusFolderPage));
+	get configureFolderPage(): ConfigureFolderPage {
+		return (this._configureFolderPage ??= new ConfigureFolderPage(this.page, () => this.statusFolderPage, () => this.homePage));
 	}
 
-	get configurePipelinePage() {
-		return (this._configurePipelinePage ??= new ConfigurePipelinePage(this.page, () => this.statusPipelinePage));
+	get configurePipelinePage(): ConfigurePipelinePage {
+		return (this._configurePipelinePage ??= new ConfigurePipelinePage(this.page, () => this.statusPipelinePage, () => this.homePage));
 	}
 
-	get configureOrganizationFolderPage() {
-		return (this._configureOrganizationFolderPage ??= new ConfigureOrganizationFolderPage(this.page, () => this.statusOrganizationFolderPage));
+	get configureOrganizationFolderPage(): ConfigureOrganizationFolderPage {
+		return (this._configureOrganizationFolderPage ??= new ConfigureOrganizationFolderPage(this.page, () => this.statusOrganizationFolderPage, () => this.homePage));
 	}
 
 	get statusFolderPage() {
 		return (this._statusFolderPage ??= new StatusFolderPage(this.page,
 			{
+				parrentFolder: () => this.homePage,
+				sidebarMenuConfigure: () => this.configureFolderPage,
 				sidebarMenuRename: () => this.folderRenamePage
 			})
 		);
@@ -127,6 +129,8 @@ export class App {
 	get statusMultibranchPipelinePage() {
 		return (this._statusMultibranchPipelinePage ??= new StatusMultibranchPipelinePage(this.page,
 			{
+				parrentFolder: () => this.homePage,
+				sidebarMenuConfigure: () => this.configureMultibranchPipelinePage,
 				sidebarMenuRename: () => this.multibranchPipelineRenamePage
 			})
 		);
@@ -135,6 +139,8 @@ export class App {
 	get multibranchPipelineRenamePage(): RenameMultibranchPipelinePage {
 		return (this._multibranchPipelineRenamePage ??= new RenameMultibranchPipelinePage(this.page,
 			{
+				parrentFolder: () => this.homePage,
+				sidebarMenuConfigure: () => this.configureMultibranchPipelinePage,
 				sidebarMenuRename: () => this.multibranchPipelineRenamePage,
 				renameItem: () => this.statusMultibranchPipelinePage
 			})
@@ -144,6 +150,8 @@ export class App {
 	get freestyleRenamePage(): RenameFreestylePage {
 		return (this._freestyleRenamePage ??= new RenameFreestylePage(this.page,
 			{
+				parrentFolder: () => this.homePage,
+				sidebarMenuConfigure: () => this.configureFreestylePage,
 				sidebarMenuRename: () => this.freestyleRenamePage,
 				renameItem: () => this.statusFreestylePage
 			})
@@ -153,6 +161,8 @@ export class App {
 	get folderRenamePage(): RenameFolderPage {
 		return (this._folderRenamePage ??= new RenameFolderPage(this.page,
 			{
+				parrentFolder: () => this.homePage,
+				sidebarMenuConfigure: () => this.configureFolderPage,
 				sidebarMenuRename: () => this.folderRenamePage,
 				renameItem: () => this.statusFolderPage
 			})
@@ -162,6 +172,8 @@ export class App {
 	get pipelineRenamePage(): RenamePipelinePage {
 		return (this._pipelineRenamePage ??= new RenamePipelinePage(this.page,
 			{
+				parrentFolder: () => this.homePage,
+				sidebarMenuConfigure: () => this.configurePipelinePage,
 				sidebarMenuRename: () => this.pipelineRenamePage,
 				renameItem: () => this.statusPipelinePage
 			})
@@ -171,6 +183,8 @@ export class App {
 	get multiConfigurationRenamePage(): RenameMultiConfigurationPage {
 		return (this._multiConfigurationRenamePage ??= new RenameMultiConfigurationPage(this.page,
 			{
+				parrentFolder: () => this.homePage,
+				sidebarMenuConfigure: () => this.configureMultiConfigurationPage,
 				sidebarMenuRename: () => this.multiConfigurationRenamePage,
 				renameItem: () => this.statusMultiConfigurationProjectPage
 			})
@@ -180,6 +194,8 @@ export class App {
 	get organizationFolderRenamePage(): RenameOrganizationFolderPage {
 		return (this._organizationFolderRenamePage ??= new RenameOrganizationFolderPage(this.page,
 			{
+				parrentFolder: () => this.homePage,
+				sidebarMenuConfigure: () => this.configureOrganizationFolderPage,
 				sidebarMenuRename: () => this.organizationFolderRenamePage,
 				renameItem: () => this.statusOrganizationFolderPage
 			})
@@ -187,12 +203,14 @@ export class App {
 	}
 
 	get errorPage() {
-		return (this._errorPage ??= new ErrorPage(this.page));
+		return (this._errorPage ??= new ErrorPage(this.page, () => this.homePage));
 	}
 
 	get statusPipelinePage() {
 		return (this._statusPipelinePage ??= new StatusPipelinePage(this.page,
 			{
+				parrentFolder: () => this.homePage,
+				sidebarMenuConfigure: () => this.configurePipelinePage,
 				sidebarMenuRename: () => this.pipelineRenamePage
 			})
 		);
@@ -201,6 +219,8 @@ export class App {
 	get statusFreestylePage() {
 		return (this._statusFreestylePage ??= new StatusFreestylePage(this.page,
 			{
+				parrentFolder: () => this.homePage,
+				sidebarMenuConfigure: () => this.configureFreestylePage,
 				sidebarMenuRename: () => this.freestyleRenamePage
 			})
 		);
@@ -209,6 +229,8 @@ export class App {
 	get statusMultiConfigurationProjectPage() {
 		return (this._statusMultiConfigurationProjectPage ??= new StatusMultiConfigurationProjectPage(this.page,
 			{
+				parrentFolder: () => this.homePage,
+				sidebarMenuConfigure: () => this.configureMultiConfigurationPage,
 				sidebarMenuRename: () => this.multiConfigurationRenamePage
 			})
 		);
@@ -217,16 +239,18 @@ export class App {
 	get statusOrganizationFolderPage() {
 		return (this._statusOrganizationFolderPage ??= new StatusOrganizationFolderPage(this.page,
 			{
+				parrentFolder: () => this.homePage,
+				sidebarMenuConfigure: () => this.configureOrganizationFolderPage,
 				sidebarMenuRename: () => this.organizationFolderRenamePage
 			})
 		);
 	}
 
 	get manageJenkinsPage() {
-		return (this._manageJenkinsPage ??= new ManageJenkinsPage(this.page));
+		return (this._manageJenkinsPage ??= new ManageJenkinsPage(this.page, () => this.homePage));
 	}
 
 	get aboutJenkinsPage() {
-		return (this._aboutJenkinsPage ??= new AboutJenkinsPage(this.page));
+		return (this._aboutJenkinsPage ??= new AboutJenkinsPage(this.page, () => this.homePage));
 	}
 }
