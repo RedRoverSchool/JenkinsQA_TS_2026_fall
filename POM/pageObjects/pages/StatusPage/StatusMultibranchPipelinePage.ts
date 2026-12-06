@@ -7,7 +7,7 @@ import { ConfigureMultibranchPipelinePage } from "../ConfigurePage/ConfigureMult
 
 
 export type MultibranchPipelineTargets = CommonTargets & {
-    sidebarMenuConfigure:ConfigureMultibranchPipelinePage;
+    sidebarMenuConfigure: ConfigureMultibranchPipelinePage;
     sidebarMenuRename: RenameMultibranchPipelinePage;
 };
 
