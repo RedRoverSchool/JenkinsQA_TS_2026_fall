@@ -1,4 +1,4 @@
-import { ConfigurePage } from "./ConfigurePage";
+import { ConfigurePage } from "./index";
 
 export class ConfigureFreestylePage extends ConfigurePage {
     disableToggle = () => this.page.locator("#enable-disable-project");

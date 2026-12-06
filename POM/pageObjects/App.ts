@@ -1,5 +1,6 @@
 import { Page } from "@playwright/test";
 import { CreateItemFlow } from "@/POM/testFlows/CreateItemFlow";
+import AxeBuilder from "@axe-core/playwright";
 import { HomePage } from "./pages/HomePage";
 import { NewItemPage } from "./pages/NewItemPage";
 import { ConfigureFreestylePage } from "./pages/ConfigurePage/ConfigureFreestylePage";
@@ -8,13 +9,13 @@ import { ConfigurePipelinePage } from "./pages/ConfigurePage/ConfigurePipelinePa
 import { ConfigureMultibranchPipelinePage } from "./pages/ConfigurePage/ConfigureMultibranchPipelinePage";
 import { ConfigureMultiConfigurationPage } from "./pages/ConfigurePage/ConfigureMultiConfigurationProjectPage";
 import { ConfigureOrganizationFolderPage } from "./pages/ConfigurePage/ConfigureOrganizationFolderPage";
-import { StatusFolderPage } from "./pages/StatusFolderPage";
+import { StatusFolderPage } from "./pages/StatusPage/StatusFolderPage";
+import { StatusPipelinePage } from "./pages/StatusPage/StatusPipelinePage";
 import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
 import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
 import { ErrorPage } from "./pages/ErrorPage";
-import { PipelinePage } from "./pages/PipelinePage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
-import {AboutJenkinsPage} from "./pages/AboutJenkinsPage";
+import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
 
 export class App {
 	// test flows
@@ -30,10 +31,11 @@ export class App {
 	private _configurePipelinePage: ConfigurePipelinePage | null = null;
 	private _configureOrganizationFolderPage: ConfigureOrganizationFolderPage | null = null;
 	private _statusFolderPage: StatusFolderPage | null = null;
+	private _statusPipelinePage: StatusPipelinePage | null = null;
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _errorPage: ErrorPage | null = null;
-	private _pipelinePage: PipelinePage | null = null;
+	
 	private _manageJenkinsPage: ManageJenkinsPage | null = null;
 	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
 
@@ -42,6 +44,27 @@ export class App {
 	// test flow getters
 	get createItemFlow() {
 		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage));
+	}
+
+	// accessibility
+	async checkPageAccessibility(includeSelector?: string, excludeSelector?: string) {
+		const builder = new AxeBuilder({ page: this.page }).withTags(["wcag2a", "wcag2aa"]);
+
+		// include тестирует только этот элемент, пропускает все остальное
+		if (includeSelector) {
+			builder.include(includeSelector);
+		}
+
+		// exclude
+		//      если includeSelector существует, тестирует его, но игнорирует excludeSelector внутри
+		//      если includeSelector отсутствует, то тестирует всю страницу и игнорирует excludeSelector
+		if (excludeSelector) {
+			builder.exclude(excludeSelector);
+		}
+
+		const result = await builder.analyze();
+
+		return result.violations;
 	}
 
 	// page props getters
@@ -93,8 +116,8 @@ export class App {
 		return (this._errorPage ??= new ErrorPage(this.page));
 	}
 
-	get pipelinePage() {
-		return (this._pipelinePage ??= new PipelinePage(this.page));
+	get statusPipelinePage() {
+		return (this._statusPipelinePage ??= new StatusPipelinePage(this.page));
 	}
 
 	get manageJenkinsPage() {
