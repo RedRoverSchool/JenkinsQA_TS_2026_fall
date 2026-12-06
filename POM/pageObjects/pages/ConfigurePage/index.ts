@@ -2,8 +2,6 @@ import { BasePage } from "../@components";
 import type { Page } from "@playwright/test";
 import { HomePage } from "../HomePage";
 
-
-
 export class ConfigurePage<TAfterSave, HomePage> extends BasePage<HomePage> {
     constructor(page: Page, private readonly getPageAfterSave: () => TAfterSave, goHome: () => HomePage) {
         super(page, goHome);
