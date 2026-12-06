@@ -20,14 +20,14 @@ test.describe("Home Page Tests", () => {
 
 	test("TC_01.002.12 | Verify deleting a folder",
 		async ({ createNewItem }: ItemCreationFixtures) => {
-			createNewItem(ItemTypeByName.Folder, jobInfoData.itemName).
-				then(async (configurePage) => await configurePage.clickSaveButton()).
-				then(async (statusPage) => await statusPage.clickDeleteFolderButton()).
-				then(async (statusPage) => await statusPage.clickConfirmDeleteButton()).
-				then(async (homePage) =>
-					await expect(
-						homePage.projectStatusItemName().filter({ hasText: jobInfoData.itemName })
-					).not.toBeVisible());
+			await createNewItem(ItemTypeByName.Folder, jobInfoData.itemName).
+			then(async (configurePage) => await configurePage.clickSaveButton()).
+			then(async (statusPage) => await statusPage.clickDeleteFolderButton()).
+			then(async (statusPage) => await statusPage.clickConfirmDeleteButton()).
+			then(async (homePage) =>
+				await expect(
+					homePage.projectStatusItemName().filter({ hasText: jobInfoData.itemName })
+				).not.toBeVisible());
 		});
 
 	test("TC_01.003.05 | Verify that item is not created from non-existing source", async ({
