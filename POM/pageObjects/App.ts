@@ -1,5 +1,6 @@
 import { Page } from "@playwright/test";
 import { CreateItemFlow } from "@/POM/testFlows/CreateItemFlow";
+import { GetItemMenuListFlow } from "@/POM/testFlows/GetItemMenuListFlow";
 import AxeBuilder from "@axe-core/playwright";
 import { HomePage } from "./pages/HomePage";
 import { NewItemPage } from "./pages/NewItemPage";
@@ -26,13 +27,12 @@ import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
 import { ItemType } from "../testData/jobInfoData"
 import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
 import { ConfigurePage } from "./pages/ConfigurePage";
-import { getItemMenuListFlow } from "../testFlows/getItemMenuListFlow";
 import { StatusPage } from "./pages/StatusPage";
 
 export class App {
 	// test flows
 	private _createItemFlow: CreateItemFlow | null = null;
-	private _getItemMenuListFlow: getItemMenuListFlow | null = null;
+	private _getItemMenuListFlow: GetItemMenuListFlow | null = null;
 
 	// page props
 	private _homePage: HomePage | null = null;
@@ -59,7 +59,12 @@ export class App {
     private _manageJenkinsPage: ManageJenkinsPage | null = null;
 	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
 	
-	itemTypeRelations: { configurePage: ConfigurePage<T extends StatusPage<TTargets extends StatusPageTargets>, HomePage> }[] = [];
+	itemTypeRelations: { configurePage: ConfigureFreestylePage 
+										| ConfigurePipelinePage 
+										| ConfigureMultiConfigurationPage 
+										| ConfigureFolderPage 
+										| ConfigureMultibranchPipelinePage 
+										| ConfigureOrganizationFolderPage }[] = [];
 	
 
 	constructor(private readonly page: Page) {
@@ -89,7 +94,7 @@ export class App {
 	}
 
 	get getItemMenuListFlow() {
-		return (this._getItemMenuListFlow ??= new getItemMenuListFlow(this));
+		return (this._getItemMenuListFlow ??= new GetItemMenuListFlow(this));
 	}
 
 	// accessibility

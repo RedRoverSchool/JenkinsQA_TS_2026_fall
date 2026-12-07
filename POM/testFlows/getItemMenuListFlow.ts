@@ -1,8 +1,7 @@
-import { App } from "../pageObjects/App";
 import { ItemType, jobInfoData, SourceLink } from "../testData/jobInfoData";
 import { CreateItemFlow } from "./CreateItemFlow";
 
-export class getItemMenuListFlow extends CreateItemFlow {
+export class GetItemMenuListFlow extends CreateItemFlow {
 
     async getMenuList(itemType: ItemType): Promise<string[]> {
         
