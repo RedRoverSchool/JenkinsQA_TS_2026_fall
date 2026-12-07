@@ -13,8 +13,8 @@ test.describe("Freestyle project: configure page tests", () => {
             await app.statusFolderPage.header.clickLogo();
         });
         await test.step("Open Configure from project's dropdown options and turn off the Enabled toggle", async () => {
-            await app.homePage.hoverItem(jobInfoData.itemName);
-            await app.homePage.clickItemDropdownButton(jobInfoData.itemName);
+            await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
+            await app.homePage.expandItemDropdownMenu(jobInfoData.itemName);
             await app.homePage.clickConfigureDropdownOption();
             await app.configureFreestylePage.clickDisableToggle();
 

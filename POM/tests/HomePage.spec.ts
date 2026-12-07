@@ -1,5 +1,6 @@
 import { expect, App } from "@/POM/fixtures/baseFixture";
-import { newItemPageData, ItemTypeByName } from "../testData/newItemPageData";
+import { newItemPageData } from "../testData/newItemPageData";
+import { ItemTypeByName } from "../testData/jobInfoData";
 import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
 import { test, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
 import { multibranchPipelinePageData } from "../testData/multibranchPipelineRenamePageData";
@@ -48,7 +49,22 @@ test.describe("Home Page Tests", () => {
 
 		expect(await app.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
 	});
+
+	
+	test(`TC_02.001.01 | Verify dropdown configure option for ${ItemTypeByName.FreestyleProject}`, 
+		async ({ app }: { app: App }) => {
+			const menuList = await app.getItemMenuListFlow.getMenuList(ItemType.FreestyleProject);
+			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+	});
+
+	test(`TC_03.001.01 | Verify dropdown configure option for ${ItemTypeByName.Pipeline}`, 
+		async ({ app }: { app: App }) => {
+			const menuList = await app.getItemMenuListFlow.getMenuList(ItemType.Pipeline);
+			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+	});
+	
 });
+
 
 test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
 	test("acc1", async ({ app }: { app: App }) => {
@@ -83,6 +99,7 @@ test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
 
 		expect(altTextFails).toEqual([]);
 	});
+
 });
 
 // ------

@@ -1,13 +1,5 @@
 import { faker } from "@faker-js/faker";
-
-export enum ItemTypeByName {
-	FreestyleProject = "Freestyle project",
-	Pipeline = "Pipeline",
-	MultiConfigurationProject = "Multi-configuration project",
-	Folder = "Folder",
-	MultibranchPipeline = "Multibranch Pipeline",
-	OrganizationFolder = "Organization Folder"
-}
+import { ItemTypeByName } from "./jobInfoData";
 
 export const newItemPageData = {
 	itemName: faker.word.noun(),

@@ -23,11 +23,16 @@ import { RenameMultiConfigurationPage } from "./pages/RenameItemPage/RenameMulti
 import { RenameOrganizationFolderPage } from "./pages/RenameItemPage/RenameOrganizationFolderPage";
 import { ErrorPage } from "./pages/ErrorPage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
+import { ItemType } from "../testData/jobInfoData"
 import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
+import { ConfigurePage } from "./pages/ConfigurePage";
+import { getItemMenuListFlow } from "../testFlows/getItemMenuListFlow";
+import { StatusPage } from "./pages/StatusPage";
 
 export class App {
 	// test flows
 	private _createItemFlow: CreateItemFlow | null = null;
+	private _getItemMenuListFlow: getItemMenuListFlow | null = null;
 
 	// page props
 	private _homePage: HomePage | null = null;
@@ -53,13 +58,38 @@ export class App {
 	private _errorPage: ErrorPage | null = null;
     private _manageJenkinsPage: ManageJenkinsPage | null = null;
 	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
+	
+	itemTypeRelations: { configurePage: ConfigurePage<T extends StatusPage<TTargets extends StatusPageTargets>, HomePage> }[] = [];
+	
 
-
-	constructor(private readonly page: Page) { }
+	constructor(private readonly page: Page) {
+		this.itemTypeRelations[ItemType.FreestyleProject] =	{
+			configurePage: this.configureFreestylePage,
+		};
+		this.itemTypeRelations[ItemType.Pipeline] =	{
+			configurePage: this.configurePipelinePage,
+		};
+		this.itemTypeRelations[ItemType.MultiConfigurationProject] = {
+			configurePage: this.configureMultiConfigurationPage,
+		};
+		this.itemTypeRelations[ItemType.Folder] ={
+			configurePage: this.configureFolderPage,
+		};
+		this.itemTypeRelations[ItemType.MultibranchPipeline] ={
+			configurePage: this.configureMultibranchPipelinePage,
+		};
+		this.itemTypeRelations[ItemType.OrganizationFolder] ={
+			configurePage: this.configureOrganizationFolderPage,
+		};
+	};
 
 	// test flow getters
 	get createItemFlow() {
-		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage));
+		return (this._createItemFlow ??= new CreateItemFlow(this));
+	}
+
+	get getItemMenuListFlow() {
+		return (this._getItemMenuListFlow ??= new getItemMenuListFlow(this));
 	}
 
 	// accessibility

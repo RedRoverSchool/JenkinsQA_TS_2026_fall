@@ -5,7 +5,9 @@ import { ConfigurePipelinePage } from "@/POM/pageObjects/pages/ConfigurePage/Con
 import { ConfigureMultibranchPipelinePage } from "@/POM/pageObjects/pages/ConfigurePage/ConfigureMultibranchPipelinePage";
 import { ConfigureMultiConfigurationPage } from "@/POM/pageObjects/pages/ConfigurePage/ConfigureMultiConfigurationProjectPage";
 import { ConfigureOrganizationFolderPage } from "@/POM/pageObjects/pages/ConfigurePage/ConfigureOrganizationFolderPage";
-import { ItemTypeByName, newItemPageData } from "../testData/newItemPageData";
+
+import { newItemPageData } from "../testData/newItemPageData";
+import { ItemTypeByName } from "../testData/jobInfoData";
 
 type ConfigurePageByItemType = {
   [ItemTypeByName.FreestyleProject]: ConfigureFreestylePage;

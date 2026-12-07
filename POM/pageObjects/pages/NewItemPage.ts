@@ -1,5 +1,5 @@
 import { BasePage } from "./@components";
-import { ItemTypeByName } from "../../testData/newItemPageData";
+import { ItemTypeByName } from "@/POM/testData/jobInfoData";
 import { ItemType } from "@/POM/testData/jobInfoData";
 import { HomePage } from "./HomePage";
 

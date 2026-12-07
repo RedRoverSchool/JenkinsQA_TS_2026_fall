@@ -7,11 +7,14 @@ export class HomePage extends BasePage<HomePage> {
 	projectStatusItemName = () => this.page.locator("#projectstatus .jenkins-table__link");
 	itemLinkWithName = (itemName: string) =>
 		this.page.locator(`#job_${itemName.replaceAll(" ", "%20")} .jenkins-table__link`);
+	itemMenuExpanderArrow = (itemName: string) => 
+		this.itemLinkWithName(itemName).locator("button");
 	itemName = () => this.page.locator("#projectstatus .jenkins-table__link");
+
     itemDropdownButton = (itemName: string) => this.itemLinkWithName(itemName).locator("button");
-    itemDropdown = () => this.page.locator(".jenkins-dropdown:visible");
-    itemDropdownOptions = () => this.itemDropdown().locator("a, button");
-    configureDropdownOption = () => this.itemDropdown().getByRole("link", { name: "Configure", exact: true });
+    contextPopupMenu = () => this.page.locator("div[id^='tippy-'] .jenkins-dropdown");
+    contextPopupMenuItems = () => this.contextPopupMenu().locator("a, button");
+    configureDropdownOption = () => this.contextPopupMenu().getByRole("link", { name: "Configure", exact: true });
 
     // actions
     async clickNewItemLink(): Promise<void> {
@@ -22,20 +25,20 @@ export class HomePage extends BasePage<HomePage> {
         await this.createJobLink().click();
     }
 
-    async clickOnItemTypeWithName(itemName: string): Promise<void> {
+    async clickOnItemWithName(itemName: string): Promise<void> {
         await this.itemLinkWithName(itemName).click();
     }
 
-    async hoverItem(itemName: string): Promise<void> {
+    async hoverOnItemWithName(itemName: string): Promise<void> {
         await this.itemLinkWithName(itemName).hover();
     }
 
-    async clickItemDropdownButton(itemName: string): Promise<void> {
+    async expandItemDropdownMenu(itemName: string): Promise<void> {
         await this.itemDropdownButton(itemName).click();
     }
 
-    async getItemDropdownOptions(): Promise<string[]> {
-        return this.itemDropdownOptions().allInnerTexts();
+    async getDropdownMenuList(): Promise<string[]> {
+        return this.contextPopupMenuItems().allInnerTexts();
     }
 
     async clickConfigureDropdownOption(): Promise<void> {
@@ -45,4 +48,5 @@ export class HomePage extends BasePage<HomePage> {
     async getItemNames(): Promise<string[]> {
         return await this.projectStatusItemName().allInnerTexts();
     }
+
 }
