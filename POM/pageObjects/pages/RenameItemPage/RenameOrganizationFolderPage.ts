@@ -3,7 +3,7 @@ import { OrganizationFolderTargets, StatusOrganizationFolderPage } from "@/POM/p
 import { Page } from "@playwright/test";
 import { NavigationCallbacks } from "../StatusPage";
 import { it } from "node:test";
-import { ItemTypeByName } from "@/POM/testData/newItemPageData";
+import { ItemTypeByName } from "@/POM/testData/jobInfoData";
 
 type RenameOrganizationFolderTargets = OrganizationFolderTargets &{
     renameItem: StatusOrganizationFolderPage;

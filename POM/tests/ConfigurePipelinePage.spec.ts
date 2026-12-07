@@ -1,7 +1,7 @@
 import { test, expect, App } from "@/POM/fixtures/itemCreationFixtures";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
 import { configurePipelinePageData } from "../testData/configurePipelinePageData";
-import { ItemTypeByName } from "../testData/newItemPageData";
+import { ItemTypeByName } from "../testData/jobInfoData";
 import { ItemCreationFixtures } from "../fixtures/itemCreationFixtures";
 
 test.describe("Configure Pipeline Page Tests", () => {

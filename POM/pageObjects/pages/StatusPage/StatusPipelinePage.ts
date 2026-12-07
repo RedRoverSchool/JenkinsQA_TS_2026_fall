@@ -1,7 +1,7 @@
 import { RenamePipelinePage } from "@/POM/pageObjects/pages/RenameItemPage/RenamePipelinePage";
 import { Page } from "@playwright/test";
 import { StatusPage, NavigationCallbacks, CommonTargets } from ".";
-import { ItemTypeByName } from "@/POM/testData/newItemPageData";
+import { ItemTypeByName } from "@/POM/testData/jobInfoData";
 import { ConfigurePipelinePage } from "../ConfigurePage/ConfigurePipelinePage";
 
 

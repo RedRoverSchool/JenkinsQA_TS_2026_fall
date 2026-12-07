@@ -2,7 +2,7 @@ import { RenameItemPage } from ".";
 import { PipelineTargets, StatusPipelinePage } from "@/POM/pageObjects/pages/StatusPage/StatusPipelinePage";
 import { Page } from "@playwright/test";
 import { NavigationCallbacks } from "../StatusPage";
-import { ItemTypeByName } from "@/POM/testData/newItemPageData";
+import { ItemTypeByName } from "@/POM/testData/jobInfoData";
 
 type RenamePipelineTargets = PipelineTargets & {
     renameItem: StatusPipelinePage;

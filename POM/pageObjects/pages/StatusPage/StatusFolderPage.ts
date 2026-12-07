@@ -1,6 +1,6 @@
 import { Page } from "@playwright/test";
 import { StatusPage, NavigationCallbacks, CommonTargets } from ".";
-import { ItemTypeByName } from "@/POM/testData/newItemPageData";
+import { ItemTypeByName } from "@/POM/testData/jobInfoData";
 import { RenameFolderPage } from "../RenameItemPage/RenameFolderPage";
 import { ConfigurePage } from "../ConfigurePage";
 import { ConfigureFolderPage } from "../ConfigurePage/ConfigureFolderPage";

@@ -1,4 +1,4 @@
-import { ItemTypeByName } from "@/POM/testData/newItemPageData";
+import { ItemTypeByName } from "@/POM/testData/jobInfoData";
 import { BasePage } from "../@components";
 import type { Page } from "@playwright/test";
 import { HomePage } from "../HomePage";

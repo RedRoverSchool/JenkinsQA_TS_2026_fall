@@ -1,7 +1,7 @@
 import { RenameMultiConfigurationPage } from "@/POM/pageObjects/pages/RenameItemPage/RenameMultiConfigurationProjectPage";
 import { Page } from "@playwright/test";
 import { StatusPage, NavigationCallbacks, CommonTargets } from ".";
-import { ItemTypeByName } from "@/POM/testData/newItemPageData";
+import { ItemTypeByName } from "@/POM/testData/jobInfoData";
 import { ConfigureMultiConfigurationPage } from "../ConfigurePage/ConfigureMultiConfigurationProjectPage";
 
 

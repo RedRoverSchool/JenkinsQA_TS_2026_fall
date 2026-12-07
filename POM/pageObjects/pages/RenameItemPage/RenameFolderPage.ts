@@ -2,7 +2,7 @@ import { RenameItemPage } from ".";
 import { FolderTargets, StatusFolderPage } from "@/POM/pageObjects/pages/StatusPage/StatusFolderPage";
 import { Page } from "@playwright/test";
 import { NavigationCallbacks } from "../StatusPage";
-import { ItemTypeByName } from "@/POM/testData/newItemPageData";
+import { ItemTypeByName } from "@/POM/testData/jobInfoData";
 
 type RenameFolderTargets = FolderTargets & {
     renameItem: StatusFolderPage;

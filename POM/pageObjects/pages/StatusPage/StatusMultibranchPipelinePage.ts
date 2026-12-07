@@ -2,7 +2,7 @@ import { RenameMultiConfigurationPage } from "@/POM/pageObjects/pages/RenameItem
 import { Page } from "@playwright/test";
 import { StatusPage, NavigationCallbacks, CommonTargets } from ".";
 import { RenameMultibranchPipelinePage } from "../RenameItemPage/RenameMultibranchPipelinePage";
-import { ItemTypeByName } from "@/POM/testData/newItemPageData";
+import { ItemTypeByName } from "@/POM/testData/jobInfoData";
 import { ConfigureMultibranchPipelinePage } from "../ConfigurePage/ConfigureMultibranchPipelinePage";
 
 

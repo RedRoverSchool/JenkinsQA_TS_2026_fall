@@ -1,7 +1,7 @@
 import { RenameOrganizationFolderPage } from "@/POM/pageObjects/pages/RenameItemPage/RenameOrganizationFolderPage";
 import { Page } from "@playwright/test";
 import { StatusPage, NavigationCallbacks, CommonTargets } from ".";
-import { ItemTypeByName } from "@/POM/testData/newItemPageData";
+import { ItemTypeByName } from "@/POM/testData/jobInfoData";
 import { ConfigureOrganizationFolderPage } from "../ConfigurePage/ConfigureOrganizationFolderPage";
 
 
