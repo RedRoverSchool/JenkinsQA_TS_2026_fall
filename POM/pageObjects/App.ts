@@ -1,6 +1,6 @@
 import { Page } from "@playwright/test";
 import { CreateItemFlow } from "@/POM/testFlows/CreateItemFlow";
-import { GetItemMenuListFlow } from "@/POM/testFlows/GetItemMenuListFlow";
+import { GetItemMenuListFlow } from "@/POM/testFlows/GetItemtMenuListFlow";
 import AxeBuilder from "@axe-core/playwright";
 import { HomePage } from "./pages/HomePage";
 import { NewItemPage } from "./pages/NewItemPage";

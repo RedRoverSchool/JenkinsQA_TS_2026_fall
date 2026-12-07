@@ -15,5 +15,6 @@ export class GetItemMenuListFlow extends CreateItemFlow {
         await this.app.homePage.expandItemDropdownMenu(jobInfoData.itemName);
 
         return await this.app.homePage.getDropdownMenuList();
-    }
+    } 
+    
 }
