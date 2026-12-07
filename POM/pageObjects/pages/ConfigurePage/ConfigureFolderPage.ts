@@ -7,7 +7,7 @@ export class ConfigureFolderPage extends ConfigurePage<StatusFolderPage, HomePag
     displayNameField = () => this.page.locator("input.jenkins-input.validated");
 	
 	async fillDisplayNameField(displayName: string): Promise<this> {
-		await this.displayNameField().fill(displayName);
+		await this.displayNameField().first().fill(displayName);
 		return this;
 	}
 
