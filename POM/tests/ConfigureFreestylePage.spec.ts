@@ -11,4 +11,18 @@ test.describe("Configure Freestyle Project Page Tests", () => {
 
         await expect(app.configureFreestylePage.buildStepsSection()).toBeVisible();
     });
+  
+ test("TC_02.008.01 | Verify Save button is visible and active", async ({ app }: { app: App }) => {
+        await app.createItemFlow.createItem(
+            SourceLink.NewItemLink,
+            jobInfoData.itemName,
+            ItemType.FreestyleProject
+        );
+
+        const saveButton = app.configureFreestylePage.saveButton();
+
+        await expect(saveButton).toBeVisible();
+        await expect(saveButton).toBeEnabled();
+      
+    });
 });
