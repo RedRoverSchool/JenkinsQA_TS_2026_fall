@@ -1,8 +1,18 @@
-import { test, expect, type App } from "@/POM/fixtures/baseFixture";
+import { test, expect, App } from "@/POM/fixtures/baseFixture";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
 
-test.describe("Freestyle Project Configuration Page Tests", () => {
-    test("TC_02.008.01 | Verify Save button is visible and active", async ({ app }: { app: App }) => {
+test.describe("Configure Freestyle Project Page Tests", () => {
+    test("TC_02.006.01 | Verify Build steps section is available", async ({ app }: { app: App }) => {
+        await app.createItemFlow.createItem(
+            SourceLink.NewItemLink,
+            jobInfoData.itemName,
+            ItemType.FreestyleProject
+        );
+
+        await expect(app.configureFreestylePage.buildStepsSection()).toBeVisible();
+    });
+  
+ test("TC_02.008.01 | Verify Save button is visible and active", async ({ app }: { app: App }) => {
         await app.createItemFlow.createItem(
             SourceLink.NewItemLink,
             jobInfoData.itemName,
@@ -15,5 +25,4 @@ test.describe("Freestyle Project Configuration Page Tests", () => {
         await expect(saveButton).toBeEnabled();
       
     });
-
 });
