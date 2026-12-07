@@ -1,23 +1,26 @@
 import { test, expect, App, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
-import { ItemTypeByName } from "../testData/newItemPageData";
+import { ItemTypeByName } from "../testData/jobInfoData";
 import { newItemPageData } from "../testData/newItemPageData";
 import { configureFolderPageData } from "../testData/configureFolderPageData";
-import { ConfigureFolderPage } from "@/POM/pageObjects/pages/ConfigurePage/ConfigureFolderPage";
 
 test.describe("US_01.002 | Folder", () => {
 	test("TC_01.002.02 | Verify folder creation with Display Name", async ({
 		app,
 		createNewItem
 	}: { app: App } & ItemCreationFixtures) => {
-		const configureFolderPage = (await createNewItem(
-			ItemTypeByName.Folder,
-			newItemPageData.folderName
-		)) as ConfigureFolderPage;
-		await configureFolderPage.fillDisplayNameField(configureFolderPageData.displayName);
-		await configureFolderPage.clickSaveButton();
+		const statusPage = await test.step("open status page of the job which was created with Display Name", async () => {
+			return await createNewItem(ItemTypeByName.Folder, newItemPageData.folderName).
+			then(async (configurePage) => await configurePage.fillDisplayNameField(configureFolderPageData.displayName)).
+			then(async (configurePage) => await configurePage.clickSaveButton()).
+			then(async (statusPage) => { 
+				expect(app.getCurrentUrl()).toMatch(new RegExp(`/job/${newItemPageData.folderName}/?$`));
+				return statusPage;
+			});
+		});
 
-		await app.statusFolderPage.verifyUrl(new RegExp(`/job/${newItemPageData.folderName}/?$`));
-		await expect(app.statusFolderPage.headingByName(configureFolderPageData.displayName)).toBeVisible();
+		await test.step("verify that Display Name is visible on the status page", async () => {
+			await expect(statusPage.headingByName(configureFolderPageData.displayName)).toBeVisible();
+		});
 	});
 
 	test("TC_01.002.04 | Verify creating folder", async ({
@@ -28,6 +31,6 @@ test.describe("US_01.002 | Folder", () => {
 		const configurePage = await createNewItem(ItemTypeByName.Folder, folderName);
 		await configurePage.clickSaveButton();
 
-		await app.statusFolderPage.verifyUrl(new RegExp(`/job/${folderName}/?$`));
+		await expect(app.getCurrentUrl()).toMatch(new RegExp(`/job/${folderName}/?$`));
 	});
 });

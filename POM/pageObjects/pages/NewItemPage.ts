@@ -1,8 +1,9 @@
 import { BasePage } from "./@components";
-import { ItemTypeByName } from "../../testData/newItemPageData";
+import { ItemTypeByName } from "@/POM/testData/jobInfoData";
 import { ItemType } from "@/POM/testData/jobInfoData";
+import { HomePage } from "./HomePage";
 
-export class NewItemPage extends BasePage {
+export class NewItemPage extends BasePage<HomePage> {
 	itemNameField = () => this.page.locator("#name");
 	validationMessage = () => this.page.locator(".error");
 

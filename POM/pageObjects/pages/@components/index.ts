@@ -2,14 +2,14 @@ import { expect, Page } from "@playwright/test";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 
-export abstract class BasePage {
-	private _header: Header | null = null;
+export abstract class BasePage<HomePage> {
+	private _header: Header<HomePage> | null = null;
 	private _footer: Footer | null = null;
 
-	constructor(protected readonly page: Page) {}
+	constructor(protected readonly page: Page, private readonly goHome: () => HomePage) {}
 
 	get header() {
-		return (this._header ??= new Header(this.page));
+		return (this._header ??= new Header<HomePage>(this.page, this.goHome));
 	}
 
 	get footer() {

@@ -12,7 +12,7 @@ test.describe("Rename Multibranch Pipeline Configuration Tests", () => {
 				);
 		
 		await app.configureMultibranchPipelinePage.clickSaveButton();
-		await app.multibranchPipelinePage.clickRenameButton();
+		await app.statusMultibranchPipelinePage.clickRenameButton();
 		await app.multibranchPipelineRenamePage.clearNewNameField();		
 		await expect(app.multibranchPipelineRenamePage.errorMessage()).toBeVisible();
 		await expect(app.multibranchPipelineRenamePage.errorMessage()).toHaveText(errorMessagesData.emptyNameMessage);

@@ -1,5 +1,6 @@
 import { test, expect, App, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
-import { ItemTypeByName, newItemPageData } from "../testData/newItemPageData";
+import { newItemPageData } from "../testData/newItemPageData";
+import { ItemTypeByName } from "../testData/jobInfoData";
 
 test.describe("US_06.002 | Multibranch Pipeline Configuration > Rename", () => {
 	test("TC_POM_06.002.03 | Verify error when renaming with empty name", async ({ app }: { app: App }) => {
@@ -8,9 +9,9 @@ test.describe("US_06.002 | Multibranch Pipeline Configuration > Rename", () => {
 		await app.newItemPage.clickItemType(ItemTypeByName.MultibranchPipeline);
 		await app.newItemPage.clickOkButton();
 		await app.configureMultibranchPipelinePage.clickSaveButton();
-		await app.multibranchPipelinePage.clickRenameButton();
+		await app.statusMultibranchPipelinePage.clickRenameButton();
 		await app.multibranchPipelineRenamePage.clearNewNameField();
-		await app.multibranchPipelineRenamePage.clickRenameButton();
-		await expect(app.multibranchPipelinePage.errorMessage()).toBeVisible();
+		await app.multibranchPipelineRenamePage.clickRenameItemButton();
+		await expect(app.errorPage.errorMessage()).toBeVisible();
 	});
 });

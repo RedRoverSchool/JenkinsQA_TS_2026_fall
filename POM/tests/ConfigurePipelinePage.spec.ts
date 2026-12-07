@@ -1,35 +1,26 @@
-import { test, expect, App } from "@/POM/fixtures/baseFixture";
+import { test, expect, App } from "@/POM/fixtures/itemCreationFixtures";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
 import { configurePipelinePageData } from "../testData/configurePipelinePageData";
+import { ItemTypeByName } from "../testData/jobInfoData";
+import { ItemCreationFixtures } from "../fixtures/itemCreationFixtures";
 
 test.describe("Configure Pipeline Page Tests", () => {
-	test("TC_03.003.01 | Choose Build after other project", async ({ app }: { app: App }) => {
+	test("TC_03.003.01 | Choose Build after other project", async ({ app ,
+			createNewItem
+		}: { app: App } & ItemCreationFixtures) => {
 		const projectName = jobInfoData.itemName;
 		const pipelineName = `${jobInfoData.itemName}-${Date.now()}`;
 
-		await app.createItemFlow.createItem(
-					SourceLink.NewItemLink,
-					projectName,
-					ItemType.FreestyleProject
-				);
-
-		await app.configureFreestylePage.header.clickLogo();
-
-		await app.createItemFlow.createItem(
-					SourceLink.NewItemLink,
-					pipelineName,
-					ItemType.Pipeline
-				);
-
-		await app.configurePipelinePage.clickTriggersButton();
-		await app.configurePipelinePage.clickBuildAfterProjectsCheckbox();
-		await app.configurePipelinePage.fillBuildAfterProjectsField(projectName);
-		await app.configurePipelinePage.clickSaveButton();
-
-		await app.statusPipelinePage.clickConfigureButton();
-		await app.configurePipelinePage.clickTriggersButton();
-
-		await expect(app.configurePipelinePage.buildAfterProjectsField()).toHaveValue(projectName);
+		await createNewItem(ItemTypeByName.FreestyleProject, projectName).
+		then(async (configurePage) => await configurePage.header.clickLogo()).
+		then(async (homePage) => await createNewItem(ItemTypeByName.Pipeline, pipelineName)).
+		then(async (configurePage) => await configurePage.clickTriggersButton()).
+		then(async (configurePage) => await configurePage.clickBuildAfterProjectsCheckbox()).
+		then(async (configurePage) => await configurePage.fillBuildAfterProjectsField(projectName)).
+		then(async (configurePage) => await configurePage.clickSaveButton()).
+		then(async (statusPage) => await statusPage.clickConfigureButton()).
+		then(async (configurePage) => await configurePage.clickTriggersButton()).
+		then(async (configurePage) => await expect(configurePage.buildAfterProjectsField()).toHaveValue(projectName));
 	});
 
 	test("TC_01.003.04 | Verify that description is copied from the source item", async ({ app }:
