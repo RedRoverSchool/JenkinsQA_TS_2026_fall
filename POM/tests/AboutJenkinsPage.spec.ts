@@ -8,7 +8,6 @@ test.describe("About Jenkins Page Tests ", () => {
 			await app.homePage.footer.clickJenkinsVersionButton();
 			await app.homePage.footer.clickAboutJenkinsLink();
 
-			const currentUrl = await app.aboutJenkinsPage.getUrl();
-			expect(currentUrl).toContain(urlAboutPageData.aboutUrlPart);
+			expect(app.getCurrentUrl()).toContain(urlAboutPageData.aboutUrlPart);
 	});
 });

@@ -127,4 +127,9 @@ export class App {
 	get aboutJenkinsPage() {
 		return (this._aboutJenkinsPage ??= new AboutJenkinsPage(this.page));
 	}
+
+	//Общие методы
+	getCurrentUrl(): string {
+        return this.page.url();
+    }
 }
