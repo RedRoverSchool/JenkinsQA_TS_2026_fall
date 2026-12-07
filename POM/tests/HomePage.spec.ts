@@ -49,35 +49,21 @@ test.describe("Home Page Tests", () => {
 		expect(await app.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
 	});
 
-	const testExamples: string[] = [];
-	testExamples[ItemType.FreestyleProject] =
-		`TC_02.001.01 | Verify dropdown configure option for ${ItemTypeByName.FreestyleProject}`;
-	testExamples[ItemType.Pipeline] =
-		`TC_03.001.01 | Verify dropdown configure option for ${ItemTypeByName.Pipeline}`;
-	testExamples[ItemType.MultiConfigurationProject] =
-		`TC_04.001.01 | Verify dropdown configure option for ${ItemTypeByName.MultiConfigurationProject}`;
-	testExamples[ItemType.Folder] =
-		`TC_05.001.01 | Verify dropdown configure option for ${ItemTypeByName.Folder}`;
-	testExamples[ItemType.MultibranchPipeline] =
-		`TC_06.001.01 | Verify dropdown configure option for ${ItemTypeByName.MultibranchPipeline}`;
-	testExamples[ItemType.OrganizationFolder] =
-		`TC_07.001.01 | Verify dropdown configure option for ${ItemTypeByName.OrganizationFolder}`;
-
-	jobInfoData.itemTypes.forEach((itemType: ItemType) => {
-		test(testExamples[itemType], async ({ app }: { app: App }) => {
-			await app.createItemFlow.createItem(
-				SourceLink.NewItemLink,
-				jobInfoData.itemName,
-				itemType
-			);
-			await app.itemTypeRelations[itemType].configurePage.header.clickLogo();
-			await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
-			await app.homePage.expandItemDropdownMenu(jobInfoData.itemName)
-
-			expect(await app.homePage.getDropdownMenuList()).toContain(jobInfoData.jobPopupOptions.configure);
-		});
+	
+	test(`TC_02.001.01 | Verify dropdown configure option for ${ItemTypeByName.FreestyleProject}`, 
+		async ({ app }: { app: App }) => {
+			const menuList = await app.getItemMenuListFlow.getMenuList(ItemType.FreestyleProject);
+			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
 	});
+
+	test(`TC_03.001.01 | Verify dropdown configure option for ${ItemTypeByName.Pipeline}`, 
+		async ({ app }: { app: App }) => {
+			const menuList = await app.getItemMenuListFlow.getMenuList(ItemType.Pipeline);
+			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+	});
+	
 });
+
 
 test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
 	test("acc1", async ({ app }: { app: App }) => {

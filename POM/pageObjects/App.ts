@@ -18,10 +18,12 @@ import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
 import { ItemType } from "../testData/jobInfoData"
 import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
 import { ConfigurePage } from "./pages/ConfigurePage";
+import { getItemMenuListFlow } from "../testFlows/getItemMenuListFlow";
 
 export class App {
 	// test flows
 	private _createItemFlow: CreateItemFlow | null = null;
+	private _getItemMenuListFlow: getItemMenuListFlow | null = null;
 
 	// page props
 	private _homePage: HomePage | null = null;
@@ -42,6 +44,7 @@ export class App {
 	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
 	
 	itemTypeRelations: { configurePage: ConfigurePage } [] = [];
+	
 
 	constructor(private readonly page: Page) {
 		this.itemTypeRelations[ItemType.FreestyleProject] =	{
@@ -66,7 +69,11 @@ export class App {
 
 	// test flow getters
 	get createItemFlow() {
-		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage));
+		return (this._createItemFlow ??= new CreateItemFlow(this));
+	}
+
+	get getItemMenuListFlow() {
+		return (this._getItemMenuListFlow ??= new getItemMenuListFlow(this));
 	}
 
 	// accessibility
