@@ -5,6 +5,7 @@ import { configureFolderPageData } from "../testData/configureFolderPageData";
 
 test.describe("US_01.002 | Folder", () => {
 	test("TC_01.002.02 | Verify folder creation with Display Name", async ({
+		app,
 		createNewItem
 	}: { app: App } & ItemCreationFixtures) => {
 		const statusPage = await test.step("open status page of the job which was created with Display Name", async () => {
@@ -12,7 +13,7 @@ test.describe("US_01.002 | Folder", () => {
 			then(async (configurePage) => await configurePage.fillDisplayNameField(configureFolderPageData.displayName)).
 			then(async (configurePage) => await configurePage.clickSaveButton()).
 			then(async (statusPage) => { 
-				expect(await statusPage.getUrl()).toMatch(new RegExp(`/job/${newItemPageData.folderName}/?$`));
+				expect(app.getCurrentUrl()).toMatch(new RegExp(`/job/${newItemPageData.folderName}/?$`));
 				return statusPage;
 			});
 		});
@@ -30,6 +31,6 @@ test.describe("US_01.002 | Folder", () => {
 		const configurePage = await createNewItem(ItemTypeByName.Folder, folderName);
 		await configurePage.clickSaveButton();
 
-		await expect(await app.statusFolderPage.getUrl()).toMatch(new RegExp(`/job/${folderName}/?$`));
+		await expect(app.getCurrentUrl()).toMatch(new RegExp(`/job/${folderName}/?$`));
 	});
 });

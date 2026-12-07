@@ -21,4 +21,14 @@ test.describe("Freestyle project: configure page tests", () => {
             await expect(app.configureFreestylePage.disableToggle()).not.toBeChecked();
         });
     });
+
+    test("TC_02.006.01 | Verify Build steps section is available", async ({ app }: { app: App }) => {
+        await app.createItemFlow.createItem(
+            SourceLink.NewItemLink,
+            jobInfoData.itemName,
+            ItemType.FreestyleProject
+        );
+
+        await expect(app.configureFreestylePage.buildStepsSection()).toBeVisible();
+    });
 });
