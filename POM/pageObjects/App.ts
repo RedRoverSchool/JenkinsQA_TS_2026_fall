@@ -129,7 +129,7 @@ export class App {
 	}
 
 	//Общие методы
-	async getUrl(): Promise<string> {
+	async getCurrentUrl(): Promise<string> {
         return this.page.url();
     }
 }
