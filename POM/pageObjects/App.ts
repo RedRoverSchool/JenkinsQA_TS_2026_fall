@@ -16,7 +16,7 @@ import { ErrorPage } from "./pages/ErrorPage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
 import { ItemType } from "../testData/jobInfoData"
 import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
-import { GetItemMenuListFlow } from "../testFlows/GetItemTypeMenuListFlow";
+import { GetItemMenuListFlow } from "../testFlows/GetItemMenuListFlow";
 import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
 import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
 
