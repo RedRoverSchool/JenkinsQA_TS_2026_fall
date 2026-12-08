@@ -1,0 +1,11 @@
+export const configureFreestylePageData = {
+    buildStepsDropdownOptions: [
+        "Execute Windows batch command", 
+        "Execute shell", 
+        "Invoke Ant", 
+        "Invoke Gradle script", 
+        "Invoke top-level Maven targets", 
+        "Run with timeout", 
+        'Set build status to "pending" on GitHub commit'
+    ],
+};
