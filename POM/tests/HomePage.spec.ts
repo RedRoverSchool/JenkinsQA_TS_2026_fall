@@ -52,13 +52,13 @@ test.describe("Home Page Tests", () => {
 	
 	test(`TC_02.001.01 | Verify dropdown configure option for ${ItemTypeByName.FreestyleProject}`, 
 		async ({ app }: { app: App }) => {
-			const menuList = await app.getItemMenuListFlow.getMenuList(ItemType.FreestyleProject);
+			const menuList = await app.GetItemMenuListFlow.getMenuList(ItemType.FreestyleProject);
 			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
 	});
 
 	test(`TC_03.001.01 | Verify dropdown configure option for ${ItemTypeByName.Pipeline}`, 
 		async ({ app }: { app: App }) => {
-			const menuList = await app.getItemMenuListFlow.getMenuList(ItemType.Pipeline);
+			const menuList = await app.GetItemMenuListFlow.getMenuList(ItemType.Pipeline);
 			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
 	});
 	

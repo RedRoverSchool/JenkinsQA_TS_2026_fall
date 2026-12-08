@@ -75,7 +75,7 @@ export class App {
 		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage, this.itemTypeRelations));
 	}
 
-	get getItemMenuListFlow() {
+	get GetItemMenuListFlow() {
 		return (this._getItemMenuListFlow ??= new GetItemMenuListFlow(this.homePage, this.newItemPage, this.itemTypeRelations));
 	}
 
