@@ -3,6 +3,12 @@ import { ConfigurePage } from "@/POM/pageObjects/pages/ConfigurePage";
 import { ItemTypeByName, newItemPageData } from "../testData/newItemPageData";
 
 export interface ItemCreationFixtures {
+	dashboardItemType: ItemTypeByName;
+	dashboardItemName: string | undefined;
+	dashboardItem: {
+		type: ItemTypeByName;
+		name: string;
+	};
 	createNewItem: (
 		itemType: ItemTypeByName,
 		itemName?: string,
@@ -11,6 +17,40 @@ export interface ItemCreationFixtures {
 }
 
 export const test = base.extend<ItemCreationFixtures>({
+	dashboardItemType: [ItemTypeByName.FreestyleProject, { option: true }],
+	dashboardItemName: [undefined, { option: true }],
+	dashboardItem: async ({ app, createNewItem, dashboardItemType, dashboardItemName }, use) => {
+		const name = dashboardItemName ?? newItemPageData.timestampItemName();
+		await app.homePage.clickNewItemLink();
+		await app.newItemPage.fillItemNameField(name);
+		await app.newItemPage.clickItemType(dashboardItemType);
+		await app.newItemPage.clickOkButton();
+		
+
+		switch (dashboardItemType) {
+			case ItemTypeByName.FreestyleProject:
+				app.configureFreestylePage.header.clickLogo();
+				break;
+			case ItemTypeByName.Pipeline:
+				app.configurePipelinePage.header.clickLogo();
+				break;
+			case ItemTypeByName.MultiConfigurationProject:
+				app.configureMultiConfigurationPage.header.clickLogo();
+				break;
+			case ItemTypeByName.Folder:
+				app.configureFolderPage.header.clickLogo();
+				break;
+			case ItemTypeByName.MultibranchPipeline:
+				app.configureMultibranchPipelinePage.header.clickLogo();
+				break;
+			case ItemTypeByName.OrganizationFolder:
+				app.configureOrganizationFolderPage.header.clickLogo();
+				break;
+			default:
+				throw new Error(`Unhandled item type: ${dashboardItemType}`);
+		}
+		await use({ type: dashboardItemType, name });
+	},
 	createNewItem: async ({ app }: { app: App } & NavigationFixtures & ItemCreationFixtures, use) => {
 		const createWithName: ItemCreationFixtures["createNewItem"] = async (
 			itemType: ItemTypeByName,
