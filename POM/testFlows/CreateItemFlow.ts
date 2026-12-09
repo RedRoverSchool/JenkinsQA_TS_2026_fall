@@ -8,18 +8,14 @@ import { ConfigureMultiConfigurationPage } from "../pageObjects/pages/ConfigureP
 import { ConfigureOrganizationFolderPage } from "../pageObjects/pages/ConfigurePage/ConfigureOrganizationFolderPage";
 import { ConfigurePipelinePage } from "../pageObjects/pages/ConfigurePage/ConfigurePipelinePage";
 import { IConfigurableItemPages } from "../pageObjects/interfaces/IConfigurableItemPages";
+import { BasePage } from "../pageObjects/pages/@components";
+import { newItemPageData } from "../testData/newItemPageData";
 
 export class CreateItemFlow {
 	constructor(protected readonly homePage:HomePage, protected readonly newItemPage:NewItemPage, 
 		protected readonly relatedTo: IConfigurableItemPages) {}
 
-	async createItem(sourceLink: SourceLink, itemName: string, itemType: ItemType): 
-	Promise<ConfigureFreestylePage 
-			| ConfigurePipelinePage 
-			| ConfigureMultiConfigurationPage 
-			| ConfigureFolderPage 
-			| ConfigureMultibranchPipelinePage 
-			| ConfigureOrganizationFolderPage> {
+	async createItem(sourceLink: SourceLink, itemName: string, itemType: ItemType): Promise<void> {
 		if (sourceLink === SourceLink.CreateJobLink) {
 			await this.homePage.clickCreateJobLink();
 		} else {
@@ -29,6 +25,12 @@ export class CreateItemFlow {
 		await this.newItemPage.fillItemNameField(itemName);
 		await this.newItemPage.selectItemType(itemType);
 		await this.newItemPage.clickOkButton();
-		return this.relatedTo[itemType].configurePage();
+	}
+
+	async createItemOnDashboardFrom(currentPage: BasePage,  itemType: ItemType, itemName?: string): Promise<void> {
+		const name = itemName ?? newItemPageData.timestampItemName();
+		await currentPage.header.clickLogo();
+		await this.createItem(SourceLink.NewItemLink, name, itemType);
+		await this.relatedTo[itemType].configurePage().header.clickLogo();
 	}
 }

@@ -1,16 +1,12 @@
+import { BasePage } from "../pageObjects/pages/@components";
 import { ItemType, jobInfoData, SourceLink } from "../testData/jobInfoData";
 import { CreateItemFlow } from "./CreateItemFlow";
 
 export class GetItemMenuListFlow extends CreateItemFlow {
 
-    async getMenuList(itemType: ItemType): Promise<string[]> {
+    async getMenuListOnDashboardItem(currentPage: BasePage, itemType: ItemType): Promise<string[]> {
         
-        const configurePage = await this.createItem(
-            SourceLink.NewItemLink,
-            jobInfoData.itemName,
-            itemType
-        );
-        await configurePage.header.clickLogo();
+        await this.createItemOnDashboardFrom(currentPage, itemType, jobInfoData.itemName);
         await this.homePage.hoverOnItemWithName(jobInfoData.itemName);
         await this.homePage.expandItemDropdownMenu(jobInfoData.itemName);
 
