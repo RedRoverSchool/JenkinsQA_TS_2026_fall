@@ -47,6 +47,33 @@ test.describe("Home Page Tests", () => {
 
 		expect(await app.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
 	});
+
+});
+
+
+
+test.describe(`Home Page Tests - ${ItemTypeByName.FreestyleProject}`, () => {
+	test.use({ dashboardItemType: ItemTypeByName.FreestyleProject });
+	test(`TC_02.001.01 | Verify dropdown configure option for ${ItemTypeByName.FreestyleProject}`, 
+		async ({ app, dashboardItem }: { app: App }  & ItemCreationFixtures) => {
+			await app.homePage.hoverOnItemWithName(dashboardItem.name);
+			await app.homePage.expandItemDropdownMenu(dashboardItem.name);
+
+			const menuList = await app.homePage.getDropdownMenuList();
+			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+	});
+});
+
+test.describe(`Home Page Tests - ${ItemTypeByName.Pipeline}`, () => {
+	test.use({ dashboardItemType: ItemTypeByName.Pipeline });
+	test(`TC_03.001.01 | Verify dropdown configure option for ${ItemTypeByName.Pipeline}`, 
+		async ({ app, dashboardItem }: { app: App }  & ItemCreationFixtures) => {
+			await app.homePage.hoverOnItemWithName(dashboardItem.name);
+			await app.homePage.expandItemDropdownMenu(dashboardItem.name);
+
+			const menuList = await app.homePage.getDropdownMenuList();
+			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+	});
 });
 
 test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
