@@ -1,4 +1,5 @@
 import { Page } from "@playwright/test";
+import { IConfigurableItemPages } from "./interfaces/IConfigurableItemPages";
 import { CreateItemFlow } from "@/POM/testFlows/CreateItemFlow";
 import AxeBuilder from "@axe-core/playwright";
 import { HomePage } from "./pages/HomePage";
@@ -11,15 +12,19 @@ import { ConfigureMultiConfigurationPage } from "./pages/ConfigurePage/Configure
 import { ConfigureOrganizationFolderPage } from "./pages/ConfigurePage/ConfigureOrganizationFolderPage";
 import { StatusFolderPage } from "./pages/StatusPage/StatusFolderPage";
 import { StatusPipelinePage } from "./pages/StatusPage/StatusPipelinePage";
-import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
-import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
 import { ErrorPage } from "./pages/ErrorPage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
+import { ItemType } from "../testData/jobInfoData"
 import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
+import { GetItemMenuListFlow } from "../testFlows/GetItemMenuListFlow";
+import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
+import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
+
 
 export class App {
 	// test flows
 	private _createItemFlow: CreateItemFlow | null = null;
+	private _getItemMenuListFlow: GetItemMenuListFlow | null = null;
 
 	// page props
 	private _homePage: HomePage | null = null;
@@ -35,15 +40,43 @@ export class App {
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _errorPage: ErrorPage | null = null;
-	
+
 	private _manageJenkinsPage: ManageJenkinsPage | null = null;
 	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
+	
+	itemTypeRelations: IConfigurableItemPages = { 
+		[ItemType.FreestyleProject] :	{
+			configurePage: () => this.configureFreestylePage,
+		},
+		[ItemType.Pipeline] :	{
+			configurePage: () => this.configurePipelinePage,
+		},
+		[ItemType.MultiConfigurationProject] :{
+			configurePage: () => this.configureMultiConfigurationPage,
+		},
+		[ItemType.Folder] : {
+			configurePage: () => this.configureFolderPage,
+		},
+		[ItemType.MultibranchPipeline] : {
+			configurePage: () => this.configureMultibranchPipelinePage,
+		},
+		[ItemType.OrganizationFolder] : {
+			configurePage: () => this.configureOrganizationFolderPage,
+		}
+	}
+	
 
-	constructor(private readonly page: Page) {}
+	constructor(private readonly page: Page) {
+
+	};
 
 	// test flow getters
 	get createItemFlow() {
-		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage));
+		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage, this.itemTypeRelations));
+	}
+
+	get GetItemMenuListFlow() {
+		return (this._getItemMenuListFlow ??= new GetItemMenuListFlow(this.homePage, this.newItemPage, this.itemTypeRelations));
 	}
 
 	// accessibility
