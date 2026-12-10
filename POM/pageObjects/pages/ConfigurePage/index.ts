@@ -5,6 +5,12 @@ export class ConfigurePage extends BasePage {
     saveButton = () => this.page.getByRole("button", { name: "Save" });
     descriptionField = () => this.page.locator("textarea[name$='description']");
 
+    protected section(name: string) {
+    return this.page
+        .locator(".jenkins-section")
+        .filter({ hasText: name });
+    }
+    
     async clickSaveButton(): Promise<void> {
         await this.saveButton().click();
     }
@@ -13,4 +19,5 @@ export class ConfigurePage extends BasePage {
         await this.descriptionField().fill(description);
         return this;
     }
+
 }
