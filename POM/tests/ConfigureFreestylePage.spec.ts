@@ -38,7 +38,6 @@ test.describe("Configure Freestyle Project Page Tests", () => {
         await expect (app.configureFreestylePage.environmentSection()).toBeVisible();
 
         const envOptions = await app.configureFreestylePage.environmentOptions().allInnerTexts();   
-        console.log("envOptions: ", envOptions);
         expect(envOptions).toEqual(Object.values(freestyleConfigEnv.envOptions));
     });
 });
