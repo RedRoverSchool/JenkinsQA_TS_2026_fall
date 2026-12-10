@@ -47,6 +47,36 @@ test.describe("Home Page Tests", () => {
 
 		expect(await app.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
 	});
+
+	test(`TC_02.001.01 | Verify dropdown configure option for ${ItemType.FreestyleProject}`, async ({
+		app
+	}: {
+		app: App;
+	}) => {
+		const menuItems = await app.createItemFlow.createItemAndGetMenuItems(
+			SourceLink.NewItemLink,
+			jobInfoData.itemName,
+			ItemType.FreestyleProject,
+			app.configureFreestylePage.header
+		);
+
+		expect(menuItems).toContain(jobInfoData.itemPopupOptions.configure);
+	});
+
+	test(`TC_03.001.01 | Verify dropdown configure option for ${ItemTypeByName.Pipeline}`, async ({
+		app
+	}: {
+		app: App;
+	}) => {
+		const menuItems = await app.createItemFlow.createItemAndGetMenuItems(
+			SourceLink.NewItemLink,
+			jobInfoData.itemName,
+			ItemType.Pipeline,
+			app.configurePipelinePage.header
+		);
+
+		expect(menuItems).toContain(jobInfoData.itemPopupOptions.configure);
+	});
 });
 
 test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {

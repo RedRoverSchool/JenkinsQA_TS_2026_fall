@@ -35,7 +35,6 @@ export class App {
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _errorPage: ErrorPage | null = null;
-	
 	private _manageJenkinsPage: ManageJenkinsPage | null = null;
 	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
 
@@ -130,6 +129,6 @@ export class App {
 
 	//Общие методы
 	getCurrentUrl(): string {
-        return this.page.url();
-    }
+		return this.page.url();
+	}
 }
