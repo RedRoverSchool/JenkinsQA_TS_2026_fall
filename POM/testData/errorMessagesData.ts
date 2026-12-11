@@ -1,3 +1,3 @@
 export const errorMessagesData = {
-    emptyNameMessage: "No name is specified"
+	emptyNameMessage: "No name is specified"
 };
