@@ -19,5 +19,4 @@ export class ConfigurePage extends BasePage {
         await this.descriptionField().fill(description);
         return this;
     }
-
 }

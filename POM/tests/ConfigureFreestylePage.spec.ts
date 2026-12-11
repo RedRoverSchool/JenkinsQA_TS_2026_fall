@@ -24,7 +24,7 @@ test.describe("Configure Freestyle Project Page Tests", () => {
     });
 
  test("TC_02.005.01 | 'Environment' section is available with options", async ({app}: {app : App}) => {
-        await app.configureFreestylePage.environmentMenuButton().click();
+        await app.configureFreestylePage.clickSideMenuButton("Environment");
         await expect (app.configureFreestylePage.environmentSection()).toBeVisible();
 
         const envOptions = await app.configureFreestylePage.environmentOptions().allInnerTexts();   
