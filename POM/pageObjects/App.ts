@@ -13,6 +13,7 @@ import { ConfigureMultiConfigurationPage } from "./pages/ConfigurePage/Configure
 import { ConfigureOrganizationFolderPage } from "./pages/ConfigurePage/ConfigureOrganizationFolderPage";
 import { StatusFolderPage } from "./pages/StatusPage/StatusFolderPage";
 import { StatusPipelinePage } from "./pages/StatusPage/StatusPipelinePage";
+import { StatusFreestylePage } from "./pages/StatusPage/StatusFreestylePage";
 import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
 import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
 import { ErrorPage } from "./pages/ErrorPage";
@@ -34,6 +35,7 @@ export class App {
 	private _configureOrganizationFolderPage: ConfigureOrganizationFolderPage | null = null;
 	private _statusFolderPage: StatusFolderPage | null = null;
 	private _statusPipelinePage: StatusPipelinePage | null = null;
+	private _statusFreestylePage: StatusFreestylePage | null = null;
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _errorPage: ErrorPage | null = null;
@@ -105,6 +107,10 @@ export class App {
 		return (this._statusFolderPage ??= new StatusFolderPage(this.page));
 	}
 
+	get statusFreestylePage() {
+		return (this._statusFreestylePage ??= new StatusFreestylePage(this.page));
+	}
+	
 	get multibranchPipelinePage() {
 		return (this._multibranchPipelinePage ??= new MultibranchPipelinePage(this.page));
 	}
