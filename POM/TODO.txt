@@ -1,0 +1,25 @@
+/*
+
+TODO:
+
+- rename MultibranchPipelineRenamePage.spec.ts to RenamePage.spec.ts
+- rename MultibranchPipelinePage.spec.ts to StatusMultibranchPipelinePage.spec.ts
+- rename FolderPage.spec.ts to StatusFolderPage.spec.ts
+- move all status-related pages to StatusPage folder under tests
+- change all describes to correspond to page
+- fix folderpage.spec.ts
+- ConfigureFolderPage.spec.ts - create new method inside create item flow for duplicates
+- move status-related data files to StatusPage folder under testData
+- homepage.spec.ts - move tests from old loop to new
+- remove fixtures and use flow file
+- app.ts - refactor to split content
+- figure out if configurePageFor method (under app.ts) should be moved elsewhere
+
+
+
+DONE:
+
+- create folder StatusPage (under tests)
+- create folder StatusPage (under testData)
+
+*/
