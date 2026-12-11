@@ -27,7 +27,7 @@ test.describe("Home Page Tests", () => {
 			await expect(app.homePage.projectStatusItemName()).toHaveCount(1);
 		});
 
-		test("TC_16.001.01 | Verify few Projects' names are visible on the Dashboard", async ({
+		test(`TC_16.001.01 | Verify few Projects names are visible on the Dashboard ${itemType}`, async ({
 			app,
 			createNewItem,
 			navigateToHomePageFrom
