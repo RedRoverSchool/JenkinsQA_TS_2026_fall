@@ -1,0 +1,25 @@
+/*
+
+TODO:
+
+- переименовать MultibranchPipelineRenamePage.spec.ts в RenamePage.spec.ts
+- переименовать MultibranchPipelinePage.spec.ts в StatusMultibranchPipelinePage.spec.ts
+- переименовать FolderPage.spec.ts в StatusFolderPage.spec.ts
+- переместить все страницы, относящиеся к статусу, в папку StatusPage (внутри папки tests)
+- изменить все блоки `describe` в соответствии с названиями страниц
+- исправить FolderPage.spec.ts
+- ConfigureFolderPage.spec.ts: добавить новый метод в CreateItemFlow для обработки дубликатов
+- переместить page data файлы, относящиеся к статусу, в папку StatusPage (внутри папки testData)
+- homepage.spec.ts: перенести тесты из старого цикла в новый
+- удалить фикстуры (itemCreationFixtures и navigationFixtures) и использовать CreateItemFlow
+- app.ts: рефактор - разделить содержимое в разные файлы
+- определить, стоит ли перенести метод `configurePageFor` (из app.ts) в другое место
+
+
+
+DONE:
+
+- создать папку StatusPage (внутри папки tests)
+- создать папку StatusPage (внутри папки testData)
+
+*/

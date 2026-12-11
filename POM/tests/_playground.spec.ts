@@ -209,3 +209,51 @@ wcag2a, wcag2aa, wcag21a, wcag21aa
 // axe-core/playwright
 
 // npm install
+
+// Record<>
+//----------------
+/*
+
+// Пример:
+
+configurePageFor(itemType: ItemType): ConfigurePage {
+    const pages: Record<ItemType, () => ConfigurePage> = {
+        [ItemType.FreestyleProject]: () => this.configureFreestylePage,
+        [ItemType.Pipeline]: () => this.configurePipelinePage,
+        [ItemType.MultiConfigurationProject]: () => this.configureMultiConfigurationPage,
+        [ItemType.Folder]: () => this.configureFolderPage,
+        [ItemType.MultibranchPipeline]: () => this.configureMultibranchPipelinePage,
+        [ItemType.OrganizationFolder]: () => this.configureOrganizationFolderPage,
+    };
+    return pages[itemType]();
+}
+
+
+
+interface StudentScores {
+    Alice: number,
+    Bob: number,
+    John: number,
+    Jill: number
+};
+
+type Student = "Alice" | "Bob" | "John" | "Jill";
+
+const studentScores: Record<Student, number> = {
+    Alice: 95,
+    Bob: 87,
+    John: 90,
+    Jill: 93
+};
+
+// keys: Alice, Bob, John, Jill
+// values: 95, 87, 90, 93
+
+const pages: Record<ItemType, () => ConfigurePage> = {}
+
+
+const name = "Alice";
+{
+    [name]: "student"
+}
+*/
