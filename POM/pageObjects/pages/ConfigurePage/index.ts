@@ -1,3 +1,4 @@
+import type { Locator } from "@playwright/test";
 import { BasePage } from "../@components";
 
 export class ConfigurePage extends BasePage {
@@ -18,4 +19,20 @@ export class ConfigurePage extends BasePage {
 		await this.descriptionField().fill(description);
 		return this;
 	}
+
+    async checkAllCheckboxes(checkboxes: Locator) : Promise<this> {
+       const count = await checkboxes.count();
+       for(let i = 0; i < count; i++){
+            await this.checkCheckbox(checkboxes.nth(i));
+       }
+
+       return this;
+    }
+
+    async checkCheckbox(checkbox: Locator): Promise<this>{
+        if (!(await checkbox.isChecked())) {
+            await checkbox.locator("+label").click();
+        } 
+        return this;
+    }
 }

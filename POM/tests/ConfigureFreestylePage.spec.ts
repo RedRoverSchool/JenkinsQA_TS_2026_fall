@@ -1,6 +1,5 @@
 import { test, expect, App } from "@/POM/fixtures/baseFixture";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
-import { freestyleConfigEnv } from "../testData/configureFreestylePageData";
 
 test.describe("Configure Freestyle Project Page Tests", () => {
 	test.beforeEach("Create Freestyle project", async ({ app }: { app: App }) => {
@@ -28,13 +27,13 @@ test.describe("Configure Freestyle Project Page Tests", () => {
 
 		await test.step("User can check all 'Environment' checkboxes and save", async () => {
 			await app.configureFreestylePage.clickSideMenuButton("Environment");
-			await app.configureFreestylePage.checkEnvironmentCheckboxes();
+			await app.configureFreestylePage.checkAllCheckboxes(checkboxes);
 
 			for (let i = 0; i < count; i++) {
 				await expect(checkboxes.nth(i)).toBeChecked();
 			}
 
-			app.configureFreestylePage.clickSaveButton();
+			await app.configureFreestylePage.clickSaveButton();
 		});
 
 		await test.step("All 'Environment' checkboxes are checked after saving", async () => {
