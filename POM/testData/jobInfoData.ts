@@ -14,6 +14,15 @@ export enum ItemType {
 	OrganizationFolder
 }
 
+export enum ItemTypeByName {
+	FreestyleProject = "Freestyle project",
+	Pipeline = "Pipeline",
+	MultiConfigurationProject = "Multi-configuration project",
+	Folder = "Folder",
+	MultibranchPipeline = "Multibranch Pipeline",
+	OrganizationFolder = "Organization Folder"
+}
+
 export const jobInfoData = {
 	itemName: faker.word.noun(),
 	altItemName: `${faker.word.noun()}-${faker.string.uuid()}`,
