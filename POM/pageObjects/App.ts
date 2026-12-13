@@ -13,12 +13,11 @@ import { ConfigureMultiConfigurationPage } from "./pages/ConfigurePage/Configure
 import { ConfigureOrganizationFolderPage } from "./pages/ConfigurePage/ConfigureOrganizationFolderPage";
 import { StatusFolderPage } from "./pages/StatusPage/StatusFolderPage";
 import { StatusPipelinePage } from "./pages/StatusPage/StatusPipelinePage";
+import { StatusMultibranchPipelinePage } from "./pages/StatusPage/StatusMultibranchPipelinePage";
+import { RenamePage } from "./pages/RenamePage";
 import { ErrorPage } from "./pages/ErrorPage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
 import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
-import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
-import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
-
 
 export class App {
 	// test flows
@@ -35,21 +34,18 @@ export class App {
 	private _configureOrganizationFolderPage: ConfigureOrganizationFolderPage | null = null;
 	private _statusFolderPage: StatusFolderPage | null = null;
 	private _statusPipelinePage: StatusPipelinePage | null = null;
-	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
-	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
+	private _statusMultibranchPipelinePage: StatusMultibranchPipelinePage | null = null;
+	private _renamePage: RenamePage | null = null;
 	private _errorPage: ErrorPage | null = null;
 	private _manageJenkinsPage: ManageJenkinsPage | null = null;
 	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
-	
-	constructor(private readonly page: Page) {
 
-	};
+	constructor(private readonly page: Page) {}
 
 	// test flow getters
 	get createItemFlow() {
 		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage));
 	}
-
 
 	// accessibility
 	async checkPageAccessibility(includeSelector?: string, excludeSelector?: string) {
@@ -109,12 +105,12 @@ export class App {
 		return (this._statusFolderPage ??= new StatusFolderPage(this.page));
 	}
 
-	get multibranchPipelinePage() {
-		return (this._multibranchPipelinePage ??= new MultibranchPipelinePage(this.page));
+	get statusMultibranchPipelinePage() {
+		return (this._statusMultibranchPipelinePage ??= new StatusMultibranchPipelinePage(this.page));
 	}
 
-	get multibranchPipelineRenamePage() {
-		return (this._multibranchPipelineRenamePage ??= new MultibranchPipelineRenamePage(this.page));
+	get renamePage() {
+		return (this._renamePage ??= new RenamePage(this.page));
 	}
 
 	get errorPage() {

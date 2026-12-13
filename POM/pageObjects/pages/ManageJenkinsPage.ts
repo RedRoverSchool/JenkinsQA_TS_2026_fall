@@ -1,5 +1,5 @@
 import { BasePage } from "./@components";
-import { ManageJenkinsSettings, getRandomSettingWord } from "../../testData/manageJenkinsPageData";
+import { ManageJenkinsSettings, getRandomSettingWord } from "@/POM/testData/manageJenkinsPageData";
 
 export class ManageJenkinsPage extends BasePage {
 	// locators

@@ -1,4 +1,4 @@
-import { test, expect, App } from "@/POM/fixtures/baseFixture";
+import { test, expect, type App } from "@/POM/fixtures/baseFixture";
 import { urlAboutPageData } from "@/POM/testData/globalData";
 
 test.describe("About Jenkins Page Tests", () => {

@@ -14,4 +14,5 @@ export const test = base.extend<Fixtures>({
 });
 
 export const expect = base.expect;
-export { App };
+export type { App };
+export type { Page } from "@playwright/test";

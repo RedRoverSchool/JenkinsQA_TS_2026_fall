@@ -1,6 +1,6 @@
 import { BasePage } from "./@components";
 
-export class MultibranchPipelineRenamePage extends BasePage {
+export class RenamePage extends BasePage {
 	renameButton = () => this.page.getByRole("button", { name: "Rename" });
 	newNameField = () => this.page.locator("input[name='newName']");
 	errorMessage = () => this.page.locator(".error");

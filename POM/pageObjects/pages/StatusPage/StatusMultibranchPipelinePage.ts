@@ -1,6 +1,6 @@
-import { BasePage } from "./@components";
+import { BasePage } from "../@components";
 
-export class MultibranchPipelinePage extends BasePage {
+export class StatusMultibranchPipelinePage extends BasePage {
 	renameButton = () => this.page.getByRole("link", { name: "Rename" });
 	errorMessage = () => this.page.getByText("No name is specified");
 

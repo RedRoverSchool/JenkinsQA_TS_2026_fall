@@ -1,6 +1,6 @@
-import { test, expect, App } from "@/POM/fixtures/baseFixture";
+import { test, expect, type App } from "@/POM/fixtures/baseFixture";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
-import { configurePipelinePageData } from "../testData/configurePipelinePageData";
+import { configurePipelinePageData } from "@/POM/testData/ConfigurePage/configurePipelinePageData";
 
 test.describe("Configure Pipeline Page Tests", () => {
 	test("TC_03.003.01 | Choose Build after other project", async ({ app }: { app: App }) => {
