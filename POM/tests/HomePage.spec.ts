@@ -2,7 +2,6 @@ import { expect, type App } from "@/POM/fixtures/baseFixture";
 import { newItemPageData, ItemTypeByName } from "@/POM/testData/newItemPageData";
 import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
 import { test, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
-import { multibranchPipelinePageData } from "@/POM/testData/multibranchPipelineRenamePageData";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
 
 test.describe("Home Page Tests", () => {
@@ -96,11 +95,12 @@ test.describe("Home Page Tests", () => {
 		const uniqueItemName = newItemPageData.timestampItemName();
 		await createNewItem(ItemTypeByName.MultibranchPipeline, uniqueItemName);
 		await app.configureMultibranchPipelinePage.clickSaveButton();
-		await app.multibranchPipelinePage.clickRenameButton();
-		await app.multibranchPipelineRenamePage.fillNewNameField(multibranchPipelinePageData.newName);
-		await app.multibranchPipelineRenamePage.clickRenameButton();
-		await app.multibranchPipelineRenamePage.header.clickLogo();
-		await expect(app.homePage.projectStatusItemName()).toHaveText(multibranchPipelinePageData.newName);
+		await app.statusMultibranchPipelinePage.clickRenameButton();
+		await app.renamePage.fillNewNameField(jobInfoData.renamedItemName);
+		await app.renamePage.clickRenameButton();
+		await app.renamePage.header.clickLogo();
+
+		await expect(app.homePage.projectStatusItemName()).toHaveText(jobInfoData.renamedItemName);
 	});
 
 	test("TC_POM_10.001.01 | Verify visibility of Manage Jenkins option", async ({ app }: { app: App }) => {

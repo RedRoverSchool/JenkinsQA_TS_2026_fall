@@ -16,6 +16,7 @@ export enum ItemType {
 
 export const jobInfoData = {
 	itemName: faker.word.noun(),
+	renamedItemName: faker.word.noun(),
 	sourceItemName: `source-${faker.word.noun()}`,
 	copyItemName: `copy-${faker.word.noun()}`,
 	nonExistingItemName: "non-existing-item",
