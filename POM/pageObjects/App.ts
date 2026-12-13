@@ -1,5 +1,4 @@
 import { Page } from "@playwright/test";
-import { IConfigurableItemPages } from "./interfaces/IConfigurableItemPages";
 import { CreateItemFlow } from "@/POM/testFlows/CreateItemFlow";
 import AxeBuilder from "@axe-core/playwright";
 import { ItemType } from "../testData/jobInfoData";
@@ -17,7 +16,6 @@ import { StatusPipelinePage } from "./pages/StatusPage/StatusPipelinePage";
 import { ErrorPage } from "./pages/ErrorPage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
 import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
-import { GetItemMenuListFlow } from "../testFlows/GetItemMenuListFlow";
 import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
 import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
 
@@ -25,7 +23,6 @@ import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRename
 export class App {
 	// test flows
 	private _createItemFlow: CreateItemFlow | null = null;
-	private _getItemMenuListFlow: GetItemMenuListFlow | null = null;
 
 	// page props
 	private _homePage: HomePage | null = null;
