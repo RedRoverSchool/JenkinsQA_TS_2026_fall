@@ -2,8 +2,10 @@ import { Page } from "@playwright/test";
 import { IConfigurableItemPages } from "./interfaces/IConfigurableItemPages";
 import { CreateItemFlow } from "@/POM/testFlows/CreateItemFlow";
 import AxeBuilder from "@axe-core/playwright";
+import { ItemType } from "../testData/jobInfoData";
 import { HomePage } from "./pages/HomePage";
 import { NewItemPage } from "./pages/NewItemPage";
+import type { ConfigurePage } from "./pages/ConfigurePage";
 import { ConfigureFreestylePage } from "./pages/ConfigurePage/ConfigureFreestylePage";
 import { ConfigureFolderPage } from "./pages/ConfigurePage/ConfigureFolderPage";
 import { ConfigurePipelinePage } from "./pages/ConfigurePage/ConfigurePipelinePage";
@@ -14,7 +16,6 @@ import { StatusFolderPage } from "./pages/StatusPage/StatusFolderPage";
 import { StatusPipelinePage } from "./pages/StatusPage/StatusPipelinePage";
 import { ErrorPage } from "./pages/ErrorPage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
-import { ItemType } from "../testData/jobInfoData"
 import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
 import { GetItemMenuListFlow } from "../testFlows/GetItemMenuListFlow";
 import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
@@ -40,7 +41,6 @@ export class App {
 	private _multibranchPipelinePage: MultibranchPipelinePage | null = null;
 	private _multibranchPipelineRenamePage: MultibranchPipelineRenamePage | null = null;
 	private _errorPage: ErrorPage | null = null;
-
 	private _manageJenkinsPage: ManageJenkinsPage | null = null;
 	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
 	
@@ -163,6 +163,18 @@ export class App {
 
 	//Общие методы
 	getCurrentUrl(): string {
-        return this.page.url();
-    }
+		return this.page.url();
+	}
+
+	configurePageFor(itemType: ItemType): ConfigurePage {
+		const pages: Record<ItemType, () => ConfigurePage> = {
+			[ItemType.FreestyleProject]: () => this.configureFreestylePage,
+			[ItemType.Pipeline]: () => this.configurePipelinePage,
+			[ItemType.MultiConfigurationProject]: () => this.configureMultiConfigurationPage,
+			[ItemType.Folder]: () => this.configureFolderPage,
+			[ItemType.MultibranchPipeline]: () => this.configureMultibranchPipelinePage,
+			[ItemType.OrganizationFolder]: () => this.configureOrganizationFolderPage
+		};
+		return pages[itemType]();
+	}
 }

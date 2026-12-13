@@ -7,19 +7,11 @@ test.describe("Configure Pipeline Page Tests", () => {
 		const projectName = jobInfoData.itemName;
 		const pipelineName = `${jobInfoData.itemName}-${Date.now()}`;
 
-		await app.createItemFlow.createItem(
-					SourceLink.NewItemLink,
-					projectName,
-					ItemType.FreestyleProject
-				);
+		await app.createItemFlow.createItem(SourceLink.NewItemLink, projectName, ItemType.FreestyleProject);
 
 		await app.configureFreestylePage.header.clickLogo();
 
-		await app.createItemFlow.createItem(
-					SourceLink.NewItemLink,
-					pipelineName,
-					ItemType.Pipeline
-				);
+		await app.createItemFlow.createItem(SourceLink.NewItemLink, pipelineName, ItemType.Pipeline);
 
 		await app.configurePipelinePage.clickTriggersButton();
 		await app.configurePipelinePage.clickBuildAfterProjectsCheckbox();
@@ -32,10 +24,16 @@ test.describe("Configure Pipeline Page Tests", () => {
 		await expect(app.configurePipelinePage.buildAfterProjectsField()).toHaveValue(projectName);
 	});
 
-	test("TC_01.003.04 | Verify that description is copied from the source item", async ({ app }:
-		{ app: App }) => {
-
-		await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.sourceItemName, ItemType.Pipeline);
+	test("TC_01.003.04 | Verify that description is copied from the source item", async ({
+		app
+	}: {
+		app: App;
+	}) => {
+		await app.createItemFlow.createItem(
+			SourceLink.NewItemLink,
+			jobInfoData.sourceItemName,
+			ItemType.Pipeline
+		);
 
 		await app.configurePipelinePage.fillDescriptionField(jobInfoData.description);
 		await app.configurePipelinePage.clickSaveButton();
@@ -51,17 +49,22 @@ test.describe("Configure Pipeline Page Tests", () => {
 		await expect(app.configurePipelinePage.descriptionField()).toHaveValue(jobInfoData.description);
 	});
 
-	test("TC_03.003.02 | Verify text in a hint on Build after other project", async ({ app }: 
-        { app: App }) => {
-        await app.createItemFlow.createItem(
-					SourceLink.NewItemLink,
-					jobInfoData.sourceItemName,
-					ItemType.Pipeline
-				);
+	test("TC_03.003.02 | Verify text in a hint on Build after other project", async ({
+		app
+	}: {
+		app: App;
+	}) => {
+		await app.createItemFlow.createItem(
+			SourceLink.NewItemLink,
+			jobInfoData.sourceItemName,
+			ItemType.Pipeline
+		);
 
-        await app.configurePipelinePage.clickTriggersButton();
-        await app.configurePipelinePage.clickHelpBuildAfterProject();
+		await app.configurePipelinePage.clickTriggersButton();
+		await app.configurePipelinePage.clickHelpBuildAfterProject();
 
-        await expect(app.configurePipelinePage.helpFirstParagraphBuidAfterProject()).toHaveText(configurePipelinePageData.textHelpFirstParagraphBuidAfterProject);
-    });
+		await expect(app.configurePipelinePage.helpFirstParagraphBuidAfterProject()).toHaveText(
+			configurePipelinePageData.textHelpFirstParagraphBuidAfterProject
+		);
+	});
 });

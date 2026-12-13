@@ -45,5 +45,13 @@ export const jobInfoData = {
 	copyItemName: `copy-${faker.word.noun()}`,
 	nonExistingItemName: "non-existing-item",
 	description: faker.lorem.sentence(),
+	itemTypes: [
+		ItemType.FreestyleProject,
+		ItemType.Pipeline,
+		ItemType.MultiConfigurationProject,
+		ItemType.Folder,
+		ItemType.MultibranchPipeline,
+		ItemType.OrganizationFolder
+	]
 };
 
