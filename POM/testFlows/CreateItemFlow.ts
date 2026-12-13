@@ -8,7 +8,7 @@ export class CreateItemFlow {
 		private readonly newItemPage: NewItemPage
 	) {}
 
-	async createItem(sourceLink: SourceLink, itemName: string, itemType: ItemType): Promise<void> {
+	async fillItemName(sourceLink: SourceLink, itemName: string): Promise<void> {
 		if (sourceLink === SourceLink.CreateJobLink) {
 			await this.homePage.clickCreateJobLink();
 		} else {
@@ -16,7 +16,15 @@ export class CreateItemFlow {
 		}
 
 		await this.newItemPage.fillItemNameField(itemName);
+	}
+
+	async fillForm(sourceLink: SourceLink, itemName: string, itemType: ItemType): Promise<void> {
+		await this.fillItemName(sourceLink, itemName);
 		await this.newItemPage.selectItemType(itemType);
+	}
+
+	async createItem(sourceLink: SourceLink, itemName: string, itemType: ItemType): Promise<void> {
+		await this.fillForm(sourceLink, itemName, itemType);
 		await this.newItemPage.clickOkButton();
 	}
 }

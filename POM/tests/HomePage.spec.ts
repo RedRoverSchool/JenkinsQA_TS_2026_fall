@@ -1,21 +1,28 @@
-import { expect, App } from "@/POM/fixtures/baseFixture";
-import { newItemPageData, ItemTypeByName } from "../testData/newItemPageData";
-import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
-import { test, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
-import { multibranchPipelinePageData } from "../testData/multibranchPipelineRenamePageData";
-import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
+import { test, expect, type App } from "@/POM/fixtures/itemCreationFixtures";
+import { SourceLink, ItemType, jobInfoData, ItemTypeByName } from "@/POM/testData/jobInfoData";
+import { ItemCreationFixtures } from "../fixtures/itemCreationFixtures";
+
 
 test.describe("Home Page Tests", () => {
-	test("TC_01.001.01 | Verify item creation", async ({ app }: { app: App }) => {
-		await app.createItemFlow.createItem(
-			SourceLink.NewItemLink,
-			jobInfoData.itemName,
-			ItemType.FreestyleProject
-		);
+	jobInfoData.itemTypes.forEach((itemType: ItemType) => {
+		test(`RF_01.001.3${itemType} | Refactor Verify Item Creation`, async ({ app }: { app: App }) => {
+			await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, itemType);
 
-		await app.configureFreestylePage.header.clickLogo();
+			await app.configurePageFor(itemType).header.clickLogo();
 
-		await expect(app.homePage.itemName()).toHaveText(jobInfoData.itemName);
+			await expect(app.homePage.itemName()).toHaveCount(1);
+			await expect(app.homePage.itemName()).toHaveText(jobInfoData.itemName);
+		});
+
+		test(`TC_16.001.1${itemType} | Multiple items visible on homepage`, async ({ app }: { app: App }) => {
+			await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, itemType);
+			await app.configurePageFor(itemType).header.clickLogo();
+
+			await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.altItemName, itemType);
+			await app.configurePageFor(itemType).header.clickLogo();
+
+			await expect(app.homePage.itemTableRow()).toHaveCount(2);
+		});
 	});
 
 	test("TC_01.002.12 | Verify deleting a folder", async ({ app }: { app: App }) => {
@@ -24,9 +31,7 @@ test.describe("Home Page Tests", () => {
 		await app.statusFolderPage.clickDeleteFolderButton();
 		await app.statusFolderPage.clickConfirmDeleteButton();
 
-		await expect(
-			app.homePage.projectStatusItemName().filter({ hasText: jobInfoData.itemName })
-		).not.toBeVisible();
+		await expect(app.homePage.itemName().filter({ hasText: jobInfoData.itemName })).not.toBeVisible();
 	});
 
 	test("TC_01.003.05 | Verify that item is not created from non-existing source", async ({
@@ -45,34 +50,52 @@ test.describe("Home Page Tests", () => {
 		await app.newItemPage.clickOkButton();
 		await app.errorPage.header.clickLogo();
 
+		//TODO: в этом тесте ошибка! тест проходит, но путь не правильный!
+		// проверить --ui пошагово
+
 		expect(await app.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
 	});
 
+	test("TC_POM_06.002.01 | Verify successful rename of Multibranch Pipeline", async ({
+		app
+	}: {
+		app: App;
+	}) => {
+		await app.createItemFlow.createItem(
+			SourceLink.NewItemLink,
+			jobInfoData.itemName,
+			ItemType.MultibranchPipeline
+		);
+		await app.configureMultibranchPipelinePage.clickSaveButton();
+		await app.statusMultibranchPipelinePage.clickRenameButton();
+		await app.renamePage.fillNewNameField(jobInfoData.renamedItemName);
+		await app.renamePage.clickRenameButton();
+		await app.renamePage.header.clickLogo();
+
+		await expect(app.homePage.itemName()).toHaveText(jobInfoData.renamedItemName);
+	});
+
+	test("TC_POM_10.001.01 | Verify visibility of Manage Jenkins option", async ({ app }: { app: App }) => {
+		await expect(app.homePage.header.manageJenkinsActionLink()).toBeVisible();
+		await expect(app.homePage.header.manageJenkinsIcon()).toBeVisible();
+	});
 });
-
-
-
-test.describe(`Home Page Tests - ${ItemTypeByName.FreestyleProject}`, () => {
-	test.use({ dashboardItemType: ItemTypeByName.FreestyleProject });
-	test(`TC_02.001.01 | Verify dropdown configure option for ${ItemTypeByName.FreestyleProject}`, 
+const itemTypeFreestyleProject = ItemTypeByName.FreestyleProject;
+test.describe(`Home Page Tests - ${itemTypeFreestyleProject}`, () => {
+	test.use({dashboardItemType:itemTypeFreestyleProject});
+	test(`TC_02.001.01 | Verify dropdown configure option for ${itemTypeFreestyleProject}`, 
 		async ({ app, dashboardItem }: { app: App }  & ItemCreationFixtures) => {
-			await app.homePage.hoverOnItemWithName(dashboardItem.name);
-			await app.homePage.expandItemDropdownMenu(dashboardItem.name);
-
-			const menuList = await app.homePage.getDropdownMenuList();
+			const menuList = await app.homePage.getDropdownMenuList(dashboardItem.name);
 			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
 	});
 });
-
-test.describe(`Home Page Tests - ${ItemTypeByName.Pipeline}`, () => {
-	test.use({ dashboardItemType: ItemTypeByName.Pipeline });
-	test(`TC_03.001.01 | Verify dropdown configure option for ${ItemTypeByName.Pipeline}`, 
+const itemTypePipeline = ItemTypeByName.Pipeline
+test.describe(`Home Page Tests - ${itemTypePipeline}`, () => {
+	test.use( itemTypePipeline );
+	test(`TC_03.001.01 | Verify dropdown configure option for ${itemTypePipeline}`, 
 		async ({ app, dashboardItem }: { app: App }  & ItemCreationFixtures) => {
-			await app.homePage.hoverOnItemWithName(dashboardItem.name);
-			await app.homePage.expandItemDropdownMenu(dashboardItem.name);
-
-			const menuList = await app.homePage.getDropdownMenuList();
-			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+		const menuList = await app.homePage.getDropdownMenuList(dashboardItem.name);
+		expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
 	});
 });
 
@@ -108,92 +131,5 @@ test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
 		const altTextFails = violations.filter((v) => v.id == "image-alt");
 
 		expect(altTextFails).toEqual([]);
-	});
-});
-
-// ------
-// все что ниже нужно переделать используя один describe!!!! и убрать циклы и обе фикстуры
-// ------
-
-newItemPageData.itemTypes.forEach((itemType: ItemTypeByName) => {
-	test.describe(`US_01.001 | Create new ${itemType} item `, () => {
-		test(`TC_01.001.01 | Verify  ${itemType} item creation`, async ({
-			app,
-			navigateToHomePageFrom,
-			createNewItem
-		}: { app: App } & NavigationFixtures & ItemCreationFixtures) => {
-			const validItemName = newItemPageData.itemName;
-			const configurePage = await createNewItem(itemType, validItemName);
-			await navigateToHomePageFrom(configurePage);
-
-			await expect(app.homePage.projectStatusItemName()).toHaveText(validItemName);
-		});
-
-		test(`TC_01.001.03 | Verify ${itemType} item creation`, async ({
-			app,
-			createNewItem,
-			navigateToHomePageFrom
-		}: { app: App } & ItemCreationFixtures & NavigationFixtures) => {
-			const configurePage = await createNewItem(itemType);
-			await navigateToHomePageFrom(configurePage);
-			await expect(app.homePage.projectStatusItemName()).toHaveCount(1);
-		});
-	});
-
-	test.describe(`US_16.001 | Access to the ${itemType} from the Dashboard`, () => {
-		test("TC_16.001.01 | Verify few Projects' names are visible on the Dashboard", async ({
-			app,
-			createNewItem,
-			navigateToHomePageFrom
-		}: { app: App } & ItemCreationFixtures & NavigationFixtures) => {
-			const firstItemConfigurePage = await createNewItem(itemType);
-			await navigateToHomePageFrom(firstItemConfigurePage);
-			const secondItemConfigurePage = await createNewItem(itemType);
-			await navigateToHomePageFrom(secondItemConfigurePage);
-
-			await expect(app.homePage.projectStatusItemName()).toHaveCount(2);
-		});
-	});
-
-	test.describe(`US_20.001 | Open ${itemType} from Dashboard`, () => {
-		test(`TC_POM_20.001.01 | Verify an item of type ${itemType} is listed among existing items on the common Dashboard`, async ({
-			app,
-			createNewItem,
-			navigateToHomePageFrom
-		}: { app: App } & ItemCreationFixtures & NavigationFixtures) => {
-			for (const [dashboardItemType, dashboardItemName] of newItemPageData.dashboardItemsNames) {
-				const configurePage = await createNewItem(dashboardItemType, dashboardItemName);
-				await navigateToHomePageFrom(configurePage);
-			}
-
-			const uniqueItemName = newItemPageData.timestampItemName();
-			const configurePage = await createNewItem(itemType, uniqueItemName);
-			await navigateToHomePageFrom(configurePage);
-
-			await expect(app.homePage.itemLinkWithName(uniqueItemName)).toHaveCount(1);
-			await expect(app.homePage.itemLinkWithName(uniqueItemName)).toHaveText(uniqueItemName);
-		});
-	});
-});
-
-test.describe("US_06.002 | Multibranch-pipeline Configuration | Rename ", () => {
-	test("TC_POM_06.002.01 | Verify successful rename of Multibranch Pipeline", async ({
-		app,
-		createNewItem
-	}: { app: App } & ItemCreationFixtures) => {
-		const uniqueItemName = newItemPageData.timestampItemName();
-		await createNewItem(ItemTypeByName.MultibranchPipeline, uniqueItemName);
-		await app.configureMultibranchPipelinePage.clickSaveButton();
-		await app.multibranchPipelinePage.clickRenameButton();
-		await app.multibranchPipelineRenamePage.fillNewNameField(multibranchPipelinePageData.newName);
-		await app.multibranchPipelineRenamePage.clickRenameButton();
-		await app.multibranchPipelineRenamePage.header.clickLogo();
-		await expect(app.homePage.projectStatusItemName()).toHaveText(multibranchPipelinePageData.newName);
-	});
-});
-test.describe("US_10.001 | Visibility and clickability", () => {
-	test("TC_POM_10.001.01 | Verify visibility of Manage Jenkins option", async ({ app }: { app: App }) => {
-		await expect(app.homePage.header.manageJenkinsActionLink()).toBeVisible();
-		await expect(app.homePage.header.manageJenkinsIcon()).toBeVisible();
 	});
 });

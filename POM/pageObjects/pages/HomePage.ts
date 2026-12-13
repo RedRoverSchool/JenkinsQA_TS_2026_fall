@@ -12,6 +12,7 @@ export class HomePage extends BasePage {
 	itemName = () => this.page.locator("#projectstatus .jenkins-table__link");
 	popupLocator = () => this.page.locator("div[id^='tippy-'] .jenkins-dropdown");
 	contextPopupMenuItems = () => this.popupLocator().locator("a, button");
+	itemTableRow = () => this.page.locator("#projectstatus tr[id^='job_']");
 
 	// actions
 	async clickNewItemLink(): Promise<void> {
@@ -31,15 +32,18 @@ export class HomePage extends BasePage {
 	}
 
 	async expandItemDropdownMenu(itemName: string): Promise<void> {
+		await this.hoverOnItemWithName(itemName);
 		await this.itemMenuExpanderArrow(itemName).click();
 	}
 	
-	async getDropdownMenuList(): Promise<string[]> {
+	async getDropdownMenuList(itemName: string): Promise<string[]> {
+		await this.expandItemDropdownMenu(itemName);
 		await this.popupLocator().waitFor({ state: "visible"});
 		return await this.contextPopupMenuItems().allInnerTexts();
 	}
 
 	async getItemNames(): Promise<string[]> {
-		return await this.projectStatusItemName().allInnerTexts();
+		await this.itemName().last().waitFor();
+		return await this.itemName().allInnerTexts();
 	}
 }

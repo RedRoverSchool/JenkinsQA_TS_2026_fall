@@ -1,6 +1,6 @@
-import { test as base, NavigationFixtures, App } from "./navigationFixtures";
-import { ConfigurePage } from "@/POM/pageObjects/pages/ConfigurePage";
-import { ItemTypeByName, newItemPageData } from "../testData/newItemPageData";
+import { test as base, App } from "./baseFixture";
+import { newItemPageData } from "../testData/newItemPageData";
+import { ItemTypeByName } from "../testData/jobInfoData";
 
 export interface ItemCreationFixtures {
 	dashboardItemType: ItemTypeByName;
@@ -9,23 +9,18 @@ export interface ItemCreationFixtures {
 		type: ItemTypeByName;
 		name: string;
 	};
-	createNewItem: (
-		itemType: ItemTypeByName,
-		itemName?: string,
-		submitByKeyboard?: boolean
-	) => Promise<ConfigurePage>;
 }
 
 export const test = base.extend<ItemCreationFixtures>({
 	dashboardItemType: [ItemTypeByName.FreestyleProject, { option: true }],
 	dashboardItemName: [undefined, { option: true }],
-	dashboardItem: async ({ app, createNewItem, dashboardItemType, dashboardItemName }, use) => {
+	dashboardItem: async ({ app,  dashboardItemType, dashboardItemName }: 
+		{ app: App } & ItemCreationFixtures, use) => {
 		const name = dashboardItemName ?? newItemPageData.timestampItemName();
 		await app.homePage.clickNewItemLink();
 		await app.newItemPage.fillItemNameField(name);
 		await app.newItemPage.clickItemType(dashboardItemType);
 		await app.newItemPage.clickOkButton();
-		
 
 		switch (dashboardItemType) {
 			case ItemTypeByName.FreestyleProject:
@@ -49,44 +44,9 @@ export const test = base.extend<ItemCreationFixtures>({
 			default:
 				throw new Error(`Unhandled item type: ${dashboardItemType}`);
 		}
-		await use({ type: dashboardItemType, name });
+		await use({type:dashboardItemType, name} );
 	},
-	createNewItem: async ({ app }: { app: App } & NavigationFixtures & ItemCreationFixtures, use) => {
-		const createWithName: ItemCreationFixtures["createNewItem"] = async (
-			itemType: ItemTypeByName,
-			itemName: string = newItemPageData.timestampItemName(),
-			submitByKeyboard = false
-		) => {
-			await app.homePage.clickNewItemLink();
-			await app.newItemPage.fillItemNameField(itemName);
-			await app.newItemPage.clickItemType(itemType);
-
-			if (submitByKeyboard) {
-				await app.newItemPage.submitFormByKeyboard();
-			} else {
-				await app.newItemPage.clickOkButton();
-			}
-
-			switch (itemType) {
-				case ItemTypeByName.FreestyleProject:
-					return app.configureFreestylePage;
-				case ItemTypeByName.Pipeline:
-					return app.configurePipelinePage;
-				case ItemTypeByName.MultiConfigurationProject:
-					return app.configureMultiConfigurationPage;
-				case ItemTypeByName.Folder:
-					return app.configureFolderPage;
-				case ItemTypeByName.MultibranchPipeline:
-					return app.configureMultibranchPipelinePage;
-				case ItemTypeByName.OrganizationFolder:
-					return app.configureOrganizationFolderPage;
-				default:
-					throw new Error(`Unhandled item type: ${itemType}`);
-			}
-		};
-
-		await use(createWithName);
-	}
+	
 });
 
 export const expect = base.expect;
