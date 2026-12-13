@@ -1,4 +1,5 @@
-import { ItemTypeByName, newItemPageData } from "../testData/newItemPageData";
+import { newItemPageData } from "../testData/newItemPageData";
+import { ItemTypeByName } from "../testData/jobInfoData";
 import { test, expect, App, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
 
 test.describe("New Item Page Tests", () => {

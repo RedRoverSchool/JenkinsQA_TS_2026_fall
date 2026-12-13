@@ -1,5 +1,6 @@
 import { expect, App } from "@/POM/fixtures/baseFixture";
-import { newItemPageData, ItemTypeByName } from "../testData/newItemPageData";
+import { newItemPageData } from "../testData/newItemPageData";
+import { ItemTypeByName } from "../testData/jobInfoData";
 import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
 import { test, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
 import { multibranchPipelinePageData } from "../testData/multibranchPipelineRenamePageData";
@@ -88,7 +89,41 @@ test.describe("Home Page Tests", () => {
 
 		expect(await app.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
 	});
+	
+	const itemFreestyleProject = ItemType.FreestyleProject;
+	test(`TC_02.001.01 | Verify dropdown configure option for ${jobInfoData.itemTypeNames[itemFreestyleProject]}`, 
+		async ({ app }: { app: App }) => {
+			await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, itemFreestyleProject);
+			await app.configurePageFor(itemFreestyleProject).header.clickLogo();
+			await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
+			await app.homePage.expandItemDropdownMenu(jobInfoData.itemName);
+			const menuList = await app.homePage.getDropdownMenuList();
+			
+			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+	});
+	const itemTypePipeline = ItemType.Pipeline;
+	test(`TC_03.001.01 | Verify dropdown configure option for ${jobInfoData.itemTypeNames[itemTypePipeline]}`, 
+		async ({ app }: { app: App }) => {
+			await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, itemTypePipeline);
+			await app.configurePageFor(itemTypePipeline).header.clickLogo();
+			await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
+			await app.homePage.expandItemDropdownMenu(jobInfoData.itemName);
+			const menuList = await app.homePage.getDropdownMenuList();
 
+			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+	});
+	const itemTypeMultiConfigurationProject = ItemType.MultiConfigurationProject;
+	test(`TC_04.001.01 | Verify dropdown configure option for ${jobInfoData.itemTypeNames[itemTypeMultiConfigurationProject]}`, 
+		async ({ app }: { app: App }) => {
+			await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, itemTypeMultiConfigurationProject);
+			await app.configurePageFor(itemTypeMultiConfigurationProject).header.clickLogo();
+			await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
+			await app.homePage.expandItemDropdownMenu(jobInfoData.itemName);
+			const menuList = await app.homePage.getDropdownMenuList();
+
+			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+	});
+	
 	test("TC_POM_06.002.01 | Verify successful rename of Multibranch Pipeline", async ({
 		app,
 		createNewItem
@@ -108,6 +143,7 @@ test.describe("Home Page Tests", () => {
 		await expect(app.homePage.header.manageJenkinsIcon()).toBeVisible();
 	});
 });
+
 
 test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
 	test("acc1", async ({ app }: { app: App }) => {
@@ -142,4 +178,5 @@ test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
 
 		expect(altTextFails).toEqual([]);
 	});
+
 });
