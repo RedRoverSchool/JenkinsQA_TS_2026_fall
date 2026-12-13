@@ -18,8 +18,6 @@ import { RenamePage } from "./pages/RenamePage";
 import { ErrorPage } from "./pages/ErrorPage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
 import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
-import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
-import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
 
 export class App {
 	// test flows
