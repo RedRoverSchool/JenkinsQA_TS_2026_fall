@@ -1,6 +1,5 @@
 import { test, expect, App, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
-import { newItemPageData } from "../testData/newItemPageData";
-import { ItemTypeByName } from "../testData/jobInfoData";
+import { ItemTypeByName, newItemPageData } from "../testData/newItemPageData";
 
 test.describe("US_06.002 | Multibranch Pipeline Configuration > Rename", () => {
 	test("TC_POM_06.002.03 | Verify error when renaming with empty name", async ({ app }: { app: App }) => {

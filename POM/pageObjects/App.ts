@@ -13,12 +13,11 @@ import { ConfigureMultiConfigurationPage } from "./pages/ConfigurePage/Configure
 import { ConfigureOrganizationFolderPage } from "./pages/ConfigurePage/ConfigureOrganizationFolderPage";
 import { StatusFolderPage } from "./pages/StatusPage/StatusFolderPage";
 import { StatusPipelinePage } from "./pages/StatusPage/StatusPipelinePage";
+import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
+import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
 import { ErrorPage } from "./pages/ErrorPage";
 import { ManageJenkinsPage } from "./pages/ManageJenkinsPage";
 import { AboutJenkinsPage } from "./pages/AboutJenkinsPage";
-import { MultibranchPipelinePage } from "./pages/MultibranchPipelinePage";
-import { MultibranchPipelineRenamePage } from "./pages/MultibranchPipelineRenamePage";
-
 
 export class App {
 	// test flows
@@ -40,16 +39,13 @@ export class App {
 	private _errorPage: ErrorPage | null = null;
 	private _manageJenkinsPage: ManageJenkinsPage | null = null;
 	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
-	
-	constructor(private readonly page: Page) {
 
-	};
+	constructor(private readonly page: Page) {}
 
 	// test flow getters
 	get createItemFlow() {
 		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage));
 	}
-
 
 	// accessibility
 	async checkPageAccessibility(includeSelector?: string, excludeSelector?: string) {
