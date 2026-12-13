@@ -1,7 +1,7 @@
 import { test, expect, type App, type Page } from "@/POM/fixtures/baseFixture";
 import { ItemType, jobInfoData, SourceLink } from "@/POM/testData/jobInfoData";
 
-test.describe("US_01.002 | Folder", () => {
+test.describe("Status Folder Page Tests", () => {
 	test("TC_01.002.02 | Verify folder creation with Display Name", async ({
 		app,
 		page

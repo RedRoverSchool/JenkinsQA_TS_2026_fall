@@ -1,4 +1,4 @@
-import { test, expect, App, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
+import { test, expect, type App } from "@/POM/fixtures/baseFixture";
 import { ItemTypeByName, newItemPageData } from "@/POM/testData/newItemPageData";
 
 test.describe("Status Multibranch Pipeline Page Tests", () => {

@@ -4,9 +4,8 @@ export class HomePage extends BasePage {
 	// locators
 	newItemLink = () => this.page.locator("#side-panel a[href$='newJob']");
 	createJobLink = () => this.page.locator(".empty-state-section a[href$='newJob']");
-	projectStatusItemName = () => this.page.locator("#projectstatus .jenkins-table__link");
-	itemLinkWithName = (itemName: string) => this.page.locator(`#job_${itemName} .jenkins-table__link`);
 	itemName = () => this.page.locator("#projectstatus .jenkins-table__link");
+	itemTableRow = () => this.page.locator("#projectstatus tr[id^='job_']");
 
 	// actions
 	async clickNewItemLink(): Promise<void> {
@@ -17,11 +16,8 @@ export class HomePage extends BasePage {
 		await this.createJobLink().click();
 	}
 
-	async clickOnItemTypeWithName(itemName: string): Promise<void> {
-		await this.itemLinkWithName(itemName).click();
-	}
-
 	async getItemNames(): Promise<string[]> {
-		return await this.projectStatusItemName().allInnerTexts();
+		await this.itemName().last().waitFor();
+		return await this.itemName().allInnerTexts();
 	}
 }
