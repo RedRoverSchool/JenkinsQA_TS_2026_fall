@@ -3,8 +3,6 @@
 TODO:
 
 - ConfigureFolderPage.spec.ts: добавить новый метод в CreateItemFlow для обработки дубликатов
-- homepage.spec.ts: перенести тесты из старого цикла в новый
-- удалить фикстуры (itemCreationFixtures и navigationFixtures) и использовать CreateItemFlow
 
 - app.ts: рефактор - разделить содержимое в разные файлы
 - определить, стоит ли перенести метод `configurePageFor` (из app.ts) в другое место
@@ -22,5 +20,7 @@ DONE:
 - переместить page data файлы, относящиеся к статусу, в папку StatusPage (внутри папки testData)
 - исправить FolderPage.spec.ts
 - изменить все блоки `describe` в соответствии с названиями страниц
+- homepage.spec.ts: перенести тесты из старого цикла в новый
+- удалить фикстуры (itemCreationFixtures и navigationFixtures) и использовать CreateItemFlow
 
 */
