@@ -1,4 +1,4 @@
-import { test, expect, App } from "@/POM/fixtures/baseFixture";
+import { test, expect, type App } from "@/POM/fixtures/baseFixture";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
 
 test.describe("Configure Freestyle Project Page Tests", () => {

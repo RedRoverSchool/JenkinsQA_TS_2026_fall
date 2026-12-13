@@ -1,5 +1,5 @@
-import { test, expect, App } from "@/POM/fixtures/baseFixture";
-import { errorMessagesData } from "../testData/errorMessagesData";
+import { test, expect, type App } from "@/POM/fixtures/baseFixture";
+import { errorMessagesData } from "@/POM/testData/errorMessagesData";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
 
 test.describe("Multibranch Pipeline Configuration Tests", () => {

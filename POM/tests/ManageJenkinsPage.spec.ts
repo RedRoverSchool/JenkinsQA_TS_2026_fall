@@ -1,4 +1,4 @@
-import { test, expect, App } from "@/POM/fixtures/baseFixture";
+import { test, expect, type App } from "@/POM/fixtures/baseFixture";
 import { manageJenkinsPageData, getRandomSettingWord } from "@/POM/testData/manageJenkinsPageData";
 
 test.describe("Manage Jenkins Page Tests", () => {

@@ -1,8 +1,8 @@
-import { expect, App } from "@/POM/fixtures/baseFixture";
-import { newItemPageData, ItemTypeByName } from "../testData/newItemPageData";
+import { expect, type App } from "@/POM/fixtures/baseFixture";
+import { newItemPageData, ItemTypeByName } from "@/POM/testData/newItemPageData";
 import { NavigationFixtures } from "@/POM/fixtures/navigationFixtures";
 import { test, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
-import { multibranchPipelinePageData } from "../testData/multibranchPipelineRenamePageData";
+import { multibranchPipelinePageData } from "@/POM/testData/multibranchPipelineRenamePageData";
 import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
 
 test.describe("Home Page Tests", () => {

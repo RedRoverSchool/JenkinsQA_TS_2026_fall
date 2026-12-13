@@ -1,5 +1,5 @@
-import { test, expect, App } from "@/POM/fixtures/baseFixture";
-import { ItemType, jobInfoData, SourceLink } from "../testData/jobInfoData";
+import { test, expect, type App } from "@/POM/fixtures/baseFixture";
+import { ItemType, jobInfoData, SourceLink } from "@/POM/testData/jobInfoData";
 
 test.describe("Configure Folder Page Tests", () => {
 	test("TC_01.003.04 | Verify that description is copied from the source item", async ({

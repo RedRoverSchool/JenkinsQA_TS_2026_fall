@@ -1,30 +1,32 @@
-import { test, expect, App, ItemCreationFixtures } from "@/POM/fixtures/itemCreationFixtures";
-import { ItemTypeByName } from "../testData/newItemPageData";
-import { newItemPageData } from "../testData/newItemPageData";
-import { configureFolderPageData } from "../testData/configureFolderPageData";
-import { ConfigureFolderPage } from "@/POM/pageObjects/pages/ConfigurePage/ConfigureFolderPage";
+import { test, expect, type App, type Page } from "@/POM/fixtures/baseFixture";
+import { ItemType, jobInfoData, SourceLink } from "@/POM/testData/jobInfoData";
 
 test.describe("US_01.002 | Folder", () => {
-	// test("TC_01.002.02 | Verify folder creation with Display Name", async ({
-	// 	app,
-	// 	createNewItem
-	// }: { app: App } & ItemCreationFixtures) => {
-	// 	const configureFolderPage = (await createNewItem(
-	// 		ItemTypeByName.Folder,
-	// 		newItemPageData.folderName
-	// 	)) as ConfigureFolderPage;
-	// 	await configureFolderPage.fillDisplayNameField(configureFolderPageData.displayName);
-	// 	await configureFolderPage.clickSaveButton();
-	// 	await app.statusFolderPage.verifyUrl(new RegExp(`/job/${newItemPageData.folderName}/?$`));
-	// 	await expect(app.statusFolderPage.headingByName(configureFolderPageData.displayName)).toBeVisible();
-	// });
-	// test("TC_01.002.04 | Verify creating folder", async ({
-	// 	app,
-	// 	createNewItem
-	// }: { app: App } & ItemCreationFixtures) => {
-	// 	const folderName = newItemPageData.dashboardItemsNames.get(ItemTypeByName.Folder);
-	// 	const configurePage = await createNewItem(ItemTypeByName.Folder, folderName);
-	// 	await configurePage.clickSaveButton();
-	// 	await app.statusFolderPage.verifyUrl(new RegExp(`/job/${folderName}/?$`));
-	// });
+	test("TC_01.002.02 | Verify folder creation with Display Name", async ({
+		app,
+		page
+	}: {
+		app: App;
+		page: Page;
+	}) => {
+		await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, ItemType.Folder);
+
+		await app.configureFolderPage.fillDisplayNameField(jobInfoData.itemDisplayName);
+		await app.configureFolderPage.clickSaveButton();
+
+		//TODO: этот ассерт нужно убрать в другой тест
+		await expect(page).toHaveURL(`/job/${jobInfoData.itemName}/`);
+
+		await expect(app.statusFolderPage.pageHeading()).toBeVisible();
+		await expect(app.statusFolderPage.pageHeading()).toHaveText(jobInfoData.itemDisplayName);
+	});
+
+	test("TC_01.002.04 | Verify creating folder", async ({ app }: { app: App }) => {
+		await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, ItemType.Folder);
+
+		await app.configureFolderPage.clickSaveButton();
+
+		await expect(app.statusFolderPage.pageHeading()).toBeVisible();
+		await expect(app.statusFolderPage.pageHeading()).toHaveText(jobInfoData.itemName);
+	});
 });

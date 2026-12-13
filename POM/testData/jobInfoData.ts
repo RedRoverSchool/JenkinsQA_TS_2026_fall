@@ -27,5 +27,6 @@ export const jobInfoData = {
 		ItemType.Folder,
 		ItemType.MultibranchPipeline,
 		ItemType.OrganizationFolder
-	]
+	],
+	itemDisplayName: "TestDisplayName"
 };
