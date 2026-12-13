@@ -12,8 +12,7 @@ import { BasePage } from "../pageObjects/pages/@components";
 import { newItemPageData } from "../testData/newItemPageData";
 
 export class CreateItemFlow {
-	constructor(protected readonly homePage:HomePage, protected readonly newItemPage:NewItemPage, 
-		protected readonly relatedTo: IConfigurableItemPages) {}
+	constructor(protected readonly homePage:HomePage, protected readonly newItemPage:NewItemPage) {}
 
 	async createItem(sourceLink: SourceLink, itemName: string, itemType: ItemType): Promise<void> {
 		if (sourceLink === SourceLink.CreateJobLink) {
@@ -27,10 +26,4 @@ export class CreateItemFlow {
 		await this.newItemPage.clickOkButton();
 	}
 
-	async createItemOnDashboardFrom(currentPage: BasePage,  itemType: ItemType, itemName?: string): Promise<void> {
-		const name = itemName ?? newItemPageData.timestampItemName();
-		await currentPage.header.clickLogo();
-		await this.createItem(SourceLink.NewItemLink, name, itemType);
-		await this.relatedTo[itemType].configurePage().header.clickLogo();
-	}
 }

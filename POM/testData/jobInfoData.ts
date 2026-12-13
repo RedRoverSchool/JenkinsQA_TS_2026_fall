@@ -41,17 +41,17 @@ export const jobInfoData = {
 		ItemType.MultibranchPipeline,
 		ItemType.OrganizationFolder
 	],
+	itemTypeNames: {
+		[ItemType.FreestyleProject]: ItemTypeByName.FreestyleProject,
+		[ItemType.Pipeline]: ItemTypeByName.Pipeline,
+		[ItemType.MultiConfigurationProject]: ItemTypeByName.MultiConfigurationProject,
+		[ItemType.Folder]: ItemTypeByName.Folder,
+		[ItemType.MultibranchPipeline]: ItemTypeByName.MultibranchPipeline,
+		[ItemType.OrganizationFolder]: ItemTypeByName.OrganizationFolder,
+	},
 	sourceItemName: `source-${faker.word.noun()}`,
 	copyItemName: `copy-${faker.word.noun()}`,
 	nonExistingItemName: "non-existing-item",
 	description: faker.lorem.sentence(),
-	itemTypes: [
-		ItemType.FreestyleProject,
-		ItemType.Pipeline,
-		ItemType.MultiConfigurationProject,
-		ItemType.Folder,
-		ItemType.MultibranchPipeline,
-		ItemType.OrganizationFolder
-	]
 };
 

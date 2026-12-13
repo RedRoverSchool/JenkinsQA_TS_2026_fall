@@ -90,15 +90,37 @@ test.describe("Home Page Tests", () => {
 		expect(await app.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
 	});
 	
-	test(`TC_02.001.01 | Verify dropdown configure option for ${ItemTypeByName.FreestyleProject}`, 
+	const itemFreestyleProject = ItemType.FreestyleProject;
+	test(`TC_02.001.01 | Verify dropdown configure option for ${jobInfoData.itemTypeNames[itemFreestyleProject]}`, 
 		async ({ app }: { app: App }) => {
-			const menuList = await app.GetItemMenuListFlow.getMenuListOnDashboardItem(app.homePage, ItemType.FreestyleProject);
+			await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, itemFreestyleProject);
+			await app.configurePageFor(itemFreestyleProject).header.clickLogo();
+			await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
+			await app.homePage.expandItemDropdownMenu(jobInfoData.itemName);
+			const menuList = await app.homePage.getDropdownMenuList();
+			
 			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
 	});
-
-	test(`TC_03.001.01 | Verify dropdown configure option for ${ItemTypeByName.Pipeline}`, 
+	const itemTypePipeline = ItemType.Pipeline;
+	test(`TC_03.001.01 | Verify dropdown configure option for ${jobInfoData.itemTypeNames[itemTypePipeline]}`, 
 		async ({ app }: { app: App }) => {
-			const menuList = await app.GetItemMenuListFlow.getMenuListOnDashboardItem(app.homePage, ItemType.Pipeline);
+			await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, itemTypePipeline);
+			await app.configurePageFor(itemTypePipeline).header.clickLogo();
+			await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
+			await app.homePage.expandItemDropdownMenu(jobInfoData.itemName);
+			const menuList = await app.homePage.getDropdownMenuList();
+
+			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+	});
+	const itemTypeMultiConfigurationProject = ItemType.MultiConfigurationProject;
+	test(`TC_04.001.01 | Verify dropdown configure option for ${jobInfoData.itemTypeNames[itemTypeMultiConfigurationProject]}`, 
+		async ({ app }: { app: App }) => {
+			await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, itemTypeMultiConfigurationProject);
+			await app.configurePageFor(itemTypeMultiConfigurationProject).header.clickLogo();
+			await app.homePage.hoverOnItemWithName(jobInfoData.itemName);
+			await app.homePage.expandItemDropdownMenu(jobInfoData.itemName);
+			const menuList = await app.homePage.getDropdownMenuList();
+
 			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
 	});
 	

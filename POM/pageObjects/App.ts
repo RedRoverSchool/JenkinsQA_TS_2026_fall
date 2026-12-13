@@ -44,40 +44,15 @@ export class App {
 	private _manageJenkinsPage: ManageJenkinsPage | null = null;
 	private _aboutJenkinsPage: AboutJenkinsPage | null = null;
 	
-	itemTypeRelations: IConfigurableItemPages = { 
-		[ItemType.FreestyleProject] :	{
-			configurePage: () => this.configureFreestylePage,
-		},
-		[ItemType.Pipeline] :	{
-			configurePage: () => this.configurePipelinePage,
-		},
-		[ItemType.MultiConfigurationProject] :{
-			configurePage: () => this.configureMultiConfigurationPage,
-		},
-		[ItemType.Folder] : {
-			configurePage: () => this.configureFolderPage,
-		},
-		[ItemType.MultibranchPipeline] : {
-			configurePage: () => this.configureMultibranchPipelinePage,
-		},
-		[ItemType.OrganizationFolder] : {
-			configurePage: () => this.configureOrganizationFolderPage,
-		}
-	}
-	
-
 	constructor(private readonly page: Page) {
 
 	};
 
 	// test flow getters
 	get createItemFlow() {
-		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage, this.itemTypeRelations));
+		return (this._createItemFlow ??= new CreateItemFlow(this.homePage, this.newItemPage));
 	}
 
-	get GetItemMenuListFlow() {
-		return (this._getItemMenuListFlow ??= new GetItemMenuListFlow(this.homePage, this.newItemPage, this.itemTypeRelations));
-	}
 
 	// accessibility
 	async checkPageAccessibility(includeSelector?: string, excludeSelector?: string) {
