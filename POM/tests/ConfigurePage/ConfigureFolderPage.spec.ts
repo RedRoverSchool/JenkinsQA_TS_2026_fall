@@ -16,13 +16,13 @@ test.describe("Configure Folder Page Tests", () => {
 		await app.configureFolderPage.fillDescriptionField(jobInfoData.description);
 		await app.configureFolderPage.clickSaveButton();
 		await app.statusFolderPage.header.clickLogo();
-
-		await app.homePage.clickNewItemLink();
-		await app.newItemPage.fillItemNameField(jobInfoData.copyItemName);
-		await app.newItemPage.clickDuplicateItemOption();
-		await app.newItemPage.fillDuplicateItemField(jobInfoData.sourceItemName);
-		await app.newItemPage.clickDuplicateItemDropdownOption(jobInfoData.sourceItemName);
-		await app.newItemPage.clickOkButton();
+		
+		await app.createItemFlow.duplicateExistedItem(
+			SourceLink.NewItemLink,
+			jobInfoData.copyItemName,
+			jobInfoData.sourceItemName						
+		);
+		
 
 		await expect(app.configureFolderPage.descriptionField()).toHaveValue(jobInfoData.description);
 	});
