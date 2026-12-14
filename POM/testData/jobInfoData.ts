@@ -39,7 +39,8 @@ export const jobInfoData = {
 		ItemType.OrganizationFolder
 	],
 	
-	itemDisplayName: "TestDisplayName"
+	itemDisplayName: "TestDisplayName",
+	invalidNames: ["/", "!", "%", "$", "&", ";", ":", "@"]
 };
 
 export enum ItemTypeByName {

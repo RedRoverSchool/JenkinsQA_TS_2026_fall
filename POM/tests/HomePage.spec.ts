@@ -25,6 +25,18 @@ test.describe("Home Page Tests", () => {
 		});
 	});
 
+	for (const invalidName of jobInfoData.invalidNames) {
+		test(`TC_POM_01.001.29 | Verify a new item with invalid name "${invalidName}" is not created with force submited form`, async ({
+			app
+		}: {
+			app: App;
+		}) => {
+			await app.createItemFlow.forceSumbitNewItemForm(SourceLink.NewItemLink, invalidName,ItemType.FreestyleProject);
+			await app.newItemPage.header.clickLogo();
+			await expect(app.homePage.itemTableRow()).toHaveCount(0);
+		});
+	}
+
 	test("TC_01.002.12 | Verify deleting a folder", async ({ app }: { app: App }) => {
 		await app.createItemFlow.createItem(SourceLink.NewItemLink, jobInfoData.itemName, ItemType.Folder);
 		await app.configureFolderPage.clickSaveButton();
