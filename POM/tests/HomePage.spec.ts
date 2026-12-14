@@ -31,7 +31,7 @@ test.describe("Home Page Tests", () => {
 		}: {
 			app: App;
 		}) => {
-			await app.createItemFlow.forceSumbitNewItemForm(SourceLink.NewItemLink, invalidName,ItemType.FreestyleProject);
+			await app.createItemFlow.createItemByKeyboard(SourceLink.NewItemLink, invalidName,ItemType.FreestyleProject);
 			await app.newItemPage.header.clickLogo();
 			await expect(app.homePage.itemTableRow()).toHaveCount(0);
 		});
