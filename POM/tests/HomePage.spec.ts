@@ -1,7 +1,6 @@
 import { test, expect, type App } from "@/POM/fixtures/baseFixture";
 import { SourceLink, ItemType, jobInfoData, ItemTypeByName } from "@/POM/testData/jobInfoData";
 
-
 test.describe("Home Page Tests", () => {
 	jobInfoData.itemTypes.forEach((itemType: ItemType) => {
 		test(`RF_01.001.3${itemType} | Refactor Verify Item Creation`, async ({ app }: { app: App }) => {
