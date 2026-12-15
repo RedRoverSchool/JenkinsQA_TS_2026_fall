@@ -94,25 +94,50 @@ test.describe("Home Page Tests", () => {
 		await expect(app.pages.homePage.header.manageJenkinsActionLink()).toBeVisible();
 		await expect(app.pages.homePage.header.manageJenkinsIcon()).toBeVisible();
 	});
-});
-const itemTypeFreestyleProject = ItemTypeByName.FreestyleProject;
-test.describe(`Home Page Tests - ${itemTypeFreestyleProject}`, () => {
-	test.use({dashboardItemType:itemTypeFreestyleProject});
-	test(`TC_02.001.01 | Verify dropdown configure option for ${itemTypeFreestyleProject}`, 
-		async ({ app, dashboardItem }: { app: App }  & ItemCreationFixtures) => {
-			const menuList = await app.homePage.getDropdownMenuList(dashboardItem.name);
+
+	const itemOfTypeFreestyleProject = ItemTypeByName.FreestyleProject;
+	test.describe(`Home Page Tests - ${itemOfTypeFreestyleProject}`, () => {
+		const itemName = jobInfoData.itemName+" "+itemOfTypeFreestyleProject;
+
+		test.beforeEach("${itemTypeFreestyleProject} is created`", async ({ app }: { app: App }) => {
+			const itemType = ItemType.FreestyleProject;
+			await app.flows.createItemFlow.createItem(
+				SourceLink.NewItemLink,
+				itemName,
+				itemType
+			);
+			await app.configurePageFor(itemType).header.clickLogo();
+		});
+
+		test(`TC_02.001.01 | Verify dropdown configure option for ${itemOfTypeFreestyleProject}`, 
+			async ({ app, dashboardItem }: { app: App }  & ItemCreationFixtures) => {
+				const menuList = await app.pages.homePage.getDropdownMenuList(dashboardItem.name);
+				expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+		});
+	});
+	
+	const itemOfTypePipeline = ItemTypeByName.Pipeline
+	test.describe(`Home Page Tests - ${itemOfTypePipeline}`, () => {
+		const itemName = jobInfoData.itemName+" "+itemOfTypePipeline;
+
+		test.beforeEach("${itemTypeFreestyleProject} is created`", async ({ app }: { app: App }) => {
+			const itemType = ItemType.Pipeline;
+			await app.flows.createItemFlow.createItem(
+				SourceLink.NewItemLink,
+				itemName,
+				itemType
+			);
+			await app.configurePageFor(itemType).header.clickLogo();
+		});
+
+		test(`TC_03.001.01 | Verify dropdown configure option for ${itemOfTypePipeline}`, 
+			async ({ app }: { app: App }) => {
+			const menuList = await app.pages.homePage.getDropdownMenuList(itemName);
 			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+		});
 	});
 });
-const itemTypePipeline = ItemTypeByName.Pipeline
-test.describe(`Home Page Tests - ${itemTypePipeline}`, () => {
-	test.use( itemTypePipeline );
-	test(`TC_03.001.01 | Verify dropdown configure option for ${itemTypePipeline}`, 
-		async ({ app, dashboardItem }: { app: App }  & ItemCreationFixtures) => {
-		const menuList = await app.homePage.getDropdownMenuList(dashboardItem.name);
-		expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
-	});
-});
+
 
 test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
 	test("acc1", async ({ app }: { app: App }) => {
