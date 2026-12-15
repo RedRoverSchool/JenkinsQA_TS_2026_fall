@@ -5,7 +5,9 @@ TODO:
 - ConfigureFolderPage.spec.ts: добавить новый метод в CreateItemFlow для обработки дубликатов
 
 - определить, стоит ли перенести метод `configurePageFor` (из app.ts) в другое место
-- rename sourceItemName to originalItemName? check where it is used
+
+
+
 
 
 DONE:

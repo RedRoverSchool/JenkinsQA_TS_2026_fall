@@ -9,7 +9,7 @@ test.describe("Configure Folder Page Tests", () => {
 	}) => {
 		await app.flows.createItemFlow.createItem(
 			SourceLink.NewItemLink,
-			jobInfoData.sourceItemName,
+			jobInfoData.itemName,
 			ItemType.Folder
 		);
 
@@ -18,10 +18,10 @@ test.describe("Configure Folder Page Tests", () => {
 		await app.pages.statusFolderPage.header.clickLogo();
 
 		await app.pages.homePage.clickNewItemLink();
-		await app.pages.newItemPage.fillItemNameField(jobInfoData.copyItemName);
+		await app.pages.newItemPage.fillItemNameField(jobInfoData.altItemName);
 		await app.pages.newItemPage.clickDuplicateItemOption();
-		await app.pages.newItemPage.fillDuplicateItemField(jobInfoData.sourceItemName);
-		await app.pages.newItemPage.clickDuplicateItemDropdownOption(jobInfoData.sourceItemName);
+		await app.pages.newItemPage.fillDuplicateItemField(jobInfoData.itemName);
+		await app.pages.newItemPage.clickDuplicateItemDropdownOption(jobInfoData.itemName);
 		await app.pages.newItemPage.clickOkButton();
 
 		await expect(app.pages.configureFolderPage.descriptionField()).toHaveValue(jobInfoData.description);

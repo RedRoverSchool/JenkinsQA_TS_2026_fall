@@ -57,15 +57,14 @@ test.describe("Home Page Tests", () => {
 		await app.pages.configurePipelinePage.header.clickLogo();
 
 		await app.pages.homePage.clickNewItemLink();
-		await app.pages.newItemPage.fillItemNameField(jobInfoData.copyItemName);
+		await app.pages.newItemPage.fillItemNameField(jobInfoData.altItemName);
 		await app.pages.newItemPage.clickDuplicateItemOption();
 		await app.pages.newItemPage.fillDuplicateItemField(jobInfoData.nonExistingItemName);
 		await app.pages.newItemPage.clickOkButton();
+
 		await app.pages.errorPage.header.clickLogo();
 
-		//TODO: в этом тесте ошибка! тест проходит, но путь не правильный!
-		// проверить --ui пошагово
-		expect(await app.pages.homePage.getItemNames()).not.toContain(jobInfoData.copyItemName);
+		expect(await app.pages.homePage.getItemNames()).not.toContain(jobInfoData.altItemName);
 	});
 
 	test("TC_POM_06.002.01 | Verify successful rename of Multibranch Pipeline", async ({
@@ -81,11 +80,12 @@ test.describe("Home Page Tests", () => {
 
 		await app.pages.configureMultibranchPipelinePage.clickSaveButton();
 		await app.pages.statusMultibranchPipelinePage.clickRenameButton();
-		await app.pages.renamePage.fillNewNameField(jobInfoData.renamedItemName);
+		await app.pages.renamePage.fillNewNameField(jobInfoData.altItemName);
 		await app.pages.renamePage.clickRenameButton();
+
 		await app.pages.renamePage.header.clickLogo();
 
-		await expect(app.pages.homePage.itemName()).toHaveText(jobInfoData.renamedItemName);
+		await expect(app.pages.homePage.itemName()).toHaveText(jobInfoData.altItemName);
 	});
 
 	test("TC_POM_10.001.01 | Verify visibility of Manage Jenkins option", async ({ app }: { app: App }) => {
