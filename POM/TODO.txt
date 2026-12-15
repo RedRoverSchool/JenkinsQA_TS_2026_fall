@@ -1,11 +1,79 @@
 /*
 
+пока-нынешняя архитектура проекта:
+
+
+POM/
+│
+├── fixtures/
+│   └── baseFixture.ts
+│
+├── pageObjects/
+│   ├── App.ts
+│   │
+│   └── app/
+│       ├── PageManager.ts
+│       │
+│       └── pages/
+│           ├── index.ts
+│           │
+│           ├── @components/
+│           │   ├── Header.ts
+│           │   ├── Footer.ts
+│           │   └── index.ts
+│           │
+│           ├── ConfigurePage/
+│           │   ├── index.ts
+│           │   ├── ConfigureFreestylePage.ts
+│           │   ├── ConfigureFolderPage.ts
+│           │   ├── ConfigurePipelinePage.ts
+│           │   ├── ConfigureMultibranchPipelinePage.ts
+│           │   ├── ConfigureMultiConfigurationProjectPage.ts
+│           │   └── ConfigureOrganizationFolderPage.ts
+│           │
+│           ├── StatusPage/
+│           │   ├── index.ts
+│           │   ├── StatusFolderPage.ts
+│           │   ├── StatusPipelinePage.ts
+│           │   └── StatusMultibranchPipelinePage.ts
+│           │
+│           ├── AboutJenkinsPage.ts
+│           ├── ErrorPage.ts
+│           ├── HomePage.ts
+│           ├── ManageJenkinsPage.ts
+│           ├── NewItemPage.ts
+│           └── RenamePage.ts
+│
+├── testFlows/
+│   ├── FlowManager.ts
+│   └── CreateItemFlow.ts
+│
+├── accessibility/
+│   └── AccessibilityManager.ts
+│
+├── testData/
+│   ├── homePageData.ts
+│   ├── newItemPageData.ts
+│   ├── jobInfoData.ts
+│   └── ...
+│
+└── tests/
+    ├── HomePage.spec.ts
+    ├── NewItemPage.spec.ts
+    └── ...
+
+
+
+
+
+
 TODO:
 
 - ConfigureFolderPage.spec.ts: добавить новый метод в CreateItemFlow для обработки дубликатов
 
-- app.ts: рефактор - разделить содержимое в разные файлы
 - определить, стоит ли перенести метод `configurePageFor` (из app.ts) в другое место
+
+
 
 
 
@@ -22,5 +90,7 @@ DONE:
 - изменить все блоки `describe` в соответствии с названиями страниц
 - homepage.spec.ts: перенести тесты из старого цикла в новый
 - удалить фикстуры (itemCreationFixtures и navigationFixtures) и использовать CreateItemFlow
+- app.ts: рефактор - разделить содержимое в разные файлы
+- удалили и переименовали ненужные имена из дата файла jobInfoData.ts
 
 */

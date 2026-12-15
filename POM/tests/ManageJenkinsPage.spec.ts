@@ -3,17 +3,17 @@ import { manageJenkinsPageData, getRandomSettingWord } from "@/POM/testData/mana
 
 test.describe("Manage Jenkins Page Tests", () => {
 	test("TC_POM_10.001.02 | Verify redirect to Management page", async ({ app }: { app: App }) => {
-		await app.homePage.header.clickManageJenkinsAction();
+		await app.pages.homePage.header.clickManageJenkinsAction();
 
-		await expect(app.manageJenkinsPage.systemConfigurationHeading()).toBeVisible();
+		await expect(app.pages.manageJenkinsPage.systemConfigurationHeading()).toBeVisible();
 	});
 
 	test(`TC_POM_10.002.01 | Verify matching settings in search dropdown`, async ({ app }: { app: App }) => {
-		await app.homePage.header.clickManageJenkinsAction();
-		const randomSettingWord = await app.manageJenkinsPage.fillRandomSettingWord();
+		await app.pages.homePage.header.clickManageJenkinsAction();
+		const randomSettingWord = await app.pages.manageJenkinsPage.fillRandomSettingWord();
 
-		await expect(app.manageJenkinsPage.searchResultsDropdown()).toBeVisible();
-		await expect(app.manageJenkinsPage.searchResultsDropdown()).toContainText(randomSettingWord);
+		await expect(app.pages.manageJenkinsPage.searchResultsDropdown()).toBeVisible();
+		await expect(app.pages.manageJenkinsPage.searchResultsDropdown()).toContainText(randomSettingWord);
 	});
 
 	test("TC_POM_10.002.02 | Verify No results in search dropdown for non-existent setting", async ({
@@ -21,13 +21,13 @@ test.describe("Manage Jenkins Page Tests", () => {
 	}: {
 		app: App;
 	}) => {
-		await app.homePage.header.clickManageJenkinsAction();
+		await app.pages.homePage.header.clickManageJenkinsAction();
 		const notExistedSetting = `${getRandomSettingWord()}@`;
-		await app.manageJenkinsPage.fillSearchField(notExistedSetting);
+		await app.pages.manageJenkinsPage.fillSearchField(notExistedSetting);
 
-		await expect(app.manageJenkinsPage.searchResultsDropdown()).toBeVisible();
-		await expect(app.manageJenkinsPage.noResultsMessage()).toBeVisible();
-		await expect(app.manageJenkinsPage.noResultsMessage()).toHaveText(
+		await expect(app.pages.manageJenkinsPage.searchResultsDropdown()).toBeVisible();
+		await expect(app.pages.manageJenkinsPage.noResultsMessage()).toBeVisible();
+		await expect(app.pages.manageJenkinsPage.noResultsMessage()).toHaveText(
 			manageJenkinsPageData.noResultsMessage
 		);
 	});

@@ -9,9 +9,9 @@ test.describe("New Item Page Tests", () => {
 		}: {
 			app: App;
 		}) => {
-			await app.createItemFlow.fillItemName(SourceLink.NewItemLink, symbol);
+			await app.flows.createItemFlow.fillItemName(SourceLink.NewItemLink, symbol);
 
-			await expect(app.newItemPage.validationMessage()).toContainText("is an unsafe character");
+			await expect(app.pages.newItemPage.validationMessage()).toContainText("is an unsafe character");
 		});
 	}
 });
