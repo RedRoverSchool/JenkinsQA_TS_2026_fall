@@ -18,7 +18,6 @@ test.describe("Configure Folder Page Tests", () => {
 		await app.pages.configureFolderPage.header.clickLogo();
 		
 		await app.flows.createItemFlow.duplicateExistedItem(
-			SourceLink.NewItemLink,
 			jobInfoData.altItemName,
 			jobInfoData.itemName					
 		);
