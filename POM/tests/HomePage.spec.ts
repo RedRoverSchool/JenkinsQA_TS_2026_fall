@@ -97,7 +97,7 @@ test.describe("Home Page Tests", () => {
 	test.describe(`Home Page Tests - ${itemOfTypeFreestyleProject}`, () => {
 		const itemName = jobInfoData.itemName + " " + itemOfTypeFreestyleProject;
 
-		test.beforeEach("${itemTypeFreestyleProject} is created`", async ({ app }: { app: App }) => {
+		test.beforeEach(`${itemTypeFreestyleProject} is created`, async ({ app }: { app: App }) => {
 			const itemType = ItemType.FreestyleProject;
 			await app.flows.createItemFlow.createItem(
 				SourceLink.NewItemLink,
@@ -118,7 +118,7 @@ test.describe("Home Page Tests", () => {
 	test.describe(`Home Page Tests - ${itemOfTypePipeline}`, () => {
 		const itemName = jobInfoData.itemName + " " + itemOfTypePipeline;
 
-		test.beforeEach("${itemTypeFreestyleProject} is created`", async ({ app }: { app: App }) => {
+		test.beforeEach(`${itemTypeFreestyleProject} is created`, async ({ app }: { app: App }) => {
 			const itemType = ItemType.Pipeline;
 			await app.flows.createItemFlow.createItem(
 				SourceLink.NewItemLink,
