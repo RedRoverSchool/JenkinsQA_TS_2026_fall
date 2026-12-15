@@ -7,21 +7,25 @@ test.describe("Configure Pipeline Page Tests", () => {
 		const projectName = jobInfoData.itemName;
 		const pipelineName = `${jobInfoData.itemName}-${Date.now()}`;
 
-		await app.createItemFlow.createItem(SourceLink.NewItemLink, projectName, ItemType.FreestyleProject);
+		await app.flows.createItemFlow.createItem(
+			SourceLink.NewItemLink,
+			projectName,
+			ItemType.FreestyleProject
+		);
 
-		await app.configureFreestylePage.header.clickLogo();
+		await app.pages.configureFreestylePage.header.clickLogo();
 
-		await app.createItemFlow.createItem(SourceLink.NewItemLink, pipelineName, ItemType.Pipeline);
+		await app.flows.createItemFlow.createItem(SourceLink.NewItemLink, pipelineName, ItemType.Pipeline);
 
-		await app.configurePipelinePage.clickTriggersButton();
-		await app.configurePipelinePage.clickBuildAfterProjectsCheckbox();
-		await app.configurePipelinePage.fillBuildAfterProjectsField(projectName);
-		await app.configurePipelinePage.clickSaveButton();
+		await app.pages.configurePipelinePage.clickTriggersButton();
+		await app.pages.configurePipelinePage.clickBuildAfterProjectsCheckbox();
+		await app.pages.configurePipelinePage.fillBuildAfterProjectsField(projectName);
+		await app.pages.configurePipelinePage.clickSaveButton();
 
-		await app.statusPipelinePage.clickConfigureButton();
-		await app.configurePipelinePage.clickTriggersButton();
+		await app.pages.statusPipelinePage.clickConfigureButton();
+		await app.pages.configurePipelinePage.clickTriggersButton();
 
-		await expect(app.configurePipelinePage.buildAfterProjectsField()).toHaveValue(projectName);
+		await expect(app.pages.configurePipelinePage.buildAfterProjectsField()).toHaveValue(projectName);
 	});
 
 	test("TC_01.003.04 | Verify that description is copied from the source item", async ({
@@ -29,24 +33,24 @@ test.describe("Configure Pipeline Page Tests", () => {
 	}: {
 		app: App;
 	}) => {
-		await app.createItemFlow.createItem(
+		await app.flows.createItemFlow.createItem(
 			SourceLink.NewItemLink,
 			jobInfoData.sourceItemName,
 			ItemType.Pipeline
 		);
 
-		await app.configurePipelinePage.fillDescriptionField(jobInfoData.description);
-		await app.configurePipelinePage.clickSaveButton();
-		await app.statusPipelinePage.header.clickLogo();
+		await app.pages.configurePipelinePage.fillDescriptionField(jobInfoData.description);
+		await app.pages.configurePipelinePage.clickSaveButton();
+		await app.pages.statusPipelinePage.header.clickLogo();
 
-		await app.homePage.clickNewItemLink();
-		await app.newItemPage.fillItemNameField(jobInfoData.copyItemName);
-		await app.newItemPage.clickDuplicateItemOption();
-		await app.newItemPage.fillDuplicateItemField(jobInfoData.sourceItemName);
-		await app.newItemPage.clickDuplicateItemDropdownOption(jobInfoData.sourceItemName);
-		await app.newItemPage.clickOkButton();
+		await app.pages.homePage.clickNewItemLink();
+		await app.pages.newItemPage.fillItemNameField(jobInfoData.copyItemName);
+		await app.pages.newItemPage.clickDuplicateItemOption();
+		await app.pages.newItemPage.fillDuplicateItemField(jobInfoData.sourceItemName);
+		await app.pages.newItemPage.clickDuplicateItemDropdownOption(jobInfoData.sourceItemName);
+		await app.pages.newItemPage.clickOkButton();
 
-		await expect(app.configurePipelinePage.descriptionField()).toHaveValue(jobInfoData.description);
+		await expect(app.pages.configurePipelinePage.descriptionField()).toHaveValue(jobInfoData.description);
 	});
 
 	test("TC_03.003.02 | Verify text in a hint on Build after other project", async ({
@@ -54,16 +58,16 @@ test.describe("Configure Pipeline Page Tests", () => {
 	}: {
 		app: App;
 	}) => {
-		await app.createItemFlow.createItem(
+		await app.flows.createItemFlow.createItem(
 			SourceLink.NewItemLink,
 			jobInfoData.sourceItemName,
 			ItemType.Pipeline
 		);
 
-		await app.configurePipelinePage.clickTriggersButton();
-		await app.configurePipelinePage.clickHelpBuildAfterProject();
+		await app.pages.configurePipelinePage.clickTriggersButton();
+		await app.pages.configurePipelinePage.clickHelpBuildAfterProject();
 
-		await expect(app.configurePipelinePage.helpFirstParagraphBuidAfterProject()).toHaveText(
+		await expect(app.pages.configurePipelinePage.helpFirstParagraphBuidAfterProject()).toHaveText(
 			configurePipelinePageData.textHelpFirstParagraphBuidAfterProject
 		);
 	});

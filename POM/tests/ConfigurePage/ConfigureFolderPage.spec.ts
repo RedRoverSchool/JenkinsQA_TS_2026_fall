@@ -7,23 +7,23 @@ test.describe("Configure Folder Page Tests", () => {
 	}: {
 		app: App;
 	}) => {
-		await app.createItemFlow.createItem(
+		await app.flows.createItemFlow.createItem(
 			SourceLink.NewItemLink,
 			jobInfoData.sourceItemName,
 			ItemType.Folder
 		);
 
-		await app.configureFolderPage.fillDescriptionField(jobInfoData.description);
-		await app.configureFolderPage.clickSaveButton();
-		await app.statusFolderPage.header.clickLogo();
+		await app.pages.configureFolderPage.fillDescriptionField(jobInfoData.description);
+		await app.pages.configureFolderPage.clickSaveButton();
+		await app.pages.statusFolderPage.header.clickLogo();
 
-		await app.homePage.clickNewItemLink();
-		await app.newItemPage.fillItemNameField(jobInfoData.copyItemName);
-		await app.newItemPage.clickDuplicateItemOption();
-		await app.newItemPage.fillDuplicateItemField(jobInfoData.sourceItemName);
-		await app.newItemPage.clickDuplicateItemDropdownOption(jobInfoData.sourceItemName);
-		await app.newItemPage.clickOkButton();
+		await app.pages.homePage.clickNewItemLink();
+		await app.pages.newItemPage.fillItemNameField(jobInfoData.copyItemName);
+		await app.pages.newItemPage.clickDuplicateItemOption();
+		await app.pages.newItemPage.fillDuplicateItemField(jobInfoData.sourceItemName);
+		await app.pages.newItemPage.clickDuplicateItemDropdownOption(jobInfoData.sourceItemName);
+		await app.pages.newItemPage.clickOkButton();
 
-		await expect(app.configureFolderPage.descriptionField()).toHaveValue(jobInfoData.description);
+		await expect(app.pages.configureFolderPage.descriptionField()).toHaveValue(jobInfoData.description);
 	});
 });
