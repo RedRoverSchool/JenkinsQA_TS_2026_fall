@@ -28,11 +28,11 @@ export class CreateItemFlow {
 	}
 
 			
-	async duplicateExistedItem(sourceLink: SourceLink, itemName: string, duplicateItemName: string): Promise<void> {
+	async duplicateExistedItem(sourceLink: SourceLink, itemName: string, altItemName: string): Promise<void> {
 		await this.fillItemName(sourceLink, itemName);
-		await this.newItemPage.clickDuplicateItemOption();	
-		await this.newItemPage.duplicateItemField().fill(duplicateItemName);
-		await this.newItemPage.clickDuplicateItemDropdownOption(duplicateItemName);
+		await this.newItemPage.clickDuplicateItemOption();			
+		await this.newItemPage.fillDuplicateItemField(altItemName);
+		await this.newItemPage.clickDuplicateItemDropdownOption(altItemName);
 		await this.newItemPage.clickOkButton();
 
 	} 	
