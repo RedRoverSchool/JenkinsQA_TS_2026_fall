@@ -1,6 +1,5 @@
-import { test, expect, type App } from "@/POM/fixtures/itemCreationFixtures";
+import { test, expect, type App } from "@/POM/fixtures/baseFixture";
 import { SourceLink, ItemType, jobInfoData, ItemTypeByName } from "@/POM/testData/jobInfoData";
-import { ItemCreationFixtures } from "../fixtures/itemCreationFixtures";
 
 
 test.describe("Home Page Tests", () => {
@@ -97,7 +96,7 @@ test.describe("Home Page Tests", () => {
 
 	const itemOfTypeFreestyleProject = ItemTypeByName.FreestyleProject;
 	test.describe(`Home Page Tests - ${itemOfTypeFreestyleProject}`, () => {
-		const itemName = jobInfoData.itemName+" "+itemOfTypeFreestyleProject;
+		const itemName = jobInfoData.itemName + " " + itemOfTypeFreestyleProject;
 
 		test.beforeEach("${itemTypeFreestyleProject} is created`", async ({ app }: { app: App }) => {
 			const itemType = ItemType.FreestyleProject;
@@ -109,16 +108,16 @@ test.describe("Home Page Tests", () => {
 			await app.configurePageFor(itemType).header.clickLogo();
 		});
 
-		test(`TC_02.001.01 | Verify dropdown configure option for ${itemOfTypeFreestyleProject}`, 
-			async ({ app, dashboardItem }: { app: App }  & ItemCreationFixtures) => {
-				const menuList = await app.pages.homePage.getDropdownMenuList(dashboardItem.name);
+		test(`TC_02.001.01 | Verify dropdown configure option for ${itemOfTypeFreestyleProject}`,
+			async ({ app }: { app: App }) => {
+				const menuList = await app.pages.homePage.getDropdownMenuList(itemName);
 				expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
-		});
+			});
 	});
-	
+
 	const itemOfTypePipeline = ItemTypeByName.Pipeline
 	test.describe(`Home Page Tests - ${itemOfTypePipeline}`, () => {
-		const itemName = jobInfoData.itemName+" "+itemOfTypePipeline;
+		const itemName = jobInfoData.itemName + " " + itemOfTypePipeline;
 
 		test.beforeEach("${itemTypeFreestyleProject} is created`", async ({ app }: { app: App }) => {
 			const itemType = ItemType.Pipeline;
@@ -130,11 +129,11 @@ test.describe("Home Page Tests", () => {
 			await app.configurePageFor(itemType).header.clickLogo();
 		});
 
-		test(`TC_03.001.01 | Verify dropdown configure option for ${itemOfTypePipeline}`, 
+		test(`TC_03.001.01 | Verify dropdown configure option for ${itemOfTypePipeline}`,
 			async ({ app }: { app: App }) => {
-			const menuList = await app.pages.homePage.getDropdownMenuList(itemName);
-			expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
-		});
+				const menuList = await app.pages.homePage.getDropdownMenuList(itemName);
+				expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+			});
 	});
 });
 
