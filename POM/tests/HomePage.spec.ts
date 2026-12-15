@@ -1,5 +1,5 @@
 import { test, expect, type App } from "@/POM/fixtures/baseFixture";
-import { SourceLink, ItemType, jobInfoData } from "@/POM/testData/jobInfoData";
+import { SourceLink, ItemType, jobInfoData, ItemTypeByName } from "@/POM/testData/jobInfoData";
 
 test.describe("Home Page Tests", () => {
 	jobInfoData.itemTypes.forEach((itemType: ItemType) => {
@@ -91,6 +91,48 @@ test.describe("Home Page Tests", () => {
 	test("TC_POM_10.001.01 | Verify visibility of Manage Jenkins option", async ({ app }: { app: App }) => {
 		await expect(app.pages.homePage.header.manageJenkinsActionLink()).toBeVisible();
 		await expect(app.pages.homePage.header.manageJenkinsIcon()).toBeVisible();
+	});
+
+	const itemOfTypeFreestyleProject = ItemTypeByName.FreestyleProject;
+	test.describe(`Home Page Tests - ${itemOfTypeFreestyleProject}`, () => {
+		const itemName = jobInfoData.itemName + " " + itemOfTypeFreestyleProject;
+
+		test.beforeEach(`${itemOfTypeFreestyleProject} is created`, async ({ app }: { app: App }) => {
+			const itemType = ItemType.FreestyleProject;
+			await app.flows.createItemFlow.createItem(
+				SourceLink.NewItemLink,
+				itemName,
+				itemType
+			);
+			await app.configurePageFor(itemType).header.clickLogo();
+		});
+
+		test(`TC_02.001.01 | Verify dropdown configure option for ${itemOfTypeFreestyleProject}`,
+			async ({ app }: { app: App }) => {
+				const menuList = await app.pages.homePage.getDropdownMenuList(itemName);
+				expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+			});
+	});
+
+	const itemOfTypePipeline = ItemTypeByName.Pipeline
+	test.describe(`Home Page Tests - ${itemOfTypePipeline}`, () => {
+		const itemName = jobInfoData.itemName + " " + itemOfTypePipeline;
+
+		test.beforeEach(`${itemOfTypePipeline} is created`, async ({ app }: { app: App }) => {
+			const itemType = ItemType.Pipeline;
+			await app.flows.createItemFlow.createItem(
+				SourceLink.NewItemLink,
+				itemName,
+				itemType
+			);
+			await app.configurePageFor(itemType).header.clickLogo();
+		});
+
+		test(`TC_03.001.01 | Verify dropdown configure option for ${itemOfTypePipeline}`,
+			async ({ app }: { app: App }) => {
+				const menuList = await app.pages.homePage.getDropdownMenuList(itemName);
+				expect(menuList).toContain(jobInfoData.jobPopupOptions.configure);
+			});
 	});
 });
 

@@ -19,6 +19,14 @@ export const jobInfoData = {
 	altItemName: `${faker.word.noun()}-${faker.string.uuid()}`,
 	nonExistingItemName: "non-existing-item",
 	description: faker.lorem.sentence(),
+	jobPopupOptions: {
+        changes: "Changes",
+        workspace: "Workspace",
+        buildNow: "Build Now",
+        deleteProject: "Delete Project",
+        configure: "Configure",
+        rename: "Rename"
+    },
 	itemTypes: [
 		ItemType.FreestyleProject,
 		ItemType.Pipeline,
@@ -27,5 +35,16 @@ export const jobInfoData = {
 		ItemType.MultibranchPipeline,
 		ItemType.OrganizationFolder
 	],
+	
 	itemDisplayName: "TestDisplayName"
 };
+
+export enum ItemTypeByName {
+	FreestyleProject = "Freestyle project",
+	Pipeline = "Pipeline",
+	MultiConfigurationProject = "Multi-configuration project",
+	Folder = "Folder",
+	MultibranchPipeline = "Multibranch Pipeline",
+	OrganizationFolder = "Organization Folder"
+}
+
