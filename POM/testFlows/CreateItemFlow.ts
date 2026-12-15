@@ -26,4 +26,9 @@ export class CreateItemFlow {
 		await this.fillForm(sourceLink, itemName, itemType);
 		await this.newItemPage.clickOkButton();
 	}
+
+	async createItemByKeyboard(sourceLink: SourceLink, itemName: string, itemType: ItemType): Promise<void> {
+		await this.fillForm(sourceLink, itemName, itemType);
+		await this.newItemPage.submitFormByKeyboard();
+	}
 }
