@@ -137,7 +137,6 @@ test.describe("Home Page Tests", () => {
 	});
 });
 
-
 test.describe("Home Page Accessibility Tests", { tag: "@a11y" }, () => {
 	test("acc1", async ({ app }: { app: App }) => {
 		const violations = await app.accessibility.checkPageAccessibility();
