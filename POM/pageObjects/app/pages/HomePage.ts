@@ -3,12 +3,11 @@ import { BasePage } from "./@components";
 export class HomePage extends BasePage {
 	// locators
 	newItemLink = () => this.page.locator("#side-panel a[href$='newJob']");
-	createJobLink = () => this.page.locator(".empty-state-section a[href$='newJob']");
-	itemLinkWithName = (itemName: string) =>
-		this.page.locator(`#job_${itemName.replaceAll(" ", "%20")} .jenkins-table__link`);
-	itemMenuExpanderArrow = (itemName: string) => 
-		this.itemLinkWithName(itemName).locator("button");
+	createJobLink = () => this.page.locator(".empty-state-section a[href$='newJob']");	
 	itemName = () => this.page.locator("#projectstatus .jenkins-table__link");
+	private itemWithName = (itemName: string) => this.itemName().filter({hasText:itemName});
+	itemMenuExpanderArrow = (itemName: string) => 
+		this.itemWithName(itemName).locator("button");
 	popupLocator = () => this.page.locator("div[id^='tippy-'] .jenkins-dropdown");
 	contextPopupMenuItems = () => this.popupLocator().locator("a, button");
 	itemTableRow = () => this.page.locator("#projectstatus tr[id^='job_']");
@@ -23,11 +22,11 @@ export class HomePage extends BasePage {
 	}
 
 	async clickOnItemWithName(itemName: string): Promise<void> {
-		await this.itemLinkWithName(itemName).click();
+		await this.itemWithName(itemName).click();
 	}
 
 	async hoverOnItemWithName(itemName: string): Promise<void> {
-		await this.itemLinkWithName(itemName).hover();
+		await this.itemWithName(itemName).hover();
 	}
 
 	async expandItemDropdownMenu(itemName: string): Promise<void> {
