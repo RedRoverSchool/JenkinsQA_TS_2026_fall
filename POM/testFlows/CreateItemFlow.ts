@@ -1,6 +1,5 @@
-import type { HomePage } from "@/POM/pageObjects/pages/HomePage";
-import type { NewItemPage } from "@/POM/pageObjects/pages/NewItemPage";
-import { SourceLink, ItemType } from "../testData/jobInfoData";
+import type { HomePage, NewItemPage } from "@/POM/pageObjects/app/pages";
+import { SourceLink, ItemType } from "@/POM/testData/jobInfoData";
 
 export class CreateItemFlow {
 	constructor(

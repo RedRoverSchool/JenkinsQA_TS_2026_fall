@@ -7,23 +7,23 @@ test.describe("Configure Folder Page Tests", () => {
 	}: {
 		app: App;
 	}) => {
-		await app.createItemFlow.createItem(
+		await app.flows.createItemFlow.createItem(
 			SourceLink.NewItemLink,
-			jobInfoData.sourceItemName,
+			jobInfoData.itemName,
 			ItemType.Folder
 		);
 
-		await app.configureFolderPage.fillDescriptionField(jobInfoData.description);
-		await app.configureFolderPage.clickSaveButton();
-		await app.statusFolderPage.header.clickLogo();
+		await app.pages.configureFolderPage.fillDescriptionField(jobInfoData.description);
+		await app.pages.configureFolderPage.clickSaveButton();
+		await app.pages.configureFolderPage.header.clickLogo();
 		
-		await app.createItemFlow.duplicateExistedItem(
+		await app.flows.createItemFlow.duplicateExistedItem(
 			SourceLink.NewItemLink,
-			jobInfoData.copyItemName,
-			jobInfoData.sourceItemName						
+			jobInfoData.altItemName,
+			jobInfoData.itemName					
 		);
 		
 
-		await expect(app.configureFolderPage.descriptionField()).toHaveValue(jobInfoData.description);
+		await expect(app.pages.configureFolderPage.descriptionField()).toHaveValue(jobInfoData.description);
 	});
 });
