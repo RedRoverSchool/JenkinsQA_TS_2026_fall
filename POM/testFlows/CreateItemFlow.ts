@@ -1,6 +1,5 @@
-import type { HomePage } from "@/POM/pageObjects/pages/HomePage";
-import type { NewItemPage } from "@/POM/pageObjects/pages/NewItemPage";
-import { SourceLink, ItemType } from "../testData/jobInfoData";
+import type { HomePage, NewItemPage } from "@/POM/pageObjects/app/pages";
+import { SourceLink, ItemType } from "@/POM/testData/jobInfoData";
 
 export class CreateItemFlow {
 	constructor(
@@ -8,7 +7,7 @@ export class CreateItemFlow {
 		private readonly newItemPage: NewItemPage
 	) {}
 
-	async createItem(sourceLink: SourceLink, itemName: string, itemType: ItemType): Promise<void> {
+	async fillItemName(sourceLink: SourceLink, itemName: string): Promise<void> {
 		if (sourceLink === SourceLink.CreateJobLink) {
 			await this.homePage.clickCreateJobLink();
 		} else {
@@ -16,7 +15,25 @@ export class CreateItemFlow {
 		}
 
 		await this.newItemPage.fillItemNameField(itemName);
+	}
+
+	async fillForm(sourceLink: SourceLink, itemName: string, itemType: ItemType): Promise<void> {
+		await this.fillItemName(sourceLink, itemName);
 		await this.newItemPage.selectItemType(itemType);
+	}
+
+	async createItem(sourceLink: SourceLink, itemName: string, itemType: ItemType): Promise<void> {
+		await this.fillForm(sourceLink, itemName, itemType);
 		await this.newItemPage.clickOkButton();
 	}
+
+			
+	async duplicateExistedItem(itemName: string, duplicateItemName: string): Promise<void> {
+		await this.fillItemName(SourceLink.NewItemLink, duplicateItemName);
+		await this.newItemPage.clickDuplicateItemOption();			
+		await this.newItemPage.fillDuplicateItemField(itemName);
+		await this.newItemPage.clickDuplicateItemDropdownOption(itemName);
+		await this.newItemPage.clickOkButton();
+
+	} 	
 }
