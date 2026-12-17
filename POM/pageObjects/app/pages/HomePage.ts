@@ -22,10 +22,6 @@ export class HomePage extends BasePage {
 		await this.createJobLink().click();
 	}
 
-	async clickOnItemTypeWithName(itemName: string): Promise<void> {
-		await this.itemLinkWithName(itemName).click();
-	}
-
 	async hoverItem(itemName: string): Promise<void> {
 		await this.itemLinkWithName(itemName).hover();
 	}
