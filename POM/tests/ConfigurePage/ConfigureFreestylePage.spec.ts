@@ -41,10 +41,9 @@ test.describe("Configure Freestyle Project Page Tests", () => {
 			await app.pages.homePage.clickItemDropdownButton(jobInfoData.itemName);
 
 			const options = await app.pages.homePage.getItemDropdownOptions();
-
-			expect(options.map((text) => text.trim()).sort()).toEqual(
-				[...Object.values(jobInfoData.jobPopupOptions)].sort()
-			);
+			
+			await expect(options.map((text) => text.trim()).sort()).toEqual([...Object.values(jobInfoData.jobPopupOptions)].sort());
+			
 		});
 	});
 });

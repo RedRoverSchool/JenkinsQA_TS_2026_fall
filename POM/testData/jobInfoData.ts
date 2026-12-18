@@ -20,13 +20,13 @@ export const jobInfoData = {
 	nonExistingItemName: "non-existing-item",
 	description: faker.lorem.sentence(),
 	jobPopupOptions: {
-		changes: "Changes",
-		workspace: "Workspace",
-		buildNow: "Build Now",
-		deleteProject: "Delete Project",
-		configure: "Configure",
-		rename: "Rename"
-	},
+        changes: "Changes",
+        workspace: "Workspace",
+        buildNow: "Build Now",
+        deleteProject: "Delete Project",
+        configure: "Configure",
+        rename: "Rename"
+    },
 	itemTypes: [
 		ItemType.FreestyleProject,
 		ItemType.Pipeline,

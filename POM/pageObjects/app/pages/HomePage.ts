@@ -11,6 +11,7 @@ export class HomePage extends BasePage {
 	itemDropdownButton = (itemName: string) => this.itemLinkWithName(itemName).locator("button");
 	itemDropdown = () => this.page.locator(".jenkins-dropdown:visible");
 	itemDropdownOptions = () => this.itemDropdown().locator("a, button");
+	configureDropdownOption = () => this.itemDropdown().getByRole("link", { name: "Configure", exact: true });
 
 	// actions
 	async clickNewItemLink(): Promise<void> {
@@ -31,6 +32,10 @@ export class HomePage extends BasePage {
 
 	async getItemDropdownOptions(): Promise<string[]> {
 		return this.itemDropdownOptions().allInnerTexts();
+	}
+
+	async clickConfigureDropdownOption(): Promise<void> {
+		await this.configureDropdownOption().click();
 	}
 
 	async getItemNames(): Promise<string[]> {
