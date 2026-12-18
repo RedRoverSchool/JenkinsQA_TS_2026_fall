@@ -6,11 +6,8 @@ export class HomePage extends BasePage {
 	createJobLink = () => this.page.locator(".empty-state-section a[href$='newJob']");
 	itemName = () => this.page.locator("#projectstatus .jenkins-table__link");
 	itemTableRow = () => this.page.locator("#projectstatus tr[id^='job_']");
-	itemLinkWithName = (itemName: string) =>
-		this.page.locator(`#job_${itemName.replaceAll(" ", "%20")} .jenkins-table__link`);
-	itemDropdownButton = (itemName: string) => this.itemLinkWithName(itemName).locator("button");
+	itemDropdownButton = () => this.itemName().locator("button");
 	itemDropdown = () => this.page.locator(".jenkins-dropdown:visible");
-	itemDropdownOptions = () => this.itemDropdown().locator("a, button");
 	configureDropdownOption = () => this.itemDropdown().getByRole("link", { name: "Configure", exact: true });
 
 	// actions
@@ -22,16 +19,12 @@ export class HomePage extends BasePage {
 		await this.createJobLink().click();
 	}
 
-	async hoverItem(itemName: string): Promise<void> {
-		await this.itemLinkWithName(itemName).hover();
+	async hoverItem(): Promise<void> {
+		await this.itemName().hover();
 	}
 
-	async clickItemDropdownButton(itemName: string): Promise<void> {
-		await this.itemDropdownButton(itemName).click();
-	}
-
-	async getItemDropdownOptions(): Promise<string[]> {
-		return this.itemDropdownOptions().allInnerTexts();
+	async clickItemDropdownButton(): Promise<void> {
+		await this.itemDropdownButton().click();
 	}
 
 	async clickConfigureDropdownOption(): Promise<void> {
