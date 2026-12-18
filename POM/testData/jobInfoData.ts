@@ -19,6 +19,14 @@ export const jobInfoData = {
 	altItemName: `${faker.word.noun()}-${faker.string.uuid()}`,
 	nonExistingItemName: "non-existing-item",
 	description: faker.lorem.sentence(),
+	jobPopupOptions: {
+        changes: "Changes",
+        workspace: "Workspace",
+        buildNow: "Build Now",
+        deleteProject: "Delete Project",
+        configure: "Configure",
+        rename: "Rename"
+    },
 	itemTypes: [
 		ItemType.FreestyleProject,
 		ItemType.Pipeline,

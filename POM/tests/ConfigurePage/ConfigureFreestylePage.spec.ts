@@ -25,7 +25,7 @@ test.describe("Configure Freestyle Project Page Tests", () => {
 		await expect(saveButton).toBeEnabled();
 	});
 
-	test("TC_02.001.03 | Verify the Enabled toggle can be turned off after opening Configure from the dashboard dropdown", async ({ app }: { app: App }) => {
+	test("TC_02.001.03 | Verify configuration menu visibility and accessibility", async ({ app }: { app: App }) => {
 		await test.step("Create a Freestyle project and return to the dashboard", async () => {
 			await app.flows.createItemFlow.createItem(
 				SourceLink.NewItemLink,
@@ -36,13 +36,14 @@ test.describe("Configure Freestyle Project Page Tests", () => {
 			await app.pages.homePage.header.clickLogo();
 		});
 
-		await test.step("Open Configure from project's dropdown options and turn off the Enabled toggle", async () => {
+		await test.step("Open the project's dropdown menu and check the options", async () => {
 			await app.pages.homePage.hoverItem(jobInfoData.itemName);
 			await app.pages.homePage.clickItemDropdownButton(jobInfoData.itemName);
-			await app.pages.homePage.clickConfigureDropdownOption();
-			await app.pages.configureFreestylePage.clickDisableToggle();
 
-			await expect(app.pages.configureFreestylePage.disableToggle()).not.toBeChecked();
+			const options = await app.pages.homePage.getItemDropdownOptions();
+			
+			await expect(options.map((text) => text.trim()).sort()).toEqual([...Object.values(jobInfoData.jobPopupOptions)].sort());
+			
 		});
 	});
 });
