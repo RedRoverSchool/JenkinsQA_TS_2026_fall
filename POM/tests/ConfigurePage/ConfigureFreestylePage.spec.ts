@@ -25,7 +25,7 @@ test.describe("Configure Freestyle Project Page Tests", () => {
 		await expect(saveButton).toBeEnabled();
 	});
 
-	test("TC_02.001.03 | Verify the Enabled toggle can be turned off after opening Configure from the dashboard dropdown", async ({ app }: { app: App }) => {
+	test("TC_02.001.07 | Verify the Enabled toggle can be turned off", async ({ app }: { app: App }) => {
 		await test.step("Create a Freestyle project and return to the dashboard", async () => {
 			await app.flows.createItemFlow.createItem(
 				SourceLink.NewItemLink,
