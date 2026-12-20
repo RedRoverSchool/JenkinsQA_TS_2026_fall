@@ -1,4 +1,5 @@
 import { faker } from "@faker-js/faker";
+import { ItemType } from "@/POM/testData/jobInfoData";
 
 export enum ItemTypeByName {
 	FreestyleProject = "Freestyle project",
@@ -31,5 +32,18 @@ export const newItemPageData = {
 		[ItemTypeByName.MultibranchPipeline, faker.word.noun()],
 		[ItemTypeByName.OrganizationFolder, faker.word.noun()]
 	]),
-	unsafeCharacters: ["/", "!", "%", "$", "&", ";", ":", "@"]
+	unsafeCharacters: ["/", "!", "%", "$", "&", ";", ":", "@"],
+	allUnsafeCharacters: ["/", "\\", "!", "%", "$", "&", ";", ":", "@", "?", "#", "*", "<", ">", "^", "|", "[", "]"],
+	ac2Characters: ["/", "!", "%", "$", "&", ";", ":"],
+	ac2AcceptedCharacters: [",", "."],
+	notAllowedNames: [".", ".."],
+	spacesOnlyName: "   ",
+	messages: {
+		unsafeCharacter: "is an unsafe character",
+		notAllowedName: "is not an allowed name",
+		emptyName: "This field cannot be empty, please enter a valid name",
+		duplicateName: "A job already exists with the name"
+	},
+	ac4ItemTypes: [ItemType.FreestyleProject, ItemType.Pipeline, ItemType.MultibranchPipeline],
+	configureUrlPart: "/configure"
 };
